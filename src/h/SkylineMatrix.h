@@ -161,6 +161,7 @@ inline T_& CSkylineMatrix<T_>::operator()(unsigned int i)
 template <class T_>
 inline void CSkylineMatrix<T_>::Allocate()
 {
+    //减去对角元地址[0]，是因为对角元地址[0]是不计数的，而其他地址是从1开始的，而数据是从0开始的
     NWK_ = DiagonalAddress_[NEQ_] - DiagonalAddress_[0];
 
     data_ = new T_[NWK_];
@@ -204,6 +205,9 @@ inline unsigned int CSkylineMatrix<T_>::size() const
 }
 
 //  Calculate the column height, used with the skyline storage scheme
+//!  列高：第 j 列第一个非零元素所在的行号，减去主对角线行号 j
+//!  列高用于确定全局刚度矩阵的带宽，从而优化存储和计算效率。
+//  对角元地址[0]是不计数的
 template <class T_>
 void CSkylineMatrix<T_>::CalculateColumnHeight(unsigned int* LocationMatrix, size_t ND)
 {    
@@ -214,6 +218,7 @@ void CSkylineMatrix<T_>::CalculateColumnHeight(unsigned int* LocationMatrix, siz
             nfirstrow = LocationMatrix[i];
     
 //  Calculate the column height contributed by this element
+//  列高：第 j 列第一个非零元素所在的行号，减去主对角线行号 j
     for (unsigned int i = 0; i < ND; i++)
     {
         unsigned int column = LocationMatrix[i];

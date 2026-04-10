@@ -1,3 +1,13 @@
+/******************************
+ * Author: gymcontento herry996341591@gmail.com
+ * Date: 2026-04-09 22:46:59
+ * LastEditors: gymcontento herry996341591@gmail.com
+ * LastEditTime: 2026-04-10 12:50:44
+ * FilePath: \STAPpp\src\h\ElementGroup.h
+ * Description: 
+ * 
+ * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
+ ******************************/
 /*****************************************************************************/
 /*  STAP++ : A C++ FEM code sharing the same input data file with STAP90     */
 /*     Computational Dynamics Laboratory                                     */

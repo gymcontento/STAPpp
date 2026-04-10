@@ -24,6 +24,7 @@ int main(int argc, char *argv[])
 	}
 
 	string filename(argv[1]);
+    //find_last_of extracts .dat from the input file name and returns the position of .dat in the input file name to found. If .dat is not found, found will be string::npos.
     size_t found = filename.find_last_of('.');
 
     // If the input file name is provided with an extension
@@ -59,6 +60,9 @@ int main(int argc, char *argv[])
 
     if (!FEMData->GetMODEX())
     {
+        //*Output为什么可以输出？
+        //Output是COutputter类的一个指针，指向COutputter类的单例对象。
+        //COutputter类重载了<<运算符，使得可以直接使用<<运算符来输出数据。
         *Output << "Data check completed !" << endl << endl;
         return 0;
     }
@@ -66,6 +70,10 @@ int main(int argc, char *argv[])
 //  Allocate global vectors and matrices, such as the Force, ColumnHeights,
 //  DiagonalAddress and StiffnessMatrix, and calculate the column heights
 //  and address of diagonal elements
+//  分配全局刚度矩阵（一维数组）的内存空间，矩阵使用skyline存储方法，该方法要求矩阵对称存储
+//  记录对角元在全局刚度矩阵中的地址
+//  记录了全局刚度矩阵的列高（非一维数组）
+//  在后续计算中，使用对角元地址和全局刚度矩阵即可访问每一个元素
 	FEMData->AllocateMatrices();
     
 //  Assemble the banded gloabl stiffness matrix

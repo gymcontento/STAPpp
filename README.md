@@ -9,3 +9,10 @@ STAP++ is a cross-platform FEM code, which can be build on Windows, Linux and ma
 STAP++ is developed and maintained by the Computational Dynamics Laboratory (http://www.comdyn.cn/), School of Aerospace Engineering, Tsinghua University, China. Your feedbacks are welcome.
 
 The documentation of STAP++ can be found at https://xzhang66.github.io/stappp/index.html.
+
+## 4.10
+1、完成矩阵组装前的注释
+2、熟悉了节点、荷载、边界条件的存储方式
+3、熟悉了矩阵的存储方式（Skyline矩阵存储方法、建立以对角元和列高为索引的矩阵）
+4、运行并测试了函数，验证了bar文件的输入输出
+
