@@ -149,7 +149,7 @@ void COutputter::OutputElementInfo()
 			  << ElementType << endl;
 		*this << "     EQ.1, TRUSS ELEMENTS" << endl
 			  << "     EQ.2, ELEMENTS CURRENTLY" << endl
-			  << "     EQ.3, NOT AVAILABLE" << endl
+			  << "     EQ.3, T3 ELEMENTS" << endl
 			  << endl;
 
 		*this << " NUMBER OF ELEMENTS. . . . . . . . . . .( NPAR(2) ) . . =" << setw(5) << NUME
@@ -160,6 +160,9 @@ void COutputter::OutputElementInfo()
 		{
 			case ElementTypes::Bar: // Bar element
 				OutputBarElements(EleGrp);
+				break;
+			case ElementTypes::T3: // T3 element
+				OutputT3Elements(EleGrp);
 				break;
 		    default:
 		        *this << ElementType << " has not been implemented yet." << endl;
@@ -213,6 +216,52 @@ void COutputter::OutputBarElements(unsigned int EleGrp)
 	*this << endl;
 }
 
+void COutputter::OutputT3Elements(unsigned int EleGrp)
+{
+	CDomain* FEMData = CDomain::GetInstance();
+
+	CElementGroup& ElementGroup = FEMData->GetEleGrpList()[EleGrp];
+	unsigned int NUMMAT = ElementGroup.GetNUMMAT();
+
+	*this << " M A T E R I A L   D E F I N I T I O N" << endl
+		  << endl;
+	*this << " NUMBER OF DIFFERENT SETS OF MATERIAL" << endl;
+	*this << " AND CROSS-SECTIONAL  CONSTANTS  . . . .( NPAR(3) ) . . =" << setw(5) << NUMMAT
+		  << endl
+		  << endl;
+
+	*this << "  SET       YOUNG'S       POSSION'S       SET" << endl
+		  << " NUMBER     MODULUS       RATIO       	THICKNESS" << endl
+		  << "               E            v              t" << endl;
+
+	*this << setiosflags(ios::scientific) << setprecision(5);
+
+	//	Loop over for all property sets
+	for (unsigned int mset = 0; mset < NUMMAT; mset++)
+    {
+        *this << setw(5) << mset+1;
+		ElementGroup.GetMaterial(mset).Write(*this);
+    }
+
+	*this << endl << endl
+		  << " E L E M E N T   I N F O R M A T I O N" << endl;
+    
+	*this << " ELEMENT     NODE     NODE     NODE       MATERIAL" << endl
+		  << " NUMBER-N      I        J        K       SET NUMBER" << endl;
+
+	unsigned int NUME = ElementGroup.GetNUME();
+
+	//	Loop over for all elements in group EleGrp
+	for (unsigned int Ele = 0; Ele < NUME; Ele++)
+    {
+        *this << setw(5) << Ele+1;
+		ElementGroup[Ele].Write(*this);
+    }
+
+	*this << endl;
+
+}
+
 //	Print load data
 void COutputter::OutputLoadInfo()
 {
@@ -229,11 +278,18 @@ void COutputter::OutputLoadInfo()
 		*this << "     LOAD CASE NUMBER . . . . . . . =" << setw(6) << lcase << endl;
 		*this << "     NUMBER OF CONCENTRATED LOADS . =" << setw(6) << LoadData->nloads << endl
 			  << endl;
+		*this << "     NUMBER OF DISTRIBUTED LOADS .  =" << setw(6) << LoadData->unloads << endl
+			  << endl;
 		*this << "    NODE       DIRECTION      LOAD" << endl
 			  << "   NUMBER                   MAGNITUDE" << endl;
 
 		LoadData->Write(*this);
 
+		*this << "    NODE1       NODE2       X-DIRECTION      Y-DIRECTION      Z-DIRECTION      LOAD" << endl
+			  << "   NUMBER                                                                      MAGNITUDE" << endl;
+		
+		LoadData->WriteDistributedLoad(*this);
+		
 		*this << endl;
 	}
 }

@@ -92,8 +92,8 @@ bool CDomain::ReadData(string FileName, string OutFile)
 
 //	Read the heading line
 // Title是一个长度为256的字符数组，getline函数会将输入的字符串读入Title数组中，直到遇到换行符为止。这样就可以读取输入数据文件中的标题行，并将其存储在Title数组中，以供后续使用。
-//Input为什么能跳过第一行文字？
-//因为在C++中，输入流对象（如ifstream）在打开文件时会将文件指针定位到文件的开头。当调用getline函数读取第一行时，它会从当前文件指针位置开始读取，直到遇到换行符为止。因此，getline函数会成功读取第一行文本，并将其存储在Title数组中。之后，文件指针会自动移动到下一行的位置，为后续的输入操作做好准备。
+// Input为什么能跳过第一行文字？
+// 因为在C++中，输入流对象（如ifstream）在打开文件时会将文件指针定位到文件的开头。当调用getline函数读取第一行时，它会从当前文件指针位置开始读取，直到遇到换行符为止。因此，getline函数会成功读取第一行文本，并将其存储在Title数组中。之后，文件指针会自动移动到下一行的位置，为后续的输入操作做好准备。
 	Input.getline(Title, 256);
 	Output->OutputHeading();
 
@@ -190,9 +190,8 @@ void CDomain::CalculateEquationNumber()
 
 //	Read load case data
 //  1、先分配NLCASE数量的载荷性质存储空间
-//  3、循环读取每个载荷工况（荷载场景）的数据
-//  2、再根据载荷工况数量，再确定载荷工况序号和lcase + 1是否一致
-//  进入载荷存储空间，确定荷载数量，节点编号，作用自由度编号和荷载大小，
+//  2、循环读取每个载荷工况（荷载场景）的数据，每次匹配输入荷载编号LL和lcase+1是否一致
+//  3、一致后进入载荷存储空间，确定荷载数量，节点编号，节点自由度编号和荷载大小，
 //  并存储在LoadCases中
 bool CDomain::ReadLoadCases()
 {

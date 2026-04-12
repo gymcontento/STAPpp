@@ -244,6 +244,12 @@ void CSkylineMatrix<T_>::CalculateMaximumHalfBandwidth()
 }
 
 //    Assemble the banded global stiffness matrix (skyline storage scheme)
+//    循环单元列
+//    进入循环，得到自由度对应的全局编号Lj（自由度uj（在未知向量中是行号）对应的全局刚度矩阵的列号）
+//    计算自由度对角元元素在全局刚度矩阵中的地址
+//    遍历单元刚度阵中j列的元素，存储到全局刚度矩阵中对应的地址中
+//    Matrix存储上三角元，存储顺序为从下到上，从左到右
+//    skyline存储刚度矩阵是上三角元，存储顺序为从上到下，从左到右
 template <class T_>
 void CSkylineMatrix<T_>::Assembly(double* Matrix, unsigned int* LocationMatrix, size_t ND)
 {

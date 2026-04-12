@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
 		cerr << "*** Error *** Data input failed!" << endl;
 		exit(1);
 	}
-    
+
     double time_input = timer.ElapsedTime();
 
     COutputter* Output = COutputter::GetInstance();

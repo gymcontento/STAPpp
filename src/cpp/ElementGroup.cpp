@@ -73,6 +73,10 @@ void CElementGroup::CalculateMemberSize()
             ElementSize_ = sizeof(CBar);
             MaterialSize_ = sizeof(CBarMaterial);
             break;
+        case ElementTypes::T3:
+            ElementSize_ = sizeof(CT3);
+            MaterialSize_ = sizeof(CT3Material);
+            break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::CalculateMemberSize." << std::endl;
             exit(5);
@@ -88,6 +92,9 @@ void CElementGroup::AllocateElements(std::size_t size)
         case ElementTypes::Bar:
             ElementList_ = new CBar[size];
             break;
+        case ElementTypes::T3:
+            ElementList_ = new CT3[size];
+            break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateElement." << std::endl;
             exit(5);
@@ -100,8 +107,13 @@ void CElementGroup::AllocateMaterials(std::size_t size)
     switch(ElementType_)
     {
         case ElementTypes::Bar:
-            //MaterialList_存储了CBarMaterial类型的对象，因此在分配内存时需要使用new CBarMaterial[size]来创建一个包含size个CBarMaterial对象的数组。这样就可以正确地分配内存并初始化每个CBarMaterial对象，以供后续使用。
+            //MaterialList_存储了CBarMaterial类型的对象
+            //因此在分配内存时需要使用new CBarMaterial[size]来创建一个包含size个CBarMaterial对象的数组。
+            //这样就可以正确地分配内存并初始化每个CBarMaterial对象，以供后续使用。
             MaterialList_ = new CBarMaterial[size];
+            break;
+        case ElementTypes::T3:
+            MaterialList_ = new CT3Material[size];
             break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateMaterial." << std::endl;
@@ -185,7 +197,7 @@ bool CElementGroup::Read(ifstream& Input)
         //这样，所有的CElementGroup对象都可以共享同一个节点列表，
         //从而避免了重复存储节点数据的问题。
         if (!(*this)[Ele].Read(Input, MaterialList_, NodeList_))
-            return false;
+            return false; 
     }
 
     return true;

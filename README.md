@@ -16,3 +16,11 @@ The documentation of STAP++ can be found at https://xzhang66.github.io/stappp/in
 3、熟悉了矩阵的存储方式（Skyline矩阵存储方法、建立以对角元和列高为索引的矩阵）
 4、运行并测试了函数，验证了bar文件的输入输出
 
+## 4.12
+1、添加了t3单元，继承了CElement类
+2、添加t3单元的读取参数函数和输出单元函数
+3、在CDOMIAN的ReadData函数中添加了t3单元的读取参数函数
+4、在loadCase中添加了关于均布荷载的私有成员变量，修改和添加了公有成员函数，函数用来读取均布荷载的参数（均布荷载由节点编号、荷载方向、荷载大小组成）
+5、运行并测试了函数，验证了t3单元的输入输出
+
+

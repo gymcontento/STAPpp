@@ -56,7 +56,11 @@ void CBar::Write(COutputter& output)
 
 //	Calculate element stiffness matrix 
 //	Upper triangular matrix, stored as an array column by colum starting from the diagonal element
-void CBar::ElementStiffness(double* Matrix)
+//  杆单元刚度矩阵的计算
+//  形函数：满足Kronnecker delta函数，构造坐标s，得到形函数
+//  应变计算：epsilon = u对x的应变乘上cos(theta)+u对y的应变乘上sin(theta)
+//  Matrix存储上三角元，存储顺序为从下到上，从左到右
+void CBar::  ElementStiffness(double* Matrix)
 {
 	clear(Matrix, SizeOfStiffnessMatrix());
 

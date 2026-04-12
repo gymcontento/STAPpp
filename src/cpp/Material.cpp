@@ -31,3 +31,16 @@ void CBarMaterial::Write(COutputter& output)
 {
 	output << setw(16) << E << setw(16) << Area << endl;
 }
+
+bool CT3Material::Read(ifstream &Input)
+{
+    Input >> nset;	// Number of property set
+	Input >> E >> Poisson_ratio >> Thickness;	// Thickness and Poisson ratio
+
+	return true;
+}
+
+void CT3Material::Write(COutputter &output)
+{
+	output << setw(16) << E << setw(16) << Poisson_ratio << setw(16) << Thickness << endl;
+}
