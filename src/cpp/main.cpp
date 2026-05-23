@@ -11,6 +11,7 @@
 #include "Domain.h"
 #include "Bar.h"
 #include "Outputter.h"
+#include "OutputToVTK.h"
 #include "Clock.h"
 
 using namespace std;
@@ -40,6 +41,7 @@ int main(int argc, char *argv[])
 
     string InFile = filename + ".dat";
 	string OutFile = filename + ".out";
+    string OutVTK = filename + ".vtk";
 
 	CDomain* FEMData = CDomain::GetInstance();
 
@@ -56,6 +58,7 @@ int main(int argc, char *argv[])
     double time_input = timer.ElapsedTime();
 
     COutputter* Output = COutputter::GetInstance();
+    OutputToVTK* PostOutput = OutputToVTK::Instance(OutVTK);
 
     if (!FEMData->GetMODEX())
     {
@@ -105,6 +108,8 @@ int main(int argc, char *argv[])
     }
 
     double time_solution = timer.ElapsedTime();
+
+    PostOutput->OutputElementStress();
     
     timer.Stop();
     

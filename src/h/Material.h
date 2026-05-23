@@ -1,3 +1,13 @@
+/******************************
+ * Author: gymcontento herry996341591@gmail.com
+ * Date: 2026-05-18 11:48:00
+ * LastEditors: gymcontento herry996341591@gmail.com
+ * LastEditTime: 2026-05-18 12:03:11
+ * FilePath: \STAPpp\src\h\Material.h
+ * Description: 
+ * 
+ * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
+ ******************************/
 /*****************************************************************************/
 /*  STAP++ : A C++ FEM code sharing the same input data file with STAP90     */
 /*     Computational Dynamics Laboratory                                     */
@@ -52,3 +62,20 @@ public:
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
 };
+
+//!	Material class for 3T element
+class CT3Material : public CMaterial
+{
+public:
+
+	double poisson;	//!< Poisson's ratio of the material
+
+public:
+
+//!	Read material data from stream Input
+	virtual bool Read(ifstream& Input);
+
+//!	Write material data to Stream
+	virtual void Write(COutputter& output);
+
+};	

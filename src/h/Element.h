@@ -17,6 +17,17 @@ using namespace std;
 
 template <class type> void clear( type* a, unsigned int N );	// Clear an array
 
+inline void normalize(double ptr[3])
+{
+    double len = sqrt(ptr[0]*ptr[0] + ptr[1]*ptr[1] + ptr[2]*ptr[2]);
+    if (len > 0)
+    {
+        ptr[0] /= len;
+        ptr[1] /= len;
+        ptr[2] /= len;
+    }
+}
+
 //!	Element base class
 /*!	All type of element classes should be derived from this base class */
 class CElement

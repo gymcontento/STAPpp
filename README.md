@@ -9,3 +9,8 @@ STAP++ is a cross-platform FEM code, which can be build on Windows, Linux and ma
 STAP++ is developed and maintained by the Computational Dynamics Laboratory (http://www.comdyn.cn/), School of Aerospace Engineering, Tsinghua University, China. Your feedbacks are welcome.
 
 The documentation of STAP++ can be found at https://xzhang66.github.io/stappp/index.html.
+
+## 加入 T3 单元代码
+### 1、在 src/ 目录下添加 T3.cpp 和 T3.h 文件，包含 T3 单元的实现。
+### 2、使用verify函数完成了T3单元的分片测试，验证了T3单元的正确性。
+### 3、使用run.py脚本运行了T3单元的基于能量范数的收敛性测试，验证了T3单元的收敛性。

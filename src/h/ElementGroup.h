@@ -14,6 +14,7 @@
 
 #include "Element.h"
 #include "Bar.h"
+#include "T3.h"
 #include "Material.h"
 #include "Node.h"
 
@@ -88,6 +89,8 @@ public:
     //! operator []
     //! For the sake of efficiency, the index bounds are not checked
     CElement& operator[](unsigned int i);
+
+    CElement& GetElement(unsigned int index);
 
     //! Return the index-th material in this group
     CMaterial& GetMaterial(unsigned int i);
