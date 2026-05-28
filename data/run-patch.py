@@ -29,9 +29,9 @@ def run(name):
 
 
 def main():
-    run('T3')
+    # run('T3')
     # run('4Q')
-    # run('8H')
+    run('8H')
     # run('beam')
     # run('plate')
     # run('shell')

@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:48:00
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-18 12:03:11
+ * LastEditTime: 2026-05-27 12:53:54
  * FilePath: \STAPpp\src\h\Material.h
  * Description: 
  * 
@@ -79,3 +79,42 @@ public:
 	virtual void Write(COutputter& output);
 
 };	
+
+//! Material class for Euler-Bernoulli beam element
+class CBeamMaterial : public CMaterial
+{
+public:
+
+	double nu;	//!< Poisson's ratio of the beam
+	double Area;	//!< Cross-sectional area of the beam
+	double Ip;	//!< Polar moment of inertia of the beam section
+	double Iz;	//!< Second moment of area of the beam section about the local z-axis
+	double Iy;	//!< Second moment of area of the beam section about the local y-axis
+	double n1;	//!< x component of y' axis
+	double n2;	//!< y component of y' axis
+	double n3;	//!< z component of y' axis
+
+public:
+
+//!	Read material data from stream Input
+	virtual bool Read(ifstream& Input);
+
+//!	Write material data to Stream
+	virtual void Write(COutputter& output);
+};
+
+//!	Material class for H8 element
+class CH8Material : public CMaterial
+{
+public:
+
+	double nu;	//!< Sectional area of a H8 element
+
+public:
+	
+//!	Read material data from stream Input
+	virtual bool Read(ifstream& Input);
+
+//!	Write material data to Stream
+	virtual void Write(COutputter& output);
+};

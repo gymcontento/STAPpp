@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:59:33
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-21 11:57:15
+ * LastEditTime: 2026-05-25 11:34:23
  * FilePath: \STAPpp\src\cpp\T3.cpp
  * Description: 
  * 
@@ -47,7 +47,7 @@ bool CT3::Read(ifstream &Input, CMaterial *MaterialSets, CNode *NodeList)
 void CT3::Write(COutputter &output)
 {
 	output << setw(11) << nodes_[0]->NodeNumber
-		<< setw(9) << nodes_[1]->NodeNumber << setw(12) << nodes_[2]->NodeNumber 
+		<< setw(9) << nodes_[1]->NodeNumber << setw(9) << nodes_[2]->NodeNumber 
 		<< setw(12) << ElementMaterial_->nset << endl;
 }
 
@@ -99,6 +99,14 @@ void Convert2dTo3dT3(const double* ke, double* Matrix, const double i[3], const 
 	Matrix[42] = i[2]*(i[2]*ke[14] + j[2]*ke[13]) + j[2]*(i[2]*ke[20] + j[2]*ke[19]);
 	Matrix[43] = i[2]*(i[1]*ke[14] + j[1]*ke[13]) + j[2]*(i[1]*ke[20] + j[1]*ke[19]);
 	Matrix[44] = i[2]*(i[0]*ke[14] + j[0]*ke[13]) + j[2]*(i[0]*ke[20] + j[0]*ke[19]);
+}
+
+void CT3::GenerateLocationMatrix()
+{
+	unsigned int i = 0;
+	for (unsigned int N = 0; N < NEN_; N++)
+		for (unsigned int D = 0; D < 3; D++)
+			LocationMatrix_[i++] = nodes_[N]->bcode[D];
 }
 
 void CT3::ElementStiffness(double *Matrix)
@@ -230,8 +238,8 @@ void CT3::ElementStress(double *stress, double *Displacement, double GaussPositi
 	double nu = material.poisson;
 	double coef = E / (2*Area*(1 - nu*nu));
 
-	stress[0] = coef * de[4]*y12 - de[0]*(y12 + y31) + de[2]*y31 - de[1]*(nu*x13 + nu*x21) + de[3]*nu*x13 + de[5]*nu*x21;
-	stress[1] = coef * de[3]*x13 - de[1]*(x13 + x21) + de[5]*x21 - de[0]*(nu*y12 + nu*y31) + de[4]*nu*y12 + de[2]*nu*y31;
+	stress[0] = coef * (de[4]*y12 - de[0]*(y12 + y31) + de[2]*y31 - de[1]*(nu*x13 + nu*x21) + de[3]*nu*x13 + de[5]*nu*x21);
+	stress[1] = coef * (de[3]*x13 - de[1]*(x13 + x21) + de[5]*x21 - de[0]*(nu*y12 + nu*y31) + de[4]*nu*y12 + de[2]*nu*y31);
 	stress[2] = coef * ((nu - 1)*(de[0]*x13 - de[2]*x13 + de[0]*x21 - de[4]*x21 + de[1]*y12 - de[5]*y12 + de[1]*y31 - de[3]*y31))*0.5;
 
 #ifdef _TEST_

@@ -1,3 +1,13 @@
+/******************************
+ * Author: gymcontento herry996341591@gmail.com
+ * Date: 2026-05-18 11:48:00
+ * LastEditors: gymcontento herry996341591@gmail.com
+ * LastEditTime: 2026-05-25 11:52:50
+ * FilePath: \STAPpp\src\h\Node.h
+ * Description: 
+ * 
+ * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
+ ******************************/
 /*****************************************************************************/
 /*  STAP++ : A C++ FEM code sharing the same input data file with STAP90     */
 /*     Computational Dynamics Laboratory                                     */
@@ -21,7 +31,7 @@ public:
 
 //!	Maximum number of degrees of freedom per node
 /*!	For 3D bar and solid elements, NDF = 3. For 3D beam or shell elements, NDF = 5 or 6 */
-	const static unsigned int NDF = 3;
+	const static unsigned int NDF = 6;
 
 //!	Node numer
 	unsigned int NodeNumber;
@@ -36,11 +46,16 @@ public:
 /*!	corresponding to each degree of freedom of the node */
 	unsigned int bcode[NDF];
 
+//! Boundary code flag marking whether the last 3 bcodes are given while inputting 
+/*!     1: Given       !*/
+/*!     0: Not given   !*/
+	bool RotationDOFManuallyInputFlag;
+
 //!	Constructor
 	CNode(double X = 0, double Y = 0, double Z = 0);
 
 //!	Read nodal point data from stream Input
-	bool Read(ifstream& Input);
+	bool Read(ifstream& Input, unsigned int np);
 
 //!	Output nodal point data to stream
 	void Write(COutputter& output);

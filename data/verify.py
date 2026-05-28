@@ -101,7 +101,7 @@ def testPass(name, node):
 
     def ty(): return eval(tys)
 
-    def tz(): return eval(tzs)
+    def tz(): return eval(tzs) 
 
     res = equal(node.dx, dx()) and equal(node.dy, dy()) and \
         equal(node.dz, dz()) and equal(node.tx, tx()) and \

@@ -59,6 +59,12 @@ public:
 //! Ouput 3T element data
 	void OutputT3Elements(unsigned int EleGrp);
 
+//! Ouput Beam element data
+	void OutputBeamElements(unsigned int EleGrp);
+
+//! Ouput H8 element data
+	void OutputH8Elements(unsigned int EleGrp);
+
 //!	Output load data 
 	void OutputLoadInfo(); 
 

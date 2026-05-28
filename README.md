@@ -10,7 +10,17 @@ STAP++ is developed and maintained by the Computational Dynamics Laboratory (htt
 
 The documentation of STAP++ can be found at https://xzhang66.github.io/stappp/index.html.
 
-## 加入 T3 单元代码
+## T3-element 加入 T3 单元代码
 ### 1、在 src/ 目录下添加 T3.cpp 和 T3.h 文件，包含 T3 单元的实现。
-### 2、使用verify函数完成了T3单元的分片测试，验证了T3单元的正确性。
-### 3、使用run.py脚本运行了T3单元的基于能量范数的收敛性测试，验证了T3单元的收敛性。
+### 2、使用\data目录下的run-patch.py函数完成了T3单元的分片测试，验证了T3单元的正确性。
+### 3、使用\data\T3\run.py脚本运行了T3单元的基于能量范数的收敛性测试，验证了T3单元的收敛性，需在cpp文件编译时使用-DSTAPP_TEST=ON命令激活。
+
+## Beam-Element 加入 Beam(欧拉-伯努利梁) 单元代码
+### 1、在 src/ 目录下添加 Beam.cpp 和 Beam.h 文件，包含 Beam 单元的实现。
+### 2、使用\data目录下的run-patch.py函数完成了Beam单元的分片测试，验证了Beam单元的正确性。
+### 3、使用\data\Beam\run.py脚本运行了Beam单元的基于能量范数的收敛性测试，验证了Beam单元的收敛性，需在cpp文件编译时使用-DSTAPP_TEST=ON命令激活。
+
+## Hexahedron-Element 加入六面体8节点单元代码(高斯积分点数为2x2x2)
+### 1、在 src/ 目录下添加 H8.cpp 和 H8.h 文件，包含 H8 单元的实现。
+### 2、使用\data目录下的run-patch.py函数完成了H8单元的分片测试，验证了H8单元的正确性。
+

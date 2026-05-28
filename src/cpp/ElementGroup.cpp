@@ -75,6 +75,14 @@ void CElementGroup::CalculateMemberSize()
             ElementSize_ = sizeof(CT3);
             MaterialSize_ = sizeof(CT3Material);
             break;
+        case ElementTypes::Beam:
+            ElementSize_ = sizeof(CBeam);
+            MaterialSize_ = sizeof(CBeamMaterial);
+            break;
+        case ElementTypes::H8:
+            ElementSize_ = sizeof(CH8);
+            MaterialSize_ = sizeof(CH8Material);
+            break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::CalculateMemberSize." << std::endl;
             exit(5);
@@ -93,6 +101,12 @@ void CElementGroup::AllocateElements(std::size_t size)
         case ElementTypes::T3:
             ElementList_ = new CT3[size];
             break;
+        case ElementTypes::Beam:
+            ElementList_ = new CBeam[size];
+            break;
+        case ElementTypes::H8:
+            ElementList_ = new CH8[size];
+            break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateElement." << std::endl;
             exit(5);
@@ -109,6 +123,12 @@ void CElementGroup::AllocateMaterials(std::size_t size)
             break;
         case ElementTypes::T3:
             MaterialList_ = new CT3Material[size];
+            break;
+        case ElementTypes::Beam:
+            MaterialList_ = new CBeamMaterial[size];
+            break;
+        case ElementTypes::H8:
+            MaterialList_ = new CH8Material[size];
             break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateMaterial." << std::endl;

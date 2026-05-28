@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:48:00
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-18 12:04:15
+ * LastEditTime: 2026-05-27 12:54:17
  * FilePath: \STAPpp\src\cpp\Material.cpp
  * Description: 
  * 
@@ -54,4 +54,32 @@ bool CT3Material::Read(ifstream &Input)
 void CT3Material::Write(COutputter &output)
 {
 	output << setw(16) << E << setw(16) << poisson << endl;
+}
+
+bool CBeamMaterial::Read(ifstream &Input)
+{
+	Input >> nset;	// Number of property set
+
+	Input >> E >> nu >> Area >> Ip >> Iz >> Iy >> n1 >> n2 >> n3;	// Young's modulus, Poisson's ratio, section area, second moment of area about local z-axis and y-axis
+
+	return true;
+}
+
+void CBeamMaterial::Write(COutputter &output)
+{
+	output << setw(16) << E << setw(12) << nu << setw(12) << Area << setw(12) << Ip << setw(12) << Iy << setw(12) << Iz << endl;
+}
+
+bool CH8Material::Read(ifstream &Input)
+{
+	Input >> nset;	// Number of property set
+
+	Input >> E >> nu;	// Young's modulus and Poisson's ratio
+
+	return true;
+}
+
+void CH8Material::Write(COutputter &output)
+{
+	output << setw(16) << E << setw(12) << nu << endl;
 }

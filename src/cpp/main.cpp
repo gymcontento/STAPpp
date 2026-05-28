@@ -54,11 +54,14 @@ int main(int argc, char *argv[])
 		cerr << "*** Error *** Data input failed!" << endl;
 		exit(1);
 	}
-    
+   
     double time_input = timer.ElapsedTime();
 
     COutputter* Output = COutputter::GetInstance();
+
+#ifdef _POST_
     OutputToVTK* PostOutput = OutputToVTK::Instance(OutVTK);
+#endif
 
     if (!FEMData->GetMODEX())
     {
@@ -70,10 +73,13 @@ int main(int argc, char *argv[])
 //  DiagonalAddress and StiffnessMatrix, and calculate the column heights
 //  and address of diagonal elements
 	FEMData->AllocateMatrices();
+
+
     
 //  Assemble the banded gloabl stiffness matrix
 	FEMData->AssembleStiffnessMatrix();
-    
+
+
     double time_assemble = timer.ElapsedTime();
 
 //  Solve the linear equilibrium equations for displacements
@@ -105,11 +111,17 @@ int main(int argc, char *argv[])
 
 //      Calculate and output stresses of all elements
         Output->OutputElementStress();
+
+#ifdef _POST_
+        PostOutput->OutputElementStress();
+#endif
+
     }
+
 
     double time_solution = timer.ElapsedTime();
 
-    PostOutput->OutputElementStress();
+
     
     timer.Stop();
     
