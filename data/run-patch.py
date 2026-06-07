@@ -2,7 +2,7 @@
 Author: gymcontento herry996341591@gmail.com
 Date: 2026-05-22 23:39:46
 LastEditors: gymcontento herry996341591@gmail.com
-LastEditTime: 2026-05-23 00:28:56
+LastEditTime: 2026-06-03 12:38:36
 FilePath: \STAPpp\data\run-patch.py
 Description: 
 
@@ -31,10 +31,10 @@ def run(name):
 def main():
     # run('T3')
     # run('4Q')
-    run('8H')
+    # run('8H')
     # run('beam')
     # run('plate')
-    # run('shell')
+    run('shell')
     # run('TimoEBMOD')
     # run("TimoSRINT")
     # run("9Q")

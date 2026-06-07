@@ -65,6 +65,12 @@ public:
 //! Ouput H8 element data
 	void OutputH8Elements(unsigned int EleGrp);
 
+//! Ouput Shell element data
+	void OutputShellElements(unsigned int EleGrp);
+
+//! Ouput Plate element data
+	void OutputPlateElements(unsigned int EleGrp);
+
 //!	Output load data 
 	void OutputLoadInfo(); 
 

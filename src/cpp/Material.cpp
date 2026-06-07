@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:48:00
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-27 12:54:17
+ * LastEditTime: 2026-06-02 15:34:14
  * FilePath: \STAPpp\src\cpp\Material.cpp
  * Description: 
  * 
@@ -82,4 +82,32 @@ bool CH8Material::Read(ifstream &Input)
 void CH8Material::Write(COutputter &output)
 {
 	output << setw(16) << E << setw(12) << nu << endl;
+}
+
+bool CShellMaterial::Read(ifstream &Input)
+{
+    Input >> nset;	// Number of property set
+
+	Input >> E >> nu >> h;	// Young's modulus and Poisson's ratio
+
+	return true;
+}
+
+void CShellMaterial::Write(COutputter &output)
+{
+	output << setw(16) << E << setw(12) << nu << setw(12) << h << endl;
+}
+
+bool CPlateMaterial::Read(ifstream &Input)
+{
+    Input >> nset;	// Number of property set
+
+	Input >> E >> nu >> h;	// Young's modulus and Poisson's ratio
+
+	return true;
+}
+
+void CPlateMaterial::Write(COutputter &output)
+{
+	output << setw(16) << E << setw(12) << nu << setw(12) << h << endl;
 }

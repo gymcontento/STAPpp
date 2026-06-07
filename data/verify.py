@@ -51,14 +51,11 @@ def verify(name):
                     continue
             elif mark2:
                 try:
-                    index, dx, dy, dz= line.split()[:4]
+                    index, dx, dy, dz, tx, ty, tz = line.split()[:7]
                     idx = int(index)
-                    nodes[idx].dis(float(dx), float(dy), float(dz), 0.0, 0.0, 0.0)
-                    print(f"[DEBUG] 设置位移: index={index}, dx={dx}, dy={dy}, dz={dz}")  # 添加
-                    print(f"         节点现在: {nodes[idx]}")  # 添加
-                    # index, dx, dy, dz, tx, ty, tz = line.split()[:7]
-                    # nodes[int(index)].dis(float(dx), float(dy), float(
-                    #     dz), float(tx), float(ty), float(tz))
+                    nodes[idx].dis(float(dx), float(dy), float(dz), float(tx), float(ty), float(tz))
+                    print(f"[DEBUG] 设置位移: index={index}, dx={dx}, dy={dy}, dz={dz}, tx={tx}, ty={ty}, tz={tz}")
+                    print(f"         节点现在: {nodes[idx]}")
                 except:
                     mark2 = False
                     continue

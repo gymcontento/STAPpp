@@ -75,10 +75,8 @@ int main(int argc, char *argv[])
 	FEMData->AllocateMatrices();
 
 
-    
 //  Assemble the banded gloabl stiffness matrix
 	FEMData->AssembleStiffnessMatrix();
-
 
     double time_assemble = timer.ElapsedTime();
 
@@ -109,8 +107,11 @@ int main(int argc, char *argv[])
             
         Output->OutputNodalDisplacement();
 
+
 //      Calculate and output stresses of all elements
         Output->OutputElementStress();
+
+
 
 #ifdef _POST_
         PostOutput->OutputElementStress();
