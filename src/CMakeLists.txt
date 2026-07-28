@@ -18,6 +18,16 @@ IF(STAP++_POST)
     ADD_DEFINITIONS(-D_POST_)
 ENDIF()
 
+OPTION(USE_NONLINEAR_SOLVER "Use nonlinear elasto-plastic solver (Newton-Raphson). Default: OFF (linear elastic)" OFF)
+IF(USE_NONLINEAR_SOLVER)
+    ADD_DEFINITIONS(-DUSE_NONLINEAR_SOLVER)
+ENDIF()
+
+OPTION(USE_CONTINUUM_TANGENT "Use continuum (continuous) tangent stiffness instead of consistent (algorithmic) tangent. Default: OFF (consistent tangent)" OFF)
+IF(USE_CONTINUUM_TANGENT)
+    ADD_DEFINITIONS(-DUSE_CONTINUUM_TANGENT)
+ENDIF()
+
 INCLUDE_DIRECTORIES(h)
 
 AUX_SOURCE_DIRECTORY(cpp SRC)

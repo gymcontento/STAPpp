@@ -8,6 +8,7 @@
 /*     http://www.comdyn.cn/                                                 */
 /*****************************************************************************/
 
+#include <cfloat>
 #include "Bar.h"
 
 #include <iostream>
@@ -141,3 +142,17 @@ void CBar::ElementStress(double* stress, double* Displacement)
 			*stress += S[i] * Displacement[LocationMatrix_[i]-1];
 	}
 }
+
+void CBar::ElementTangentStiffness(double *Matrix)
+{
+}
+
+void CBar::ElementInternalForce(double *InternalForce, double *Displacement)
+{
+}
+
+void CBar::ElementCommitState()
+{
+}
+
+

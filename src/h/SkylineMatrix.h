@@ -62,6 +62,9 @@ public:
     
 //! Allocate storage for the skyline matrix
     inline void Allocate();
+
+//! Clear the skyline matrix (set all elements to 0) without reallocating memory
+    inline void Clear();
     
 //! Calculate the column height, used with the skyline storage scheme
     void CalculateColumnHeight(unsigned int* LocationMatrix, size_t ND);
@@ -166,6 +169,17 @@ inline void CSkylineMatrix<T_>::Allocate()
     data_ = new T_[NWK_];
     for (unsigned int i = 0; i < NWK_; i++)
         data_[i] = T_(0);
+}
+
+template <class T_>
+inline void CSkylineMatrix<T_>::Clear()
+{
+    if (data_)
+    {
+        // 遍历整个一维天际线数组，将其全部复位为 0
+        for (unsigned int i = 0; i < NWK_; i++)
+            data_[i] = T_(0);
+    }
 }
 
 //! Return pointer to the ColumnHeights_

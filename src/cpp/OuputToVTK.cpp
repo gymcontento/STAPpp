@@ -13,7 +13,7 @@
 
 OutputToVTK* OutputToVTK::_instance = nullptr;
 
-OutputToVTK::OutputToVTK(string FileName)
+OutputToVTK::OutputToVTK(string FileName) : m_baseFilename(FileName)
 {
     OutputFile.open(FileName);
 
@@ -357,4 +357,367 @@ void OutputToVTK::OutputElementStress()
     }
 }
 
+void OutputToVTK::OutputStepVTK(unsigned int step)
+{
+    CDomain* FEMData = CDomain::GetInstance();
+
+    double* Displacement = FEMData->GetDisplacement();
+
+    const unsigned int NUMNP = FEMData->GetNUMNP();
+    const unsigned int NUMEG = FEMData->GetNUMEG();
+
+    // ========== 构造步文件名 ==========
+    string basename = m_baseFilename;
+    // 去掉 .vtk 后缀
+    size_t dot_pos = basename.rfind('.');
+    if (dot_pos != string::npos)
+        basename = basename.substr(0, dot_pos);
+
+    // 格式: basename_stepNNN.vtk
+    char stepstr[32];
+    snprintf(stepstr, sizeof(stepstr), "_step%03u.vtk", step);
+    string stepFilename = basename + stepstr;
+
+    // ========== 打开步文件 ==========
+    ofstream stepFile(stepFilename);
+    if (!stepFile)
+    {
+        cerr << "*** Error *** Cannot open VTK file: " << stepFilename << endl;
+        exit(3);
+    }
+
+    // ========== VTK 文件头 ==========
+    stepFile << "# vtk DataFile Version 3.0" << endl;
+    stepFile << "FEM Results - Step " << step << endl;
+    stepFile << "ASCII" << endl;
+    stepFile << "DATASET UNSTRUCTURED_GRID" << endl;
+
+    // ========== 1. POINTS ==========
+    stepFile << "POINTS " << NUMNP << " double" << endl;
+    for (unsigned int np = 0; np < NUMNP; np++)
+    {
+        CNode& Node = FEMData->GetNodeList()[np];
+        stepFile << Node.XYZ[0] << " " << Node.XYZ[1] << " " << Node.XYZ[2] << endl;
+    }
+
+    // ========== 2. CELLS (统计) ==========
+    unsigned int totalElements = 0;
+    unsigned int totalCellSize = 0;
+
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        unsigned int NUME = EleGrp.GetNUME();
+        totalElements += NUME;
+        ElementTypes etype = EleGrp.GetElementType();
+
+        switch (etype)
+        {
+        case ElementTypes::T3:
+            totalCellSize += NUME * 4;
+            break;
+        case ElementTypes::H8:
+            totalCellSize += NUME * 9;
+            break;
+        default:
+            cerr << "*** Warning *** Element type not supported in VTK output." << endl;
+        }
+    }
+
+    stepFile << "CELLS " << totalElements << " " << totalCellSize << endl;
+
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        switch (etype)
+        {
+        case ElementTypes::T3:
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                CElement& elem = EleGrp[e];
+                stepFile << "3 "
+                         << elem.GetNodes()[0]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[1]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[2]->NodeNumber - 1 << endl;
+            }
+            break;
+        case ElementTypes::H8:
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                CElement& elem = EleGrp[e];
+                stepFile << "8 "
+                         << elem.GetNodes()[0]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[1]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[2]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[3]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[4]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[5]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[6]->NodeNumber - 1 << " "
+                         << elem.GetNodes()[7]->NodeNumber - 1 << endl;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
+    // ========== 3. CELL_TYPES ==========
+    stepFile << "CELL_TYPES " << totalElements << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        switch (etype)
+        {
+        case ElementTypes::T3:
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "5" << endl;   // VTK_TRIANGLE
+            break;
+        case ElementTypes::H8:
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "12" << endl;  // VTK_HEXAHEDRON
+            break;
+        default:
+            break;
+        }
+    }
+
+    // ========== 4. POINT_DATA: Displacement ==========
+    stepFile << "POINT_DATA " << NUMNP << endl;
+    stepFile << "VECTORS Displacement double" << endl;
+    for (unsigned int np = 0; np < NUMNP; np++)
+    {
+        CNode& Node = FEMData->GetNodeList()[np];
+        for (unsigned int j = 0; j < 3; j++)
+        {
+            if (j < CNode::NDF && Node.bcode[j] != 0)
+                stepFile << Displacement[Node.bcode[j] - 1] << " ";
+            else
+                stepFile << "0.0 ";
+        }
+        stepFile << endl;
+    }
+
+    // ========== 5. CELL_DATA: Stress (converged plastic stress) ==========
+    stepFile << "CELL_DATA " << totalElements << endl;
+
+    // --- SXX ---
+    stepFile << "SCALARS SXX double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[0] << endl;
+            }
+        }
+        else
+        {
+            double s[48];
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                static_cast<CT3&>(EleGrp[e]).ElementStress(s, Displacement);
+                stepFile << s[0] << endl;
+            }
+        }
+    }
+
+    // --- SYY ---
+    stepFile << "SCALARS SYY double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[1] << endl;
+            }
+        }
+        else
+        {
+            double s[48];
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                static_cast<CT3&>(EleGrp[e]).ElementStress(s, Displacement);
+                stepFile << s[1] << endl;
+            }
+        }
+    }
+
+    // --- SZZ ---
+    stepFile << "SCALARS SZZ double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[2] << endl;
+            }
+        }
+        else
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "0.0" << endl;
+        }
+    }
+
+    // --- SXY ---
+    stepFile << "SCALARS SXY double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[3] << endl;
+            }
+        }
+        else
+        {
+            double s[48];
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                static_cast<CT3&>(EleGrp[e]).ElementStress(s, Displacement);
+                stepFile << s[2] << endl;
+            }
+        }
+    }
+
+    // --- SYZ ---
+    stepFile << "SCALARS SYZ double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[4] << endl;
+            }
+        }
+        else
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "0.0" << endl;
+        }
+    }
+
+    // --- SXZ ---
+    stepFile << "SCALARS SXZ double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                stepFile << s_avg[5] << endl;
+            }
+        }
+        else
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "0.0" << endl;
+        }
+    }
+
+    // --- vonMises (从 converged stress 计算) ---
+    stepFile << "SCALARS vonMises double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double s_avg[6];
+                static_cast<CH8&>(EleGrp[e]).GetAveragedConvergedStress(s_avg);
+                double sx = s_avg[0], sy = s_avg[1], sz = s_avg[2];
+                double sxy = s_avg[3], syz = s_avg[4], sxz = s_avg[5];
+                double vm = sqrt(0.5 * ((sx-sy)*(sx-sy) + (sy-sz)*(sy-sz) + (sz-sx)*(sz-sx)
+                                + 6.0*(sxy*sxy + syz*syz + sxz*sxz)));
+                stepFile << vm << endl;
+            }
+        }
+        else
+        {
+            double s[48];
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                static_cast<CT3&>(EleGrp[e]).ElementStress(s, Displacement);
+                double sx = s[0], sy = s[1], sxy = s[2];
+                stepFile << sqrt(sx*sx + sy*sy - sx*sy + 3.0*sxy*sxy) << endl;
+            }
+        }
+    }
+
+    // --- Equivalent Plastic Strain (only for H8 with plasticity) ---
+    stepFile << "SCALARS EpsP double 1\nLOOKUP_TABLE default" << endl;
+    for (unsigned int Eg = 0; Eg < NUMEG; Eg++)
+    {
+        CElementGroup& EleGrp = FEMData->GetEleGrpList()[Eg];
+        ElementTypes etype = EleGrp.GetElementType();
+        unsigned int NUME = EleGrp.GetNUME();
+
+        if (etype == ElementTypes::H8)
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+            {
+                double eps_p = static_cast<CH8&>(EleGrp[e]).GetAveragedEquivalentPlasticStrain();
+                stepFile << eps_p << endl;
+            }
+        }
+        else
+        {
+            for (unsigned int e = 0; e < NUME; e++)
+                stepFile << "0.0" << endl;
+        }
+    }
+
+    stepFile.close();
+}
 

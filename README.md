@@ -24,3 +24,120 @@ The documentation of STAP++ can be found at https://xzhang66.github.io/stappp/in
 ### 1、在 src/ 目录下添加 H8.cpp 和 H8.h 文件，包含 H8 单元的实现。
 ### 2、使用\data目录下的run-patch.py函数完成了H8单元的分片测试，验证了H8单元的正确性。
 
+## Elasto-Plasticity 加入弹塑性分析功能（基于 von Mises 屈服准则 + 各向同性硬化）
+### 1、概述
+在原有线弹性框架基础上，扩展实现了 **增量型 J₂ 弹塑性求解器**，采用 **Newton-Raphson 迭代** 进行非线性方程组求解。核心算法包括：
+- **弹性预测 + 径向回映（Radial Return Mapping）** 应力更新算法
+- **两种切线刚度矩阵** 可供选择：连续切线刚度（Continuum Tangent）与一致切线刚度（Consistent/Algorithmic Tangent）
+- **多载荷步增量加载**，支持逐级加载与状态提交
+
+该功能目前已在 **C3D8（H8/六面体8节点）单元** 中实现，其他单元类型如需弹塑性分析，需仿照 H8 实现对应的虚函数。
+
+### 2、编译选项（CMake）
+在 `src/CMakeLists.txt` 中提供了两个编译选项来控制求解器行为：
+
+| CMake 选项 | 默认值 | 说明 |
+|---|---|---|
+| `USE_NONLINEAR_SOLVER` | `OFF` | 启用非线性弹塑性求解器（Newton-Raphson）；`OFF` 时使用原线弹性求解器 |
+| `USE_CONTINUUM_TANGENT` | `OFF` | 使用连续切线刚度矩阵（Continuum Tangent）；`OFF` 时使用一致切线刚度矩阵（Consistent Tangent） |
+
+**编译示例：**
+```bash
+# 1. 线弹性求解（默认）
+cmake -B build_elastic -S src
+cmake --build build_elastic
+
+# 2. 弹塑性求解 + 一致切线刚度（默认切线选项）
+cmake -B build_nonlinear_consistent -S src -DUSE_NONLINEAR_SOLVER=ON
+cmake --build build_nonlinear_consistent
+
+# 3. 弹塑性求解 + 连续切线刚度
+cmake -B build_nonlinear_continuum -S src -DUSE_NONLINEAR_SOLVER=ON -DUSE_CONTINUUM_TANGENT=ON
+cmake --build build_nonlinear_continuum
+```
+
+### 3、连续切线刚度（Continuum Tangent） vs 一致切线刚度（Consistent Tangent）
+
+**连续切线刚度（Continuum Tangent）**
+- 基于连续率形式的弹塑性本构方程直接导出
+- 公式：$\mathbf{D}^{ep} = 3K \mathbf{K}_{vol} + 2G \mathbf{I}_{dev} - \frac{6G^2}{3G+H} \mathbf{n} \otimes \mathbf{n}$
+- 相当于径向回映因子 θ = 1 的特例（即未考虑回映算法对切线模量的修正）
+- 不保证 Newton-Raphson 迭代的二次收敛率
+
+**一致切线刚度（Consistent / Algorithmic Tangent）**（**默认推荐**）
+- 由 Simo & Taylor (1985) 提出，通过对 **离散化的回映算法** 进行精确线性化得到
+- 公式：$\mathbf{D}^{ep} = 3K \mathbf{K}_{vol} + 2G\theta \mathbf{I}_{dev} + \left[2G(1-\theta) - \frac{6G^2}{3G+H}\right] \mathbf{n} \otimes \mathbf{n}$
+- 其中径向回映因子 $\theta = 1 - \frac{3G \Delta\gamma}{q_{trial}}$（$\Delta\gamma$ 为塑性乘子增量，$q_{trial}$ 为 von Mises 等效应力）
+- 保留了径向回映算法对切线模量的影响，可恢复 Newton-Raphson 的 **二次渐近收敛率**
+- 参考：Simo & Taylor, "Consistent tangent operators for rate-independent elastoplasticity", CMAME, 1985
+
+### 4、输入文件格式（C3D8/H8 单元弹塑性分析）
+
+#### 控制行
+原线弹性格式的控制行包含 `NUMNP NUMEG NLCASE MODEX`，弹塑性分析需在末尾增加 **载荷步数 NSTEP**：
+```
+NUMNP  NUMEG  NLCASE  MODEX  NSTEP
+```
+- `NSTEP`：总载荷步数（将总荷载等分为 NSTEP 步逐步施加，用于 Newton-Raphson 增量迭代）
+
+#### 材料数据行（CH8Material）
+原线弹性 H8 材料行为 `nset E nu`，弹塑性分析需增加两个塑性参数：
+```
+nset  E  nu  sig_y0  H_hard
+```
+- `sig_y0`：初始屈服应力（initial yield stress）
+- `H_hard`：各向同性硬化模量（isotropic hardening modulus）
+
+#### 完整输入示例（data/8H/plasticity.dat）
+```
+H8 Single Element Uniaxial Tension (J2 Plasticity)
+8  1  1  1  40
+1  1  1  1  0.0  0.0  0.0
+2  0  1  1  1.0  0.0  0.0
+3  0  0  1  1.0  1.0  0.0
+4  0  0  1  0.0  1.0  0.0
+5  0  0  0  0.0  0.0  1.0
+6  0  0  0  1.0  0.0  1.0
+7  0  0  0  1.0  1.0  1.0
+8  0  0  0  0.0  1.0  1.0
+1
+4
+5  3  100
+6  3  100
+7  3  100
+8  3  100
+4  1  1
+1  1E6  0.3  200  1E4
+1  1  2  3  4  5  6  7  8  1
+```
+该算例为 **单单元单轴拉伸**，材料参数：E=1E6, ν=0.3, σ_y0=200, H=1E4，载荷步数 NSTEP=40。
+
+### 5、运行
+```bash
+# 构建弹塑性求解器（一致切线刚度）
+cd src
+cmake -B build_nonlinear_consistent -DUSE_NONLINEAR_SOLVER=ON
+cmake --build build_nonlinear_consistent
+
+# 运行弹塑性算例
+cd build_nonlinear_consistent
+./stap++ ../../data/8H/plasticity.dat
+```
+
+运行完成后，查看 `plasticity.out` 文件中的收敛历史与结果。
+
+### 6、代码结构说明
+修改涉及的主要文件：
+
+| 文件 | 修改内容 |
+|---|---|
+| `src/h/Element.h` | 新增 `MaterialState` 结构体（存储积分点应力/应变/塑性历史）；基类增加 `ElementTangentStiffness()`、`ElementInternalForce()`、`ElementCommitState()` 虚函数 |
+| `src/h/Material.h` | 基类 `CMaterial` 增加 `ReturnMapping()`、`GetTangentStiffness()` 纯虚函数；`CH8Material` 增加 `sig_y0`、`H_hard` 成员 |
+| `src/h/Domain.h` | 新增 `ForceExt`、`ForceInt`、`ResidualForce`、`DeltaU` 向量；新增 `AssembleTangentStiffness()`、`ApplyIncrementalLoad()` 等非线性方法 |
+| `src/h/H8.h` | 新增 `m_States[8]` 积分点状态数组；新增 `PrecomputeGeometry()`、切线刚度/内力/提交等虚函数实现 |
+| `src/cpp/main.cpp` | 新增 `#ifdef USE_NONLINEAR_SOLVER` 分支，实现 Newton-Raphson 迭代循环 |
+| `src/cpp/Material.cpp` | `CH8Material` 实现 `ReturnMapping()`（径向回映）和 `GetTangentStiffness()`（两种切线刚度） |
+| `src/cpp/H8.cpp` | 实现 `ElementTangentStiffness()`、`ElementInternalForce()`、`ElementCommitState()` 等 |
+| `src/cpp/Domain.cpp` | 实现 Newton-Raphson 迭代所需的全局组装/更新/收敛判定 |
+| `src/CMakeLists.txt` | 新增 `USE_NONLINEAR_SOLVER` 和 `USE_CONTINUUM_TANGENT` 编译选项 |
+

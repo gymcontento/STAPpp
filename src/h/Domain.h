@@ -42,6 +42,9 @@ private:
 		1 : Execution */
 	unsigned int MODEX;
 
+//!	Number of load steps
+	unsigned int NSTEP;
+
 //!	Total number of nodal points
 	unsigned int NUMNP;
 
@@ -75,6 +78,18 @@ private:
 //!	Global nodal force/displacement vector
 	double* Force;
 
+//！全局总外力向量 F_ext (随载荷步累加)
+	double* ForceExt;
+
+//！全局总内力向量 F_int (每个载荷步更新)
+	double* ForceInt;
+
+//! 全局残余力向量 R = F_ext - F_int
+	double* ResidualForce;
+
+//! 当前步的位移增量向量
+	double* DeltaU;
+
 private:
 
 //!	Constructor
@@ -106,6 +121,12 @@ public:
 //!	Calculate column heights
 	void CalculateColumnHeights();
 
+//!	Apply incremental load for the current load step
+	bool ApplyIncrementalLoad(unsigned int LoadStep, unsigned int LoadCase);
+
+//! Clear incremental displacements (set DeltaU to 0) before starting a new load step
+	void ClearIncrementalDisplacement();
+
 //! Allocate storage for matrices
 /*!	Allocate Force, ColumnHeights, DiagonalAddress and StiffnessMatrix and 
     calculate the column heights and address of diagonal elements */
@@ -114,11 +135,29 @@ public:
 //!	Assemble the banded gloabl stiffness matrix
 	void AssembleStiffnessMatrix();
 
+//!	Assemble the global tangent stiffness matrix
+	void AssembleTangentStiffness();
+
 //!	Assemble the global nodal force vector for load case LoadCase
 	bool AssembleForce(unsigned int LoadCase); 
 
+//!	Update the total nodal displacements with the given incremental displacements
+	void UpdateDisplacements(double* DeltaU);
+
+//! Calculate the global internal force vector for the current load step based on the current total nodal displacements
+	void CalculateInternalForce();
+
+//! Calculate the residual force vector and check its norm for convergence
+	double CalculateResidualAndCheckNorm();
+
+//!	Commit the current step's solution as the converged solution for the next step
+	void CommitState();
+
 //!	Return solution mode
 	inline unsigned int GetMODEX() { return MODEX; }
+
+//!	Return number of load steps
+	inline unsigned int GetNSTEP() { return NSTEP; }
 
 //!	Return the title of problem
 	inline string GetTitle() { return Title; }
@@ -140,6 +179,15 @@ public:
 
 //!	Return pointer to the global nodal force vector
 	inline double* GetForce() { return Force; }
+
+//! Return pointer to the global nodal force vector for the current load step
+	inline double* GetForceExt() { return ForceExt; }
+
+//! Return pointer to the global internal force vector for the current load step
+	inline double* GetForceInt() { return ForceInt; }
+
+//! Return pointer to the global residual force vector for the current load step
+	inline double* GetResidualForce() { return ResidualForce; }
 
 //!	Return pointer to the global nodal displacement vector
 	inline double* GetDisplacement() { return Force; }

@@ -1,6 +1,16 @@
 build
+build_continuum
+build_elastic
+build_fresh
+build_nonlinear_consistent
+build_nonlinear_continuum
 data/__pycache__
+data/8H/vtk
+docs
+scripts
 data/T3/__pycache__
 data/T3/convergence rate data
 data/Beam/__pycache__
 data/Beam/convergence rate data
+build_mingw
+build_mingw2

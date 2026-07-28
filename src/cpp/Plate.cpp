@@ -9,6 +9,15 @@ CPlate::CPlate()
     LocationMatrix_ = new unsigned int[ND_];
 
 	ElementMaterial_ = nullptr;
+
+    for (int p = 0; p < 20; p++) {
+		for (int i = 0; i < 3; i++) {
+			m_States[p].stress_converged[i] = 0.0;
+			m_States[p].stress_trial[i] = 0.0;
+		}
+		m_States[p].alpha_converged = 0.0;
+		m_States[p].alpha_trial = 0.0;
+	}
 }
 
 CPlate::~CPlate()
@@ -803,6 +812,19 @@ void CPlate::ElementStress(double *stress, double *Displacement, double *GaussPo
 {
 }
 
+void CPlate::ElementTangentStiffness(double *Matrix)
+{
+}
+
+void CPlate::ElementInternalForce(double *InternalForce, double *Displacement)
+{
+}
+
 void CPlate::ElementPostInfo(double *stress, double *Displacement, double *PrePositions, double *PostPositions)
 {
 }
+
+void CPlate::ElementCommitState()
+{
+}
+

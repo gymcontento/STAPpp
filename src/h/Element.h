@@ -10,10 +10,28 @@
 
 #pragma once
 
+#include <cmath>
 #include "Node.h"
 #include "Material.h"
 
 using namespace std;
+
+//! Material state at each Gauss integration point (history + trial for nonlinear analysis)
+struct MaterialState {
+    double stress_converged[6] = {0.0};  // converged stress (max 6 components: 3D)
+    double alpha_converged = 0.0;         // accumulated等效塑性应变
+
+    double stress_trial[6] = {0.0};       // trial stress in current iteration
+    double alpha_trial = 0.0;
+
+    double strain_converged[6] = {0.0};   // converged total strain (for incremental formulation)
+    double strain_trial[6] = {0.0};       // current iteration total strain
+
+    // --- Consistent tangent storage (written by ReturnMapping, read by GetTangentStiffness) ---
+    double s_trial_dev[6] = {0.0};        // deviatoric trial stress (for unit flow direction n)
+    double q_trial = 0.0;                 // von Mises equivalent trial stress
+    double delta_gamma = 0.0;             // plastic multiplier increment
+};
 
 template <class type> void clear( type* a, unsigned int N );	// Clear an array
 
@@ -80,7 +98,7 @@ public:
     virtual unsigned int SizeOfStiffnessMatrix()
     {
         unsigned int size = 0;
-        for (int i=1; i<= ND_; i++)
+        for (unsigned int i = 1; i <= ND_; i++)
             size += i;
         
         return size;
@@ -91,6 +109,15 @@ public:
 
 //!	Calculate element stress 
 	virtual void ElementStress(double* stress, double* Displacement) = 0;
+
+//! Calculate the tangent stiffness matrix (for nonlinear analysis, default to elastic stiffness)
+    virtual void ElementTangentStiffness(double* Matrix) = 0;
+
+//! Calculate the internal force vector of the element based on the current total nodal displacements (for nonlinear analysis, default to elastic internal force)
+    virtual void ElementInternalForce(double* InternalForce, double* Displacement) = 0;
+
+//! Commit the current step's solution as the converged solution for the next step
+    virtual void ElementCommitState() = 0;
 
 //! Return number of nodes per element
     inline unsigned int GetNEN() { return NEN_; }

@@ -8,6 +8,8 @@
 /*     http://www.comdyn.cn/                                                 */
 /*****************************************************************************/
 
+#include <cmath>
+#include <cfloat>
 #include "Domain.h"
 #include "Material.h"
 
@@ -55,6 +57,10 @@ CDomain::~CDomain()
 	delete [] LoadCases;
 
 	delete [] Force;
+    delete [] ForceExt;
+    delete [] ForceInt;
+    delete [] ResidualForce;
+    delete [] DeltaU;
 	delete StiffnessMatrix;
 }
 
@@ -85,7 +91,7 @@ bool CDomain::ReadData(string FileName, string OutFile)
 	Output->OutputHeading();
 
 //	Read the control line
-	Input >> NUMNP >> NUMEG >> NLCASE >> MODEX;
+	Input >> NUMNP >> NUMEG >> NLCASE >> MODEX >> NSTEP;
 
 //	Read nodal point data
 	if (ReadNodalPoints())
@@ -296,7 +302,7 @@ void CDomain::CalculateColumnHeights()
             unsigned int* LocationMatrix = Element.GetLocationMatrix();
             
             *Output << setw(9) << Ele+1;
-            for (int i=0; i<Element.GetND(); i++)
+            for (unsigned int i=0; i<Element.GetND(); i++)
                 *Output << setw(5) << LocationMatrix[i];
             *Output << endl;
 #endif
@@ -314,12 +320,68 @@ void CDomain::CalculateColumnHeights()
 
 }
 
+bool CDomain::ApplyIncrementalLoad(unsigned int LoadStep, unsigned int LoadCase)
+{
+    if (LoadCase > NLCASE) 
+        return false;
+    
+    // NSTEP 是在控制卡里读入的总步数
+    if (NSTEP == 0) {
+        cerr << "*** Error *** NSTEP cannot be 0 in non-linear analysis!" << endl;
+        exit(1);
+    }
+
+    CLoadCaseData* LoadData = &LoadCases[LoadCase - 1];
+
+    // 计算当前步的加载因子 (假设为等比例加载)
+    double load_factor = 1.0 / static_cast<double>(NSTEP);
+
+    // 遍历该载荷工况下的所有集中力
+    for (unsigned int lnum = 0; lnum < LoadData->nloads; lnum++)
+    {
+        // 获取当前节点自由度对应的全局方程编号 (DOF)
+        unsigned int dof = NodeList[LoadData->node[lnum] - 1].bcode[LoadData->dof[lnum] - 1];
+        
+        if (dof) // 如果该自由度是激活的（没有被约束）
+        {
+            // 计算当前步的力增量 Delta_P
+            double delta_P = LoadData->load[lnum] * load_factor;
+            
+            // 1. 累加到全局总外力向量 F_ext 中
+            ForceExt[dof - 1] += delta_P;
+        }
+    }
+
+    // 2. 准备开始 Newton-Raphson 迭代前，初始化残余力
+    // 此时尚未产生新的位移增量，所以内力 F_int 保持上一步的值不变
+    // R = F_ext - F_int
+    for (unsigned int i = 0; i < NEQ; i++) {
+        ResidualForce[i] = ForceExt[i] - ForceInt[i];
+    }
+
+    return true;
+}
+
+void CDomain::ClearIncrementalDisplacement()
+{
+    for (unsigned int i = 0; i < NEQ; i++)
+    {
+        DeltaU[i] = 0.0;
+    }
+}
+
 //    Allocate storage for matrices Force, ColumnHeights, DiagonalAddress and StiffnessMatrix
 //    and calculate the column heights and address of diagonal elements
 void CDomain::AllocateMatrices()
 {
     //    Allocate for global force/displacement vector
-    Force = new double[NEQ];
+    Force = new double[NEQ]();
+
+    // --- 新增：为非线性向量分配内存，并初始化为0 ---
+    ForceExt      = new double[NEQ]();
+    ForceInt      = new double[NEQ]();
+    ResidualForce = new double[NEQ]();
+    DeltaU        = new double[NEQ]();
     
     //  Create the banded stiffness matrix
     StiffnessMatrix = new CSkylineMatrix<double>(NEQ);
@@ -362,10 +424,44 @@ void CDomain::AssembleStiffnessMatrix()
 	}
 
 #ifdef _DEBUG_
-	// COutputter* Output = COutputter::GetInstance();
-	// Output->PrintStiffnessMatrix();
+	COutputter* Output = COutputter::GetInstance();
+	Output->PrintStiffnessMatrix();
 #endif
 
+}
+
+void CDomain::AssembleTangentStiffness()
+{
+    StiffnessMatrix->Clear();
+
+    // Loop over for all element groups
+    for (unsigned int EleGrp = 0; EleGrp < NUMEG; EleGrp++)
+    {
+        CElementGroup& ElementGrp = EleGrpList[EleGrp];
+        unsigned int NUME = ElementGrp.GetNUME();
+
+        unsigned int size = ElementGrp[0].SizeOfStiffnessMatrix();
+        double* Matrix = new double[size];
+
+        // Loop over for all elements in group EleGrp
+        for (unsigned int Ele = 0; Ele < NUME; Ele++)
+        {
+            CElement& Element = ElementGrp[Ele];
+            
+            // 核心变化：调用专门计算切线刚度的新函数
+            Element.ElementTangentStiffness(Matrix); 
+            
+            // 组装到全局矩阵 (逻辑与线弹性完全相同)
+            StiffnessMatrix->Assembly(Matrix, Element.GetLocationMatrix(), Element.GetND());
+        }
+
+        delete[] Matrix;
+        Matrix = nullptr;
+    }
+#ifdef _DEBUG_
+	COutputter* Output = COutputter::GetInstance();
+	Output->PrintStiffnessMatrix();
+#endif
 }
 
 //	Assemble the global nodal force vector for load case LoadCase
@@ -390,3 +486,98 @@ bool CDomain::AssembleForce(unsigned int LoadCase)
 	return true;
 }
 
+void CDomain::UpdateDisplacements(double *delta_u_iter)
+{
+    // 遍历全局所有自由度方程
+    for (unsigned int i = 0; i < NEQ; i++)
+    {
+        double delta_u = delta_u_iter[i]; // 当前这轮迭代解出的微位移修正量 δu
+        
+        // 1. 累加到全局总位移中: U = U + δu
+        // 这里的 Force 数组在 solver 求解后充当全局总位移向量
+        Force[i] += delta_u;
+
+        // 2. 累加到当前载荷步的累计位移增量中: ΔU = ΔU + δu
+        // 这个 DeltaU 未来将被塞进单元里，用来计算当前载荷步的试探应变增量 Δeps = B * ΔU
+        DeltaU[i] += delta_u;
+    }
+}
+
+void CDomain::CalculateInternalForce()
+{
+    // 1. 每次迭代计算内力前，必须将内力向量清零！
+    clear(ForceInt, NEQ);
+
+    // Loop over for all element groups
+    for (unsigned int EleGrp = 0; EleGrp < NUMEG; EleGrp++)
+	{
+        CElementGroup& ElementGrp = EleGrpList[EleGrp];
+        unsigned int NUME = ElementGrp.GetNUME();
+
+        // CH8 单元有 8 个节点，每个节点 3 个自由度，所以单元内力向量大小为 24
+        double f_int_element[24];
+
+        // Loop over for all elements in group EleGrp
+		for (unsigned int Ele = 0; Ele < NUME; Ele++)
+        {
+            CElement& Element = ElementGrp[Ele];
+            
+            // 2. 让单元根据当前的总位移（Force数组），计算它自己的内力向量
+            // 传入全局总位移指针 Force
+            Element.ElementInternalForce(f_int_element, Force);
+            
+            // 3. 将单元内力 组装到 全局内力向量 ForceInt 中
+            // 拿着单元的 LocationMatrix，把这 24 个力精准地累加到全局对应的自由度上去
+            unsigned int* LM = Element.GetLocationMatrix();
+            for (unsigned int i = 0; i < 24; i++)
+            {
+                unsigned int global_dof = LM[i];
+                if (global_dof) // 如果该自由度激活（未被约束）
+                {
+                    ForceInt[global_dof - 1] += f_int_element[i];
+                }
+            }
+        }
+	}
+}
+
+double CDomain::CalculateResidualAndCheckNorm()
+{
+    double sum_squares = 0.0;
+
+    // 1. 刷新不平衡力向量: R = F_ext - F_int
+    // 🚨 注意：此时 ResidualForce 数组里存放的是解完方程的位移增量，
+    // 我们直接用 F_ext - F_int 覆盖它，将其变回真正的“不平衡残余力”
+    for (unsigned int i = 0; i < NEQ; i++)
+    {
+        // 计算自由度 i 上的不平衡力
+        ResidualForce[i] = ForceExt[i] - ForceInt[i];
+
+        // 2. 累加平方和，用于计算欧几里得范数 (2-Norm)
+        sum_squares += ResidualForce[i] * ResidualForce[i];
+    }
+
+    // 3. 计算残差范数 (Root of sum of squares)
+    double residual_norm = std::sqrt(sum_squares);
+
+    return residual_norm;
+}
+
+void CDomain::CommitState()
+{
+    // 遍历所有的单元组
+    for (unsigned int EleGrp = 0; EleGrp < NUMEG; EleGrp++)
+    {
+        CElementGroup& ElementGrp = EleGrpList[EleGrp];
+        unsigned int NUME = ElementGrp.GetNUME();
+
+        // 遍历组内的所有单元
+        for (unsigned int Ele = 0; Ele < NUME; Ele++)
+        {
+            CElement& Element = ElementGrp[Ele];
+            
+            // 通知当前单元：当前下载荷步已收敛，请提交并更新你内部所有高斯点的历史状态
+            Element.ElementCommitState();
+        }
+    }
+}

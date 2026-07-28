@@ -8,6 +8,7 @@
  * 
  * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
  ******************************/
+#include <cfloat>
 #include "Beam.h"
 
 CBeam::CBeam()
@@ -263,6 +264,19 @@ void CBeam::ElementStress(double *stress, double *Displacement, double *GaussPos
 {
 }
 
+void CBeam::ElementTangentStiffness(double *Matrix)
+{
+}
+
+void CBeam::ElementInternalForce(double *InternalForce, double *Displacement)
+{
+}
+
 void CBeam::ElementPostInfo(double *stress, double *Displacement, double *PrePositions, double *PostPositions)
 {
 }
+
+void CBeam::ElementCommitState()
+{
+}
+

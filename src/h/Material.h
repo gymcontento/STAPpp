@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:48:00
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-06-05 22:29:34
+ * LastEditTime: 2026-06-18 00:26:19
  * FilePath: \STAPpp\src\h\Material.h
  * Description: 
  * 
@@ -23,6 +23,9 @@
 #include "Outputter.h"
 
 using namespace std;
+
+// Forward declaration to avoid circular include: MaterialState is defined in Element.h
+struct MaterialState;
 
 //!	Material base class which only define one data member
 /*!	All type of material classes should be derived from this base class */
@@ -45,24 +48,12 @@ public:
 //!	Write material data to Stream
     virtual void Write(COutputter& output) = 0;
 
-public:
-//！线性弹性本构矩阵 (写入 D 数组)
-	virtual void ComputeConstitutiveMatrix(double* D, unsigned int dim) = 0;
-    // 切线本构矩阵 (非线性时重载，默认调用弹性)
-    virtual void ComputeTangentMatrix(double* D_t, const double* strain_increment,
-                                       double* stress, void* state_vars, unsigned int dim) {
-        ComputeConstitutiveMatrix(D_t, dim);  // 默认弹性
-    }
-    // 应力和状态更新 (塑性材料重载，弹性默认 Hooke 定律)
-    virtual void UpdateStress(double* stress, const double* strain_increment,
-                              void* state_vars) {
-        // 默认: σ_new = σ_old + D·Δε
-    }
-    // 状态变量大小 (0 = 无状态)
-    virtual unsigned int GetStateVarSize() { return 0; }
-    
-    // 是否非线性材料
-    virtual bool IsNonlinear() { return false; }
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial) = 0;
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep) = 0;
 };
 
 //!	Material class for bar element
@@ -79,6 +70,13 @@ public:
 
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
+
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);							
 };
 
 //!	Material class for 3T element
@@ -96,6 +94,12 @@ public:
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
 
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);							
 };	
 
 //! Material class for Euler-Bernoulli beam element
@@ -119,6 +123,13 @@ public:
 
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
+
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);							
 };
 
 //!	Material class for H8 element
@@ -127,6 +138,8 @@ class CH8Material : public CMaterial
 public:
 
 	double nu;	//!< Sectional area of a H8 element
+	double sig_y0; //!< Initial yield stress for von Mises plasticity
+	double H_hard; //!< Isotropic hardening modulus for von Mises plasticity
 
 public:
 	
@@ -135,6 +148,13 @@ public:
 
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
+
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							   double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);							   
 };
 
 //!	Material class for Shell element
@@ -152,6 +172,13 @@ public:
 
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
+
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);						
 };
 
 //!	Material class for Plate element
@@ -169,4 +196,11 @@ public:
 
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
+
+//! Return mapping for plasticity (for nonlinear analysis, default to elastic predictor)
+	virtual void ReturnMapping(const double* strain, const MaterialState& state_hist, 
+							double* sigma_trial, MaterialState& state_trial);
+
+//! Virtual function to get the tangent stiffness matrix Dep at current state (for nonlinear analysis, default to elastic stiffness)							
+	virtual void GetTangentStiffness(const MaterialState& state, double* Dep);							
 };

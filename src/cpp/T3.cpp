@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-18 11:59:33
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-25 11:34:23
+ * LastEditTime: 2026-06-08 11:08:12
  * FilePath: \STAPpp\src\cpp\T3.cpp
  * Description: 
  * 
@@ -19,6 +19,15 @@ CT3::CT3()
     LocationMatrix_ = new unsigned int[ND_];
 
     ElementMaterial_ = nullptr;
+
+	for (int p = 0; p < 3; p++) {
+		for (int i = 0; i < 3; i++) {
+			m_States[p].stress_converged[i] = 0.0;
+			m_States[p].stress_trial[i] = 0.0;
+		}
+		m_States[p].alpha_converged = 0.0;
+		m_States[p].alpha_trial = 0.0;
+	}
 }
 
 CT3::~CT3()
@@ -269,6 +278,15 @@ void CT3::ElementStress(double *stress, double *Displacement)
 	CT3::ElementStress(stress, Displacement, nullptr, nullptr, nullptr);
 }
 
+
+void CT3::ElementTangentStiffness(double *Matrix)
+{
+}
+
+void CT3::ElementInternalForce(double *InternalForce, double *Displacement)
+{
+}
+
 void CT3::ElementPostInfo(double *stress, double *Displacement, double *PrePositions, double *PostPositions)
 {
 	ElementStress(stress, Displacement, nullptr, nullptr, nullptr);
@@ -284,4 +302,8 @@ void CT3::ElementPostInfo(double *stress, double *Displacement, double *PrePosit
             PrePositions[index] = PostPositions[index] = nodes_[index / 3]->XYZ[index % 3];
         }
     }
+}
+
+void CT3::ElementCommitState()
+{
 }

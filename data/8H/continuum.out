@@ -1,0 +1,2884 @@
+TITLE : H8 2-Element Plasticity: Convergence Comparison
+        (21:12:2 on July 28, 2026, Tuesday)
+
+C O N T R O L   I N F O R M A T I O N
+
+      NUMBER OF NODAL POINTS . . . . . . . . . . (NUMNP)  =    12
+      NUMBER OF ELEMENT GROUPS . . . . . . . . . (NUMEG)  =     1
+      NUMBER OF LOAD CASES . . . . . . . . . . . (NLCASE) =     1
+      SOLUTION MODE  . . . . . . . . . . . . . . (MODEX)  =     1
+      NUMBER OF LOAD STEPS . . . . . . . . . . . (NSTEP)  =     5
+         EQ.0, DATA CHECK
+         EQ.1, EXECUTION
+
+ N O D A L   P O I N T   D A T A
+
+    NODE       BOUNDARY                         NODAL POINT
+   NUMBER  CONDITION  CODES                     COORDINATES
+        1    1    1    1       0.00000e+00    0.00000e+00    0.00000e+00
+        2    0    0    1       2.00000e+00    0.00000e+00    0.00000e+00
+        3    0    1    1       4.00000e+00    0.00000e+00    0.00000e+00
+        4    0    0    1       0.00000e+00    2.00000e+00    0.00000e+00
+        5    0    0    1       2.00000e+00    2.00000e+00    0.00000e+00
+        6    0    0    1       4.00000e+00    2.00000e+00    0.00000e+00
+        7    0    0    0       0.00000e+00    0.00000e+00    2.00000e+00
+        8    0    0    0       2.00000e+00    0.00000e+00    2.00000e+00
+        9    0    0    0       4.00000e+00    0.00000e+00    2.00000e+00
+       10    0    0    0       0.00000e+00    2.00000e+00    2.00000e+00
+       11    0    0    0       2.00000e+00    2.00000e+00    2.00000e+00
+       12    0    0    0       4.00000e+00    2.00000e+00    2.00000e+00
+
+ L O A D   C A S E   D A T A
+
+     LOAD CASE NUMBER . . . . . . . =     1
+     NUMBER OF CONCENTRATED LOADS . =     6
+
+    NODE       DIRECTION      LOAD
+   NUMBER                   MAGNITUDE
+      7            3        2.00000e+03
+      8            3        2.00000e+03
+      9            3        2.00000e+03
+     10            3        2.00000e+03
+     11            3        2.00000e+03
+     12            3        2.00000e+03
+
+ E L E M E N T   G R O U P   D A T A
+
+
+ E L E M E N T   D E F I N I T I O N
+
+ ELEMENT TYPE  . . . . . . . . . . . . .( NPAR(1) ) . . =    4
+     EQ.1, TRUSS ELEMENTS
+     EQ.2, ELEMENTS CURRENTLY
+     EQ.3, NOT AVAILABLE
+
+ NUMBER OF ELEMENTS. . . . . . . . . . .( NPAR(2) ) . . =    2
+
+ M A T E R I A L   D E F I N I T I O N
+
+ NUMBER OF DIFFERENT SETS OF MATERIAL
+ AND CROSS-SECTIONAL  CONSTANTS  . . . .( NPAR(3) ) . . =    1
+
+  SET       YOUNG'S     POISSON'S     YIELD     HARDENING
+ NUMBER     MODULUS      RATIO       STRESS     MODULUS
+               E          nu          sig_y0     H_hard
+    1     1.00000e+06 3.00000e-01 3.00000e+02 1.00000e+04
+
+
+ E L E M E N T   I N F O R M A T I O N
+ ELEMENT     NODE     NODE     NODE     NODE     NODE     NODE     NODE     NODE      MATERIAL
+ NUMBER-N      I        J        K       L        M        N        O        P       SET NUMBER
+    1          1        2        5        4        7        8       11       10           1
+    2          2        3        6        5        8        9       12       11           1
+
+ EQUATION NUMBERS
+
+   NODE NUMBER   DEGREES OF FREEDOM
+        N           X    Y    Z
+        1           0    0    0    0    0    0
+        2           1    2    0    0    0    0
+        3           3    0    0    0    0    0
+        4           4    5    0    0    0    0
+        5           6    7    0    0    0    0
+        6           8    9    0    0    0    0
+        7          10   11   12    0    0    0
+        8          13   14   15    0    0    0
+        9          16   17   18    0    0    0
+       10          19   20   21    0    0    0
+       11          22   23   24    0    0    0
+       12          25   26   27    0    0    0
+
+	TOTAL SYSTEM DATA
+
+     NUMBER OF EQUATIONS . . . . . . . . . . . . . .(NEQ) = 27
+     NUMBER OF MATRIX ELEMENTS . . . . . . . . . . .(NWK) = 378
+     MAXIMUM HALF BANDWIDTH  . . . . . . . . . . . .(MK ) = 27
+     MEAN HALF BANDWIDTH . . . . . . . . . . . . . .(MM ) = 14
+
+
+===============================================
+   LOAD STEP 1 STARTING...
+===============================================
+Iter 1: Residual Norm = 1.10226e+02
+Iter 2: Residual Norm = 6.10358e+01
+Iter 3: Residual Norm = 1.56330e+02
+Iter 4: Residual Norm = 7.19928e+01
+Iter 5: Residual Norm = 2.63330e+01
+Iter 6: Residual Norm = 1.14894e+01
+Iter 7: Residual Norm = 7.95232e+00
+Iter 8: Residual Norm = 7.01746e+00
+Iter 9: Residual Norm = 6.38044e+00
+Iter 10: Residual Norm = 5.77283e+00
+Iter 11: Residual Norm = 5.19956e+00
+Iter 12: Residual Norm = 4.67331e+00
+Iter 13: Residual Norm = 4.19685e+00
+Iter 14: Residual Norm = 3.76792e+00
+Iter 15: Residual Norm = 3.38261e+00
+Iter 16: Residual Norm = 3.03675e+00
+Iter 17: Residual Norm = 2.72637e+00
+Iter 18: Residual Norm = 2.44782e+00
+Iter 19: Residual Norm = 2.19784e+00
+Iter 20: Residual Norm = 1.97348e+00
+Iter 21: Residual Norm = 1.77211e+00
+Iter 22: Residual Norm = 1.59136e+00
+Iter 23: Residual Norm = 1.42912e+00
+Iter 24: Residual Norm = 1.28348e+00
+Iter 25: Residual Norm = 1.15274e+00
+Iter 26: Residual Norm = 1.03537e+00
+Iter 27: Residual Norm = 9.29990e-01
+Iter 28: Residual Norm = 8.35381e-01
+Iter 29: Residual Norm = 7.50435e-01
+Iter 30: Residual Norm = 6.74160e-01
+Iter 31: Residual Norm = 6.05669e-01
+Iter 32: Residual Norm = 5.44164e-01
+Iter 33: Residual Norm = 4.88930e-01
+Iter 34: Residual Norm = 4.39325e-01
+Iter 35: Residual Norm = 3.94773e-01
+Iter 36: Residual Norm = 3.54758e-01
+Iter 37: Residual Norm = 3.18814e-01
+Iter 38: Residual Norm = 2.86528e-01
+Iter 39: Residual Norm = 2.57524e-01
+Iter 40: Residual Norm = 2.31468e-01
+Iter 41: Residual Norm = 2.08059e-01
+Iter 42: Residual Norm = 1.87027e-01
+Iter 43: Residual Norm = 1.68130e-01
+Iter 44: Residual Norm = 1.51149e-01
+Iter 45: Residual Norm = 1.35891e-01
+Iter 46: Residual Norm = 1.22179e-01
+Iter 47: Residual Norm = 1.09856e-01
+Iter 48: Residual Norm = 9.87807e-02
+Iter 49: Residual Norm = 8.88265e-02
+Iter 50: Residual Norm = 7.98794e-02
+Iter 51: Residual Norm = 7.18370e-02
+Iter 52: Residual Norm = 6.46075e-02
+Iter 53: Residual Norm = 5.81083e-02
+Iter 54: Residual Norm = 5.22654e-02
+Iter 55: Residual Norm = 4.70123e-02
+Iter 56: Residual Norm = 4.22892e-02
+Iter 57: Residual Norm = 3.80424e-02
+Iter 58: Residual Norm = 3.42236e-02
+Iter 59: Residual Norm = 3.07897e-02
+Iter 60: Residual Norm = 2.77015e-02
+Iter 61: Residual Norm = 2.49242e-02
+Iter 62: Residual Norm = 2.24264e-02
+Iter 63: Residual Norm = 2.01798e-02
+Iter 64: Residual Norm = 1.81591e-02
+Iter 65: Residual Norm = 1.63414e-02
+Iter 66: Residual Norm = 1.47064e-02
+Iter 67: Residual Norm = 1.32355e-02
+Iter 68: Residual Norm = 1.19122e-02
+Iter 69: Residual Norm = 1.07217e-02
+Iter 70: Residual Norm = 9.65053e-03
+Iter 71: Residual Norm = 8.68676e-03
+Iter 72: Residual Norm = 7.81957e-03
+Iter 73: Residual Norm = 7.03924e-03
+Iter 74: Residual Norm = 6.33703e-03
+Iter 75: Residual Norm = 5.70510e-03
+Iter 76: Residual Norm = 5.13638e-03
+Iter 77: Residual Norm = 4.62454e-03
+Iter 78: Residual Norm = 4.16387e-03
+Iter 79: Residual Norm = 3.74923e-03
+Iter 80: Residual Norm = 3.37600e-03
+Iter 81: Residual Norm = 3.04005e-03
+Iter 82: Residual Norm = 2.73762e-03
+Iter 83: Residual Norm = 2.46537e-03
+Iter 84: Residual Norm = 2.22028e-03
+Iter 85: Residual Norm = 1.99962e-03
+Iter 86: Residual Norm = 1.80095e-03
+Iter 87: Residual Norm = 1.62208e-03
+Iter 88: Residual Norm = 1.46103e-03
+Iter 89: Residual Norm = 1.31601e-03
+Iter 90: Residual Norm = 1.18542e-03
+Iter 91: Residual Norm = 1.06783e-03
+Iter 92: Residual Norm = 9.61929e-04
+Iter 93: Residual Norm = 8.66562e-04
+Iter 94: Residual Norm = 7.80674e-04
+Iter 95: Residual Norm = 7.03321e-04
+Iter 96: Residual Norm = 6.33652e-04
+Iter 97: Residual Norm = 5.70901e-04
+Iter 98: Residual Norm = 5.14380e-04
+Iter 99: Residual Norm = 4.63468e-04
+Iter 100: Residual Norm = 4.17608e-04
+Iter 101: Residual Norm = 3.76296e-04
+Iter 102: Residual Norm = 3.39081e-04
+Iter 103: Residual Norm = 3.05555e-04
+Iter 104: Residual Norm = 2.75351e-04
+Iter 105: Residual Norm = 2.48139e-04
+Iter 106: Residual Norm = 2.23623e-04
+Iter 107: Residual Norm = 2.01534e-04
+Iter 108: Residual Norm = 1.81632e-04
+Iter 109: Residual Norm = 1.63699e-04
+Iter 110: Residual Norm = 1.47541e-04
+Iter 111: Residual Norm = 1.32980e-04
+Iter 112: Residual Norm = 1.19860e-04
+Iter 113: Residual Norm = 1.08037e-04
+Iter 114: Residual Norm = 9.73820e-05
+Iter 115: Residual Norm = 8.77801e-05
+Iter 116: Residual Norm = 7.91267e-05
+Iter 117: Residual Norm = 7.13281e-05
+Iter 118: Residual Norm = 6.42994e-05
+Iter 119: Residual Norm = 5.79647e-05
+Iter 120: Residual Norm = 5.22551e-05
+Iter 121: Residual Norm = 4.71090e-05
+Iter 122: Residual Norm = 4.24705e-05
+Iter 123: Residual Norm = 3.82895e-05
+Iter 124: Residual Norm = 3.45209e-05
+Iter 125: Residual Norm = 3.11237e-05
+Iter 126: Residual Norm = 2.80615e-05
+Iter 127: Residual Norm = 2.53010e-05
+Iter 128: Residual Norm = 2.28125e-05
+Iter 129: Residual Norm = 2.05691e-05
+Iter 130: Residual Norm = 1.85467e-05
+Iter 131: Residual Norm = 1.67234e-05
+Iter 132: Residual Norm = 1.50797e-05
+Iter 133: Residual Norm = 1.35977e-05
+Iter 134: Residual Norm = 1.22616e-05
+Iter 135: Residual Norm = 1.10570e-05
+Iter 136: Residual Norm = 9.97084e-06
+Iter 137: Residual Norm = 8.99155e-06
+Iter 138: Residual Norm = 8.10858e-06
+Iter 139: Residual Norm = 7.31242e-06
+Iter 140: Residual Norm = 6.59454e-06
+Iter 141: Residual Norm = 5.94723e-06
+Iter 142: Residual Norm = 5.36354e-06
+Iter 143: Residual Norm = 4.83720e-06
+Iter 144: Residual Norm = 4.36258e-06
+Iter 145: Residual Norm = 3.93458e-06
+Iter 146: Residual Norm = 3.54862e-06
+Iter 147: Residual Norm = 3.20057e-06
+Iter 148: Residual Norm = 2.88669e-06
+Iter 149: Residual Norm = 2.60363e-06
+Iter 150: Residual Norm = 2.34835e-06
+Iter 151: Residual Norm = 2.11814e-06
+Iter 152: Residual Norm = 1.91051e-06
+Iter 153: Residual Norm = 1.72326e-06
+Iter 154: Residual Norm = 1.55438e-06
+Iter 155: Residual Norm = 1.40206e-06
+Iter 156: Residual Norm = 1.26469e-06
+Iter 157: Residual Norm = 1.14079e-06
+Iter 158: Residual Norm = 1.02904e-06
+Iter 159: Residual Norm = 9.28245e-07
+LOAD STEP 1 CONVERGED.
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT      X-ROTATION        Y-ROTATION        Z-ROTATION
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2              -1.41009e-03      -2.49737e-03       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    3              -2.82017e-03       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    4               9.63824e-19      -5.89302e-03       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    5              -1.41009e-03      -3.39565e-03       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    6              -2.82017e-03      -5.89302e-03       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    7               1.84519e-03      -8.35166e-04       7.89477e-03       0.00000e+00       0.00000e+00       0.00000e+00
+    8              -1.41009e-03      -3.23377e-03       2.47034e-03       0.00000e+00       0.00000e+00       0.00000e+00
+    9              -4.66537e-03      -8.35166e-04       7.89477e-03       0.00000e+00       0.00000e+00       0.00000e+00
+   10               1.84519e-03      -5.05785e-03       7.89477e-03       0.00000e+00       0.00000e+00       0.00000e+00
+   11              -1.41009e-03      -2.65925e-03       2.47034e-03       0.00000e+00       0.00000e+00       0.00000e+00
+   12              -4.66537e-03      -5.05785e-03       7.89477e-03       0.00000e+00       0.00000e+00       0.00000e+00
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+node      X              Y              Z              XY              YZ              XZ
+NUMBER
+1   -3.71670e+02    -2.09587e+03     3.20712e+03    -4.80264e+02    -1.60609e+02     3.54845e+02
+    -4.95619e+02    -2.98769e+02     9.96852e+02    -4.80264e+02    -1.41615e+02    -3.90799e-14
+    -4.95619e+02    -2.98769e+02     9.96852e+02     4.80264e+02     1.41615e+02     8.52651e-14
+    -3.71670e+02    -2.09587e+03     3.20712e+03     4.80264e+02     1.60609e+02     3.54845e+02
+    -1.13180e+03    -1.50388e+03     3.15668e+03    -4.61270e+02    -1.60609e+02    -6.88315e+02
+    -1.31273e+03     1.60266e+02     8.89428e+02    -4.61270e+02    -1.41615e+02    -1.04316e+03
+    -1.31273e+03     1.60266e+02     8.89428e+02     4.61270e+02     1.41615e+02    -1.04316e+03
+    -1.13180e+03    -1.50388e+03     3.15668e+03     4.61270e+02     1.60609e+02    -6.88315e+02
+2   -4.95619e+02    -2.98769e+02     9.96852e+02     4.80264e+02    -1.41615e+02    -8.06466e-13
+    -3.71670e+02    -2.09587e+03     3.20712e+03     4.80264e+02    -1.60609e+02    -3.54845e+02
+    -3.71670e+02    -2.09587e+03     3.20712e+03    -4.80264e+02     1.60609e+02    -3.54845e+02
+    -4.95619e+02    -2.98769e+02     9.96852e+02    -4.80264e+02     1.41615e+02    -4.26326e-14
+    -1.31273e+03     1.60266e+02     8.89428e+02     4.61270e+02    -1.41615e+02     1.04316e+03
+    -1.13180e+03    -1.50388e+03     3.15668e+03     4.61270e+02    -1.60609e+02     6.88315e+02
+    -1.13180e+03    -1.50388e+03     3.15668e+03    -4.61270e+02     1.60609e+02     6.88315e+02
+    -1.31273e+03     1.60266e+02     8.89428e+02    -4.61270e+02     1.41615e+02     1.04316e+03
+
+===============================================
+   LOAD STEP 2 STARTING...
+===============================================
+Iter 1: Residual Norm = 6.26364e+02
+Iter 2: Residual Norm = 2.31459e+02
+Iter 3: Residual Norm = 1.26882e+02
+Iter 4: Residual Norm = 1.00434e+02
+Iter 5: Residual Norm = 9.31236e+01
+Iter 6: Residual Norm = 9.00399e+01
+Iter 7: Residual Norm = 8.79343e+01
+Iter 8: Residual Norm = 8.60763e+01
+Iter 9: Residual Norm = 8.42884e+01
+Iter 10: Residual Norm = 8.25289e+01
+Iter 11: Residual Norm = 8.07920e+01
+Iter 12: Residual Norm = 7.90803e+01
+Iter 13: Residual Norm = 7.73972e+01
+Iter 14: Residual Norm = 7.57453e+01
+Iter 15: Residual Norm = 7.41260e+01
+Iter 16: Residual Norm = 7.25398e+01
+Iter 17: Residual Norm = 7.09868e+01
+Iter 18: Residual Norm = 6.94669e+01
+Iter 19: Residual Norm = 6.79794e+01
+Iter 20: Residual Norm = 6.65240e+01
+Iter 21: Residual Norm = 6.50999e+01
+Iter 22: Residual Norm = 6.37066e+01
+Iter 23: Residual Norm = 6.23433e+01
+Iter 24: Residual Norm = 6.10095e+01
+Iter 25: Residual Norm = 5.97045e+01
+Iter 26: Residual Norm = 5.84277e+01
+Iter 27: Residual Norm = 5.71785e+01
+Iter 28: Residual Norm = 5.59562e+01
+Iter 29: Residual Norm = 5.47603e+01
+Iter 30: Residual Norm = 5.35903e+01
+Iter 31: Residual Norm = 5.24454e+01
+Iter 32: Residual Norm = 5.13252e+01
+Iter 33: Residual Norm = 5.02292e+01
+Iter 34: Residual Norm = 4.91568e+01
+Iter 35: Residual Norm = 4.81076e+01
+Iter 36: Residual Norm = 4.70809e+01
+Iter 37: Residual Norm = 4.60763e+01
+Iter 38: Residual Norm = 4.50933e+01
+Iter 39: Residual Norm = 4.41315e+01
+Iter 40: Residual Norm = 4.31904e+01
+Iter 41: Residual Norm = 4.22696e+01
+Iter 42: Residual Norm = 4.13685e+01
+Iter 43: Residual Norm = 4.04869e+01
+Iter 44: Residual Norm = 3.96241e+01
+Iter 45: Residual Norm = 3.87800e+01
+Iter 46: Residual Norm = 3.79539e+01
+Iter 47: Residual Norm = 3.71456e+01
+Iter 48: Residual Norm = 3.63547e+01
+Iter 49: Residual Norm = 3.55807e+01
+Iter 50: Residual Norm = 3.48234e+01
+Iter 51: Residual Norm = 3.40823e+01
+Iter 52: Residual Norm = 3.33571e+01
+Iter 53: Residual Norm = 3.26474e+01
+Iter 54: Residual Norm = 3.19530e+01
+Iter 55: Residual Norm = 3.12735e+01
+Iter 56: Residual Norm = 3.06086e+01
+Iter 57: Residual Norm = 2.99578e+01
+Iter 58: Residual Norm = 2.93211e+01
+Iter 59: Residual Norm = 2.86980e+01
+Iter 60: Residual Norm = 2.80882e+01
+Iter 61: Residual Norm = 2.74915e+01
+Iter 62: Residual Norm = 2.69076e+01
+Iter 63: Residual Norm = 2.63361e+01
+Iter 64: Residual Norm = 2.57769e+01
+Iter 65: Residual Norm = 2.52297e+01
+Iter 66: Residual Norm = 2.46942e+01
+Iter 67: Residual Norm = 2.41701e+01
+Iter 68: Residual Norm = 2.36573e+01
+Iter 69: Residual Norm = 2.31554e+01
+Iter 70: Residual Norm = 2.26642e+01
+Iter 71: Residual Norm = 2.21836e+01
+Iter 72: Residual Norm = 2.17132e+01
+Iter 73: Residual Norm = 2.12529e+01
+Iter 74: Residual Norm = 2.08024e+01
+Iter 75: Residual Norm = 2.03615e+01
+Iter 76: Residual Norm = 1.99300e+01
+Iter 77: Residual Norm = 1.95078e+01
+Iter 78: Residual Norm = 1.90946e+01
+Iter 79: Residual Norm = 1.86902e+01
+Iter 80: Residual Norm = 1.82944e+01
+Iter 81: Residual Norm = 1.79071e+01
+Iter 82: Residual Norm = 1.75280e+01
+Iter 83: Residual Norm = 1.71570e+01
+Iter 84: Residual Norm = 1.67940e+01
+Iter 85: Residual Norm = 1.64386e+01
+Iter 86: Residual Norm = 1.60909e+01
+Iter 87: Residual Norm = 1.57506e+01
+Iter 88: Residual Norm = 1.54175e+01
+Iter 89: Residual Norm = 1.50915e+01
+Iter 90: Residual Norm = 1.47725e+01
+Iter 91: Residual Norm = 1.44603e+01
+Iter 92: Residual Norm = 1.41547e+01
+Iter 93: Residual Norm = 1.38556e+01
+Iter 94: Residual Norm = 1.35629e+01
+Iter 95: Residual Norm = 1.32764e+01
+Iter 96: Residual Norm = 1.29961e+01
+Iter 97: Residual Norm = 1.27217e+01
+Iter 98: Residual Norm = 1.24531e+01
+Iter 99: Residual Norm = 1.21903e+01
+Iter 100: Residual Norm = 1.19330e+01
+Iter 101: Residual Norm = 1.16812e+01
+Iter 102: Residual Norm = 1.14348e+01
+Iter 103: Residual Norm = 1.11936e+01
+Iter 104: Residual Norm = 1.09576e+01
+Iter 105: Residual Norm = 1.07265e+01
+Iter 106: Residual Norm = 1.05004e+01
+Iter 107: Residual Norm = 1.02791e+01
+Iter 108: Residual Norm = 1.00625e+01
+Iter 109: Residual Norm = 9.85045e+00
+Iter 110: Residual Norm = 9.64295e+00
+Iter 111: Residual Norm = 9.43985e+00
+Iter 112: Residual Norm = 9.24106e+00
+Iter 113: Residual Norm = 9.04650e+00
+Iter 114: Residual Norm = 8.85606e+00
+Iter 115: Residual Norm = 8.66967e+00
+Iter 116: Residual Norm = 8.48724e+00
+Iter 117: Residual Norm = 8.30868e+00
+Iter 118: Residual Norm = 8.13391e+00
+Iter 119: Residual Norm = 7.96284e+00
+Iter 120: Residual Norm = 7.79541e+00
+Iter 121: Residual Norm = 7.63152e+00
+Iter 122: Residual Norm = 7.47111e+00
+Iter 123: Residual Norm = 7.31411e+00
+Iter 124: Residual Norm = 7.16043e+00
+Iter 125: Residual Norm = 7.01001e+00
+Iter 126: Residual Norm = 6.86278e+00
+Iter 127: Residual Norm = 6.71867e+00
+Iter 128: Residual Norm = 6.57761e+00
+Iter 129: Residual Norm = 6.43954e+00
+Iter 130: Residual Norm = 6.30439e+00
+Iter 131: Residual Norm = 6.17211e+00
+Iter 132: Residual Norm = 6.04263e+00
+Iter 133: Residual Norm = 5.91589e+00
+Iter 134: Residual Norm = 5.79183e+00
+Iter 135: Residual Norm = 5.67040e+00
+Iter 136: Residual Norm = 5.55154e+00
+Iter 137: Residual Norm = 5.43520e+00
+Iter 138: Residual Norm = 5.32131e+00
+Iter 139: Residual Norm = 5.20984e+00
+Iter 140: Residual Norm = 5.10072e+00
+Iter 141: Residual Norm = 4.99391e+00
+Iter 142: Residual Norm = 4.88936e+00
+Iter 143: Residual Norm = 4.78702e+00
+Iter 144: Residual Norm = 4.68684e+00
+Iter 145: Residual Norm = 4.58878e+00
+Iter 146: Residual Norm = 4.49279e+00
+Iter 147: Residual Norm = 4.39883e+00
+Iter 148: Residual Norm = 4.30685e+00
+Iter 149: Residual Norm = 4.21682e+00
+Iter 150: Residual Norm = 4.12868e+00
+Iter 151: Residual Norm = 4.04241e+00
+Iter 152: Residual Norm = 3.95796e+00
+Iter 153: Residual Norm = 3.87529e+00
+Iter 154: Residual Norm = 3.79437e+00
+Iter 155: Residual Norm = 3.71515e+00
+Iter 156: Residual Norm = 3.63761e+00
+Iter 157: Residual Norm = 3.56170e+00
+Iter 158: Residual Norm = 3.48739e+00
+Iter 159: Residual Norm = 3.41465e+00
+Iter 160: Residual Norm = 3.34344e+00
+Iter 161: Residual Norm = 3.27374e+00
+Iter 162: Residual Norm = 3.20550e+00
+Iter 163: Residual Norm = 3.13870e+00
+Iter 164: Residual Norm = 3.07330e+00
+Iter 165: Residual Norm = 3.00929e+00
+Iter 166: Residual Norm = 2.94662e+00
+Iter 167: Residual Norm = 2.88527e+00
+Iter 168: Residual Norm = 2.82522e+00
+Iter 169: Residual Norm = 2.76643e+00
+Iter 170: Residual Norm = 2.70887e+00
+Iter 171: Residual Norm = 2.65253e+00
+Iter 172: Residual Norm = 2.59737e+00
+Iter 173: Residual Norm = 2.54337e+00
+Iter 174: Residual Norm = 2.49051e+00
+Iter 175: Residual Norm = 2.43876e+00
+Iter 176: Residual Norm = 2.38810e+00
+Iter 177: Residual Norm = 2.33850e+00
+Iter 178: Residual Norm = 2.28994e+00
+Iter 179: Residual Norm = 2.24241e+00
+Iter 180: Residual Norm = 2.19587e+00
+Iter 181: Residual Norm = 2.15031e+00
+Iter 182: Residual Norm = 2.10571e+00
+Iter 183: Residual Norm = 2.06204e+00
+Iter 184: Residual Norm = 2.01929e+00
+Iter 185: Residual Norm = 1.97744e+00
+Iter 186: Residual Norm = 1.93647e+00
+Iter 187: Residual Norm = 1.89635e+00
+Iter 188: Residual Norm = 1.85708e+00
+Iter 189: Residual Norm = 1.81863e+00
+Iter 190: Residual Norm = 1.78098e+00
+Iter 191: Residual Norm = 1.74413e+00
+Iter 192: Residual Norm = 1.70805e+00
+Iter 193: Residual Norm = 1.67272e+00
+Iter 194: Residual Norm = 1.63814e+00
+Iter 195: Residual Norm = 1.60427e+00
+Iter 196: Residual Norm = 1.57112e+00
+Iter 197: Residual Norm = 1.53866e+00
+Iter 198: Residual Norm = 1.50688e+00
+Iter 199: Residual Norm = 1.47577e+00
+Iter 200: Residual Norm = 1.44531e+00
+Iter 201: Residual Norm = 1.41548e+00
+Iter 202: Residual Norm = 1.38628e+00
+Iter 203: Residual Norm = 1.35769e+00
+Iter 204: Residual Norm = 1.32969e+00
+Iter 205: Residual Norm = 1.30229e+00
+Iter 206: Residual Norm = 1.27545e+00
+Iter 207: Residual Norm = 1.24918e+00
+Iter 208: Residual Norm = 1.22345e+00
+Iter 209: Residual Norm = 1.19826e+00
+Iter 210: Residual Norm = 1.17360e+00
+Iter 211: Residual Norm = 1.14945e+00
+Iter 212: Residual Norm = 1.12580e+00
+Iter 213: Residual Norm = 1.10265e+00
+Iter 214: Residual Norm = 1.07999e+00
+Iter 215: Residual Norm = 1.05779e+00
+Iter 216: Residual Norm = 1.03606e+00
+Iter 217: Residual Norm = 1.01478e+00
+Iter 218: Residual Norm = 9.93942e-01
+Iter 219: Residual Norm = 9.73540e-01
+Iter 220: Residual Norm = 9.53563e-01
+Iter 221: Residual Norm = 9.34001e-01
+Iter 222: Residual Norm = 9.14848e-01
+Iter 223: Residual Norm = 8.96092e-01
+Iter 224: Residual Norm = 8.77728e-01
+Iter 225: Residual Norm = 8.59745e-01
+Iter 226: Residual Norm = 8.42136e-01
+Iter 227: Residual Norm = 8.24893e-01
+Iter 228: Residual Norm = 8.08009e-01
+Iter 229: Residual Norm = 7.91476e-01
+Iter 230: Residual Norm = 7.75286e-01
+Iter 231: Residual Norm = 7.59433e-01
+Iter 232: Residual Norm = 7.43909e-01
+Iter 233: Residual Norm = 7.28707e-01
+Iter 234: Residual Norm = 7.13821e-01
+Iter 235: Residual Norm = 6.99244e-01
+Iter 236: Residual Norm = 6.84969e-01
+Iter 237: Residual Norm = 6.70990e-01
+Iter 238: Residual Norm = 6.57301e-01
+Iter 239: Residual Norm = 6.43896e-01
+Iter 240: Residual Norm = 6.30768e-01
+Iter 241: Residual Norm = 6.17913e-01
+Iter 242: Residual Norm = 6.05324e-01
+Iter 243: Residual Norm = 5.92996e-01
+Iter 244: Residual Norm = 5.80922e-01
+Iter 245: Residual Norm = 5.69099e-01
+Iter 246: Residual Norm = 5.57520e-01
+Iter 247: Residual Norm = 5.46181e-01
+Iter 248: Residual Norm = 5.35077e-01
+Iter 249: Residual Norm = 5.24201e-01
+Iter 250: Residual Norm = 5.13551e-01
+Iter 251: Residual Norm = 5.03121e-01
+Iter 252: Residual Norm = 4.92906e-01
+Iter 253: Residual Norm = 4.82902e-01
+Iter 254: Residual Norm = 4.73105e-01
+Iter 255: Residual Norm = 4.63510e-01
+Iter 256: Residual Norm = 4.54113e-01
+Iter 257: Residual Norm = 4.44909e-01
+Iter 258: Residual Norm = 4.35896e-01
+Iter 259: Residual Norm = 4.27068e-01
+Iter 260: Residual Norm = 4.18422e-01
+Iter 261: Residual Norm = 4.09954e-01
+Iter 262: Residual Norm = 4.01661e-01
+Iter 263: Residual Norm = 3.93538e-01
+Iter 264: Residual Norm = 3.85583e-01
+Iter 265: Residual Norm = 3.77791e-01
+Iter 266: Residual Norm = 3.70160e-01
+Iter 267: Residual Norm = 3.62686e-01
+Iter 268: Residual Norm = 3.55365e-01
+Iter 269: Residual Norm = 3.48194e-01
+Iter 270: Residual Norm = 3.41171e-01
+Iter 271: Residual Norm = 3.34293e-01
+Iter 272: Residual Norm = 3.27555e-01
+Iter 273: Residual Norm = 3.20956e-01
+Iter 274: Residual Norm = 3.14492e-01
+Iter 275: Residual Norm = 3.08161e-01
+Iter 276: Residual Norm = 3.01959e-01
+Iter 277: Residual Norm = 2.95885e-01
+Iter 278: Residual Norm = 2.89935e-01
+Iter 279: Residual Norm = 2.84107e-01
+Iter 280: Residual Norm = 2.78399e-01
+Iter 281: Residual Norm = 2.72807e-01
+Iter 282: Residual Norm = 2.67330e-01
+Iter 283: Residual Norm = 2.61965e-01
+Iter 284: Residual Norm = 2.56709e-01
+Iter 285: Residual Norm = 2.51561e-01
+Iter 286: Residual Norm = 2.46518e-01
+Iter 287: Residual Norm = 2.41579e-01
+Iter 288: Residual Norm = 2.36740e-01
+Iter 289: Residual Norm = 2.32000e-01
+Iter 290: Residual Norm = 2.27357e-01
+Iter 291: Residual Norm = 2.22808e-01
+Iter 292: Residual Norm = 2.18352e-01
+Iter 293: Residual Norm = 2.13987e-01
+Iter 294: Residual Norm = 2.09711e-01
+Iter 295: Residual Norm = 2.05522e-01
+Iter 296: Residual Norm = 2.01419e-01
+Iter 297: Residual Norm = 1.97399e-01
+Iter 298: Residual Norm = 1.93461e-01
+Iter 299: Residual Norm = 1.89603e-01
+Iter 300: Residual Norm = 1.85823e-01
+Iter 301: Residual Norm = 1.82121e-01
+Iter 302: Residual Norm = 1.78493e-01
+Iter 303: Residual Norm = 1.74940e-01
+Iter 304: Residual Norm = 1.71458e-01
+Iter 305: Residual Norm = 1.68047e-01
+Iter 306: Residual Norm = 1.64705e-01
+Iter 307: Residual Norm = 1.61432e-01
+Iter 308: Residual Norm = 1.58224e-01
+Iter 309: Residual Norm = 1.55082e-01
+Iter 310: Residual Norm = 1.52003e-01
+Iter 311: Residual Norm = 1.48987e-01
+Iter 312: Residual Norm = 1.46031e-01
+Iter 313: Residual Norm = 1.43136e-01
+Iter 314: Residual Norm = 1.40299e-01
+Iter 315: Residual Norm = 1.37520e-01
+Iter 316: Residual Norm = 1.34796e-01
+Iter 317: Residual Norm = 1.32128e-01
+Iter 318: Residual Norm = 1.29514e-01
+Iter 319: Residual Norm = 1.26952e-01
+Iter 320: Residual Norm = 1.24443e-01
+Iter 321: Residual Norm = 1.21983e-01
+Iter 322: Residual Norm = 1.19574e-01
+Iter 323: Residual Norm = 1.17213e-01
+Iter 324: Residual Norm = 1.14900e-01
+Iter 325: Residual Norm = 1.12633e-01
+Iter 326: Residual Norm = 1.10412e-01
+Iter 327: Residual Norm = 1.08236e-01
+Iter 328: Residual Norm = 1.06103e-01
+Iter 329: Residual Norm = 1.04013e-01
+Iter 330: Residual Norm = 1.01966e-01
+Iter 331: Residual Norm = 9.99593e-02
+Iter 332: Residual Norm = 9.79931e-02
+Iter 333: Residual Norm = 9.60665e-02
+Iter 334: Residual Norm = 9.41785e-02
+Iter 335: Residual Norm = 9.23285e-02
+Iter 336: Residual Norm = 9.05155e-02
+Iter 337: Residual Norm = 8.87390e-02
+Iter 338: Residual Norm = 8.69980e-02
+Iter 339: Residual Norm = 8.52919e-02
+Iter 340: Residual Norm = 8.36200e-02
+Iter 341: Residual Norm = 8.19816e-02
+Iter 342: Residual Norm = 8.03759e-02
+Iter 343: Residual Norm = 7.88024e-02
+Iter 344: Residual Norm = 7.72604e-02
+Iter 345: Residual Norm = 7.57492e-02
+Iter 346: Residual Norm = 7.42681e-02
+Iter 347: Residual Norm = 7.28167e-02
+Iter 348: Residual Norm = 7.13942e-02
+Iter 349: Residual Norm = 7.00001e-02
+Iter 350: Residual Norm = 6.86339e-02
+Iter 351: Residual Norm = 6.72948e-02
+Iter 352: Residual Norm = 6.59825e-02
+Iter 353: Residual Norm = 6.46963e-02
+Iter 354: Residual Norm = 6.34357e-02
+Iter 355: Residual Norm = 6.22003e-02
+Iter 356: Residual Norm = 6.09894e-02
+Iter 357: Residual Norm = 5.98026e-02
+Iter 358: Residual Norm = 5.86393e-02
+Iter 359: Residual Norm = 5.74992e-02
+Iter 360: Residual Norm = 5.63818e-02
+Iter 361: Residual Norm = 5.52865e-02
+Iter 362: Residual Norm = 5.42130e-02
+Iter 363: Residual Norm = 5.31608e-02
+Iter 364: Residual Norm = 5.21294e-02
+Iter 365: Residual Norm = 5.11185e-02
+Iter 366: Residual Norm = 5.01276e-02
+Iter 367: Residual Norm = 4.91563e-02
+Iter 368: Residual Norm = 4.82043e-02
+Iter 369: Residual Norm = 4.72711e-02
+Iter 370: Residual Norm = 4.63564e-02
+Iter 371: Residual Norm = 4.54597e-02
+Iter 372: Residual Norm = 4.45808e-02
+Iter 373: Residual Norm = 4.37192e-02
+Iter 374: Residual Norm = 4.28747e-02
+Iter 375: Residual Norm = 4.20468e-02
+Iter 376: Residual Norm = 4.12352e-02
+Iter 377: Residual Norm = 4.04397e-02
+Iter 378: Residual Norm = 3.96598e-02
+Iter 379: Residual Norm = 3.88953e-02
+Iter 380: Residual Norm = 3.81459e-02
+Iter 381: Residual Norm = 3.74112e-02
+Iter 382: Residual Norm = 3.66910e-02
+Iter 383: Residual Norm = 3.59849e-02
+Iter 384: Residual Norm = 3.52927e-02
+Iter 385: Residual Norm = 3.46141e-02
+Iter 386: Residual Norm = 3.39489e-02
+Iter 387: Residual Norm = 3.32967e-02
+Iter 388: Residual Norm = 3.26573e-02
+Iter 389: Residual Norm = 3.20304e-02
+Iter 390: Residual Norm = 3.14159e-02
+Iter 391: Residual Norm = 3.08134e-02
+Iter 392: Residual Norm = 3.02226e-02
+Iter 393: Residual Norm = 2.96435e-02
+Iter 394: Residual Norm = 2.90757e-02
+Iter 395: Residual Norm = 2.85190e-02
+Iter 396: Residual Norm = 2.79732e-02
+Iter 397: Residual Norm = 2.74380e-02
+Iter 398: Residual Norm = 2.69134e-02
+Iter 399: Residual Norm = 2.63989e-02
+Iter 400: Residual Norm = 2.58945e-02
+Iter 401: Residual Norm = 2.54000e-02
+Iter 402: Residual Norm = 2.49151e-02
+Iter 403: Residual Norm = 2.44396e-02
+Iter 404: Residual Norm = 2.39734e-02
+Iter 405: Residual Norm = 2.35163e-02
+Iter 406: Residual Norm = 2.30681e-02
+Iter 407: Residual Norm = 2.26286e-02
+Iter 408: Residual Norm = 2.21977e-02
+Iter 409: Residual Norm = 2.17751e-02
+Iter 410: Residual Norm = 2.13608e-02
+Iter 411: Residual Norm = 2.09545e-02
+Iter 412: Residual Norm = 2.05561e-02
+Iter 413: Residual Norm = 2.01654e-02
+Iter 414: Residual Norm = 1.97824e-02
+Iter 415: Residual Norm = 1.94067e-02
+Iter 416: Residual Norm = 1.90383e-02
+Iter 417: Residual Norm = 1.86771e-02
+Iter 418: Residual Norm = 1.83228e-02
+Iter 419: Residual Norm = 1.79755e-02
+Iter 420: Residual Norm = 1.76348e-02
+Iter 421: Residual Norm = 1.73007e-02
+Iter 422: Residual Norm = 1.69731e-02
+Iter 423: Residual Norm = 1.66518e-02
+Iter 424: Residual Norm = 1.63367e-02
+Iter 425: Residual Norm = 1.60278e-02
+Iter 426: Residual Norm = 1.57247e-02
+Iter 427: Residual Norm = 1.54275e-02
+Iter 428: Residual Norm = 1.51361e-02
+Iter 429: Residual Norm = 1.48502e-02
+Iter 430: Residual Norm = 1.45699e-02
+Iter 431: Residual Norm = 1.42950e-02
+Iter 432: Residual Norm = 1.40254e-02
+Iter 433: Residual Norm = 1.37609e-02
+Iter 434: Residual Norm = 1.35015e-02
+Iter 435: Residual Norm = 1.32472e-02
+Iter 436: Residual Norm = 1.29977e-02
+Iter 437: Residual Norm = 1.27530e-02
+Iter 438: Residual Norm = 1.25130e-02
+Iter 439: Residual Norm = 1.22776e-02
+Iter 440: Residual Norm = 1.20467e-02
+Iter 441: Residual Norm = 1.18203e-02
+Iter 442: Residual Norm = 1.15981e-02
+Iter 443: Residual Norm = 1.13803e-02
+Iter 444: Residual Norm = 1.11666e-02
+Iter 445: Residual Norm = 1.09570e-02
+Iter 446: Residual Norm = 1.07514e-02
+Iter 447: Residual Norm = 1.05498e-02
+Iter 448: Residual Norm = 1.03520e-02
+Iter 449: Residual Norm = 1.01580e-02
+Iter 450: Residual Norm = 9.96766e-03
+Iter 451: Residual Norm = 9.78099e-03
+Iter 452: Residual Norm = 9.59787e-03
+Iter 453: Residual Norm = 9.41825e-03
+Iter 454: Residual Norm = 9.24206e-03
+Iter 455: Residual Norm = 9.06922e-03
+Iter 456: Residual Norm = 8.89968e-03
+Iter 457: Residual Norm = 8.73337e-03
+Iter 458: Residual Norm = 8.57022e-03
+Iter 459: Residual Norm = 8.41018e-03
+Iter 460: Residual Norm = 8.25318e-03
+Iter 461: Residual Norm = 8.09916e-03
+Iter 462: Residual Norm = 7.94808e-03
+Iter 463: Residual Norm = 7.79986e-03
+Iter 464: Residual Norm = 7.65446e-03
+Iter 465: Residual Norm = 7.51182e-03
+Iter 466: Residual Norm = 7.37188e-03
+Iter 467: Residual Norm = 7.23460e-03
+Iter 468: Residual Norm = 7.09992e-03
+Iter 469: Residual Norm = 6.96780e-03
+Iter 470: Residual Norm = 6.83817e-03
+Iter 471: Residual Norm = 6.71100e-03
+Iter 472: Residual Norm = 6.58624e-03
+Iter 473: Residual Norm = 6.46384e-03
+Iter 474: Residual Norm = 6.34376e-03
+Iter 475: Residual Norm = 6.22594e-03
+Iter 476: Residual Norm = 6.11035e-03
+Iter 477: Residual Norm = 5.99695e-03
+Iter 478: Residual Norm = 5.88568e-03
+Iter 479: Residual Norm = 5.77652e-03
+Iter 480: Residual Norm = 5.66941e-03
+Iter 481: Residual Norm = 5.56433e-03
+Iter 482: Residual Norm = 5.46123e-03
+Iter 483: Residual Norm = 5.36007e-03
+Iter 484: Residual Norm = 5.26081e-03
+Iter 485: Residual Norm = 5.16343e-03
+Iter 486: Residual Norm = 5.06787e-03
+Iter 487: Residual Norm = 4.97412e-03
+Iter 488: Residual Norm = 4.88213e-03
+Iter 489: Residual Norm = 4.79187e-03
+Iter 490: Residual Norm = 4.70330e-03
+Iter 491: Residual Norm = 4.61640e-03
+Iter 492: Residual Norm = 4.53113e-03
+Iter 493: Residual Norm = 4.44747e-03
+Iter 494: Residual Norm = 4.36537e-03
+Iter 495: Residual Norm = 4.28481e-03
+Iter 496: Residual Norm = 4.20576e-03
+Iter 497: Residual Norm = 4.12820e-03
+Iter 498: Residual Norm = 4.05209e-03
+Iter 499: Residual Norm = 3.97740e-03
+Iter 500: Residual Norm = 3.90411e-03
+Iter 501: Residual Norm = 3.83220e-03
+Iter 502: Residual Norm = 3.76162e-03
+Iter 503: Residual Norm = 3.69237e-03
+Iter 504: Residual Norm = 3.62442e-03
+Iter 505: Residual Norm = 3.55773e-03
+Iter 506: Residual Norm = 3.49229e-03
+Iter 507: Residual Norm = 3.42807e-03
+Iter 508: Residual Norm = 3.36506e-03
+Iter 509: Residual Norm = 3.30321e-03
+Iter 510: Residual Norm = 3.24252e-03
+Iter 511: Residual Norm = 3.18297e-03
+Iter 512: Residual Norm = 3.12452e-03
+Iter 513: Residual Norm = 3.06716e-03
+Iter 514: Residual Norm = 3.01087e-03
+Iter 515: Residual Norm = 2.95563e-03
+Iter 516: Residual Norm = 2.90142e-03
+Iter 517: Residual Norm = 2.84822e-03
+Iter 518: Residual Norm = 2.79600e-03
+Iter 519: Residual Norm = 2.74476e-03
+Iter 520: Residual Norm = 2.69447e-03
+Iter 521: Residual Norm = 2.64512e-03
+Iter 522: Residual Norm = 2.59668e-03
+Iter 523: Residual Norm = 2.54914e-03
+Iter 524: Residual Norm = 2.50248e-03
+Iter 525: Residual Norm = 2.45669e-03
+Iter 526: Residual Norm = 2.41175e-03
+Iter 527: Residual Norm = 2.36765e-03
+Iter 528: Residual Norm = 2.32436e-03
+Iter 529: Residual Norm = 2.28187e-03
+Iter 530: Residual Norm = 2.24017e-03
+Iter 531: Residual Norm = 2.19924e-03
+Iter 532: Residual Norm = 2.15907e-03
+Iter 533: Residual Norm = 2.11965e-03
+Iter 534: Residual Norm = 2.08095e-03
+Iter 535: Residual Norm = 2.04297e-03
+Iter 536: Residual Norm = 2.00569e-03
+Iter 537: Residual Norm = 1.96910e-03
+Iter 538: Residual Norm = 1.93319e-03
+Iter 539: Residual Norm = 1.89794e-03
+Iter 540: Residual Norm = 1.86334e-03
+Iter 541: Residual Norm = 1.82939e-03
+Iter 542: Residual Norm = 1.79605e-03
+Iter 543: Residual Norm = 1.76334e-03
+Iter 544: Residual Norm = 1.73122e-03
+Iter 545: Residual Norm = 1.69970e-03
+Iter 546: Residual Norm = 1.66876e-03
+Iter 547: Residual Norm = 1.63839e-03
+Iter 548: Residual Norm = 1.60858e-03
+Iter 549: Residual Norm = 1.57932e-03
+Iter 550: Residual Norm = 1.55059e-03
+Iter 551: Residual Norm = 1.52240e-03
+Iter 552: Residual Norm = 1.49473e-03
+Iter 553: Residual Norm = 1.46756e-03
+Iter 554: Residual Norm = 1.44089e-03
+Iter 555: Residual Norm = 1.41472e-03
+Iter 556: Residual Norm = 1.38902e-03
+Iter 557: Residual Norm = 1.36380e-03
+Iter 558: Residual Norm = 1.33904e-03
+Iter 559: Residual Norm = 1.31473e-03
+Iter 560: Residual Norm = 1.29088e-03
+Iter 561: Residual Norm = 1.26746e-03
+Iter 562: Residual Norm = 1.24446e-03
+Iter 563: Residual Norm = 1.22190e-03
+Iter 564: Residual Norm = 1.19974e-03
+Iter 565: Residual Norm = 1.17799e-03
+Iter 566: Residual Norm = 1.15664e-03
+Iter 567: Residual Norm = 1.13568e-03
+Iter 568: Residual Norm = 1.11511e-03
+Iter 569: Residual Norm = 1.09491e-03
+Iter 570: Residual Norm = 1.07508e-03
+Iter 571: Residual Norm = 1.05562e-03
+Iter 572: Residual Norm = 1.03651e-03
+Iter 573: Residual Norm = 1.01775e-03
+Iter 574: Residual Norm = 9.99330e-04
+Iter 575: Residual Norm = 9.81250e-04
+Iter 576: Residual Norm = 9.63501e-04
+Iter 577: Residual Norm = 9.46076e-04
+Iter 578: Residual Norm = 9.28969e-04
+Iter 579: Residual Norm = 9.12175e-04
+Iter 580: Residual Norm = 8.95688e-04
+Iter 581: Residual Norm = 8.79502e-04
+Iter 582: Residual Norm = 8.63611e-04
+Iter 583: Residual Norm = 8.48010e-04
+Iter 584: Residual Norm = 8.32694e-04
+Iter 585: Residual Norm = 8.17657e-04
+Iter 586: Residual Norm = 8.02894e-04
+Iter 587: Residual Norm = 7.88400e-04
+Iter 588: Residual Norm = 7.74171e-04
+Iter 589: Residual Norm = 7.60201e-04
+Iter 590: Residual Norm = 7.46485e-04
+Iter 591: Residual Norm = 7.33020e-04
+Iter 592: Residual Norm = 7.19799e-04
+Iter 593: Residual Norm = 7.06819e-04
+Iter 594: Residual Norm = 6.94075e-04
+Iter 595: Residual Norm = 6.81563e-04
+Iter 596: Residual Norm = 6.69279e-04
+Iter 597: Residual Norm = 6.57218e-04
+Iter 598: Residual Norm = 6.45377e-04
+Iter 599: Residual Norm = 6.33751e-04
+Iter 600: Residual Norm = 6.22336e-04
+Iter 601: Residual Norm = 6.11128e-04
+Iter 602: Residual Norm = 6.00124e-04
+Iter 603: Residual Norm = 5.89320e-04
+Iter 604: Residual Norm = 5.78713e-04
+Iter 605: Residual Norm = 5.68297e-04
+Iter 606: Residual Norm = 5.58071e-04
+Iter 607: Residual Norm = 5.48031e-04
+Iter 608: Residual Norm = 5.38172e-04
+Iter 609: Residual Norm = 5.28493e-04
+Iter 610: Residual Norm = 5.18989e-04
+Iter 611: Residual Norm = 5.09657e-04
+Iter 612: Residual Norm = 5.00494e-04
+Iter 613: Residual Norm = 4.91498e-04
+Iter 614: Residual Norm = 4.82664e-04
+Iter 615: Residual Norm = 4.73991e-04
+Iter 616: Residual Norm = 4.65475e-04
+Iter 617: Residual Norm = 4.57113e-04
+Iter 618: Residual Norm = 4.48902e-04
+Iter 619: Residual Norm = 4.40840e-04
+Iter 620: Residual Norm = 4.32924e-04
+Iter 621: Residual Norm = 4.25151e-04
+Iter 622: Residual Norm = 4.17519e-04
+Iter 623: Residual Norm = 4.10024e-04
+Iter 624: Residual Norm = 4.02666e-04
+Iter 625: Residual Norm = 3.95440e-04
+Iter 626: Residual Norm = 3.88345e-04
+Iter 627: Residual Norm = 3.81378e-04
+Iter 628: Residual Norm = 3.74537e-04
+Iter 629: Residual Norm = 3.67820e-04
+Iter 630: Residual Norm = 3.61224e-04
+Iter 631: Residual Norm = 3.54747e-04
+Iter 632: Residual Norm = 3.48388e-04
+Iter 633: Residual Norm = 3.42143e-04
+Iter 634: Residual Norm = 3.36010e-04
+Iter 635: Residual Norm = 3.29989e-04
+Iter 636: Residual Norm = 3.24076e-04
+Iter 637: Residual Norm = 3.18269e-04
+Iter 638: Residual Norm = 3.12568e-04
+Iter 639: Residual Norm = 3.06969e-04
+Iter 640: Residual Norm = 3.01472e-04
+Iter 641: Residual Norm = 2.96073e-04
+Iter 642: Residual Norm = 2.90772e-04
+Iter 643: Residual Norm = 2.85566e-04
+Iter 644: Residual Norm = 2.80454e-04
+Iter 645: Residual Norm = 2.75434e-04
+Iter 646: Residual Norm = 2.70505e-04
+Iter 647: Residual Norm = 2.65664e-04
+Iter 648: Residual Norm = 2.60911e-04
+Iter 649: Residual Norm = 2.56243e-04
+Iter 650: Residual Norm = 2.51659e-04
+Iter 651: Residual Norm = 2.47158e-04
+Iter 652: Residual Norm = 2.42737e-04
+Iter 653: Residual Norm = 2.38396e-04
+Iter 654: Residual Norm = 2.34134e-04
+Iter 655: Residual Norm = 2.29948e-04
+Iter 656: Residual Norm = 2.25837e-04
+Iter 657: Residual Norm = 2.21800e-04
+Iter 658: Residual Norm = 2.17836e-04
+Iter 659: Residual Norm = 2.13943e-04
+Iter 660: Residual Norm = 2.10120e-04
+Iter 661: Residual Norm = 2.06366e-04
+Iter 662: Residual Norm = 2.02679e-04
+Iter 663: Residual Norm = 1.99058e-04
+Iter 664: Residual Norm = 1.95503e-04
+Iter 665: Residual Norm = 1.92011e-04
+Iter 666: Residual Norm = 1.88582e-04
+Iter 667: Residual Norm = 1.85215e-04
+Iter 668: Residual Norm = 1.81908e-04
+Iter 669: Residual Norm = 1.78660e-04
+Iter 670: Residual Norm = 1.75471e-04
+Iter 671: Residual Norm = 1.72339e-04
+Iter 672: Residual Norm = 1.69263e-04
+Iter 673: Residual Norm = 1.66242e-04
+Iter 674: Residual Norm = 1.63276e-04
+Iter 675: Residual Norm = 1.60363e-04
+Iter 676: Residual Norm = 1.57502e-04
+Iter 677: Residual Norm = 1.54692e-04
+Iter 678: Residual Norm = 1.51933e-04
+Iter 679: Residual Norm = 1.49223e-04
+Iter 680: Residual Norm = 1.46561e-04
+Iter 681: Residual Norm = 1.43948e-04
+Iter 682: Residual Norm = 1.41381e-04
+Iter 683: Residual Norm = 1.38860e-04
+Iter 684: Residual Norm = 1.36385e-04
+Iter 685: Residual Norm = 1.33953e-04
+Iter 686: Residual Norm = 1.31566e-04
+Iter 687: Residual Norm = 1.29221e-04
+Iter 688: Residual Norm = 1.26918e-04
+Iter 689: Residual Norm = 1.24656e-04
+Iter 690: Residual Norm = 1.22435e-04
+Iter 691: Residual Norm = 1.20253e-04
+Iter 692: Residual Norm = 1.18111e-04
+Iter 693: Residual Norm = 1.16007e-04
+Iter 694: Residual Norm = 1.13940e-04
+Iter 695: Residual Norm = 1.11911e-04
+Iter 696: Residual Norm = 1.09918e-04
+Iter 697: Residual Norm = 1.07960e-04
+Iter 698: Residual Norm = 1.06038e-04
+Iter 699: Residual Norm = 1.04150e-04
+Iter 700: Residual Norm = 1.02295e-04
+Iter 701: Residual Norm = 1.00474e-04
+Iter 702: Residual Norm = 9.86853e-05
+Iter 703: Residual Norm = 9.69286e-05
+Iter 704: Residual Norm = 9.52034e-05
+Iter 705: Residual Norm = 9.35089e-05
+Iter 706: Residual Norm = 9.18448e-05
+Iter 707: Residual Norm = 9.02104e-05
+Iter 708: Residual Norm = 8.86052e-05
+Iter 709: Residual Norm = 8.70286e-05
+Iter 710: Residual Norm = 8.54802e-05
+Iter 711: Residual Norm = 8.39595e-05
+Iter 712: Residual Norm = 8.24660e-05
+Iter 713: Residual Norm = 8.09991e-05
+Iter 714: Residual Norm = 7.95584e-05
+Iter 715: Residual Norm = 7.81434e-05
+Iter 716: Residual Norm = 7.67537e-05
+Iter 717: Residual Norm = 7.53888e-05
+Iter 718: Residual Norm = 7.40482e-05
+Iter 719: Residual Norm = 7.27316e-05
+Iter 720: Residual Norm = 7.14385e-05
+Iter 721: Residual Norm = 7.01684e-05
+Iter 722: Residual Norm = 6.89210e-05
+Iter 723: Residual Norm = 6.76959e-05
+Iter 724: Residual Norm = 6.64926e-05
+Iter 725: Residual Norm = 6.53108e-05
+Iter 726: Residual Norm = 6.41500e-05
+Iter 727: Residual Norm = 6.30100e-05
+Iter 728: Residual Norm = 6.18903e-05
+Iter 729: Residual Norm = 6.07905e-05
+Iter 730: Residual Norm = 5.97104e-05
+Iter 731: Residual Norm = 5.86495e-05
+Iter 732: Residual Norm = 5.76075e-05
+Iter 733: Residual Norm = 5.65841e-05
+Iter 734: Residual Norm = 5.55790e-05
+Iter 735: Residual Norm = 5.45917e-05
+Iter 736: Residual Norm = 5.36221e-05
+Iter 737: Residual Norm = 5.26697e-05
+Iter 738: Residual Norm = 5.17343e-05
+Iter 739: Residual Norm = 5.08155e-05
+Iter 740: Residual Norm = 4.99132e-05
+Iter 741: Residual Norm = 4.90269e-05
+Iter 742: Residual Norm = 4.81563e-05
+Iter 743: Residual Norm = 4.73013e-05
+Iter 744: Residual Norm = 4.64615e-05
+Iter 745: Residual Norm = 4.56367e-05
+Iter 746: Residual Norm = 4.48266e-05
+Iter 747: Residual Norm = 4.40308e-05
+Iter 748: Residual Norm = 4.32493e-05
+Iter 749: Residual Norm = 4.24816e-05
+Iter 750: Residual Norm = 4.17277e-05
+Iter 751: Residual Norm = 4.09871e-05
+Iter 752: Residual Norm = 4.02597e-05
+Iter 753: Residual Norm = 3.95453e-05
+Iter 754: Residual Norm = 3.88436e-05
+Iter 755: Residual Norm = 3.81543e-05
+Iter 756: Residual Norm = 3.74774e-05
+Iter 757: Residual Norm = 3.68125e-05
+Iter 758: Residual Norm = 3.61593e-05
+Iter 759: Residual Norm = 3.55179e-05
+Iter 760: Residual Norm = 3.48878e-05
+Iter 761: Residual Norm = 3.42689e-05
+Iter 762: Residual Norm = 3.36611e-05
+Iter 763: Residual Norm = 3.30640e-05
+Iter 764: Residual Norm = 3.24776e-05
+Iter 765: Residual Norm = 3.19016e-05
+Iter 766: Residual Norm = 3.13358e-05
+Iter 767: Residual Norm = 3.07801e-05
+Iter 768: Residual Norm = 3.02343e-05
+Iter 769: Residual Norm = 2.96982e-05
+Iter 770: Residual Norm = 2.91716e-05
+Iter 771: Residual Norm = 2.86544e-05
+Iter 772: Residual Norm = 2.81463e-05
+Iter 773: Residual Norm = 2.76473e-05
+Iter 774: Residual Norm = 2.71572e-05
+Iter 775: Residual Norm = 2.66758e-05
+Iter 776: Residual Norm = 2.62029e-05
+Iter 777: Residual Norm = 2.57384e-05
+Iter 778: Residual Norm = 2.52822e-05
+Iter 779: Residual Norm = 2.48341e-05
+Iter 780: Residual Norm = 2.43939e-05
+Iter 781: Residual Norm = 2.39616e-05
+Iter 782: Residual Norm = 2.35369e-05
+Iter 783: Residual Norm = 2.31198e-05
+Iter 784: Residual Norm = 2.27101e-05
+Iter 785: Residual Norm = 2.23077e-05
+Iter 786: Residual Norm = 2.19124e-05
+Iter 787: Residual Norm = 2.15241e-05
+Iter 788: Residual Norm = 2.11428e-05
+Iter 789: Residual Norm = 2.07682e-05
+Iter 790: Residual Norm = 2.04002e-05
+Iter 791: Residual Norm = 2.00388e-05
+Iter 792: Residual Norm = 1.96838e-05
+Iter 793: Residual Norm = 1.93351e-05
+Iter 794: Residual Norm = 1.89926e-05
+Iter 795: Residual Norm = 1.86562e-05
+Iter 796: Residual Norm = 1.83257e-05
+Iter 797: Residual Norm = 1.80012e-05
+Iter 798: Residual Norm = 1.76823e-05
+Iter 799: Residual Norm = 1.73692e-05
+Iter 800: Residual Norm = 1.70615e-05
+Iter 801: Residual Norm = 1.67594e-05
+Iter 802: Residual Norm = 1.64626e-05
+Iter 803: Residual Norm = 1.61711e-05
+Iter 804: Residual Norm = 1.58847e-05
+Iter 805: Residual Norm = 1.56034e-05
+Iter 806: Residual Norm = 1.53271e-05
+Iter 807: Residual Norm = 1.50558e-05
+Iter 808: Residual Norm = 1.47892e-05
+Iter 809: Residual Norm = 1.45274e-05
+Iter 810: Residual Norm = 1.42702e-05
+Iter 811: Residual Norm = 1.40175e-05
+Iter 812: Residual Norm = 1.37694e-05
+Iter 813: Residual Norm = 1.35256e-05
+Iter 814: Residual Norm = 1.32862e-05
+Iter 815: Residual Norm = 1.30510e-05
+Iter 816: Residual Norm = 1.28200e-05
+Iter 817: Residual Norm = 1.25931e-05
+Iter 818: Residual Norm = 1.23702e-05
+Iter 819: Residual Norm = 1.21512e-05
+Iter 820: Residual Norm = 1.19362e-05
+Iter 821: Residual Norm = 1.17249e-05
+Iter 822: Residual Norm = 1.15174e-05
+Iter 823: Residual Norm = 1.13136e-05
+Iter 824: Residual Norm = 1.11134e-05
+Iter 825: Residual Norm = 1.09167e-05
+Iter 826: Residual Norm = 1.07235e-05
+Iter 827: Residual Norm = 1.05338e-05
+Iter 828: Residual Norm = 1.03474e-05
+Iter 829: Residual Norm = 1.01643e-05
+Iter 830: Residual Norm = 9.98445e-06
+Iter 831: Residual Norm = 9.80780e-06
+Iter 832: Residual Norm = 9.63428e-06
+Iter 833: Residual Norm = 9.46382e-06
+Iter 834: Residual Norm = 9.29639e-06
+Iter 835: Residual Norm = 9.13193e-06
+Iter 836: Residual Norm = 8.97038e-06
+Iter 837: Residual Norm = 8.81169e-06
+Iter 838: Residual Norm = 8.65582e-06
+Iter 839: Residual Norm = 8.50271e-06
+Iter 840: Residual Norm = 8.35230e-06
+Iter 841: Residual Norm = 8.20456e-06
+Iter 842: Residual Norm = 8.05944e-06
+Iter 843: Residual Norm = 7.91690e-06
+Iter 844: Residual Norm = 7.77686e-06
+Iter 845: Residual Norm = 7.63931e-06
+Iter 846: Residual Norm = 7.50421e-06
+Iter 847: Residual Norm = 7.37150e-06
+Iter 848: Residual Norm = 7.24113e-06
+Iter 849: Residual Norm = 7.11307e-06
+Iter 850: Residual Norm = 6.98729e-06
+Iter 851: Residual Norm = 6.86372e-06
+Iter 852: Residual Norm = 6.74234e-06
+Iter 853: Residual Norm = 6.62313e-06
+Iter 854: Residual Norm = 6.50601e-06
+Iter 855: Residual Norm = 6.39097e-06
+Iter 856: Residual Norm = 6.27798e-06
+Iter 857: Residual Norm = 6.16697e-06
+Iter 858: Residual Norm = 6.05793e-06
+Iter 859: Residual Norm = 5.95082e-06
+Iter 860: Residual Norm = 5.84561e-06
+Iter 861: Residual Norm = 5.74227e-06
+Iter 862: Residual Norm = 5.64074e-06
+Iter 863: Residual Norm = 5.54103e-06
+Iter 864: Residual Norm = 5.44308e-06
+Iter 865: Residual Norm = 5.34684e-06
+Iter 866: Residual Norm = 5.25233e-06
+Iter 867: Residual Norm = 5.15948e-06
+Iter 868: Residual Norm = 5.06828e-06
+Iter 869: Residual Norm = 4.97868e-06
+Iter 870: Residual Norm = 4.89069e-06
+Iter 871: Residual Norm = 4.80424e-06
+Iter 872: Residual Norm = 4.71932e-06
+Iter 873: Residual Norm = 4.63591e-06
+Iter 874: Residual Norm = 4.55397e-06
+Iter 875: Residual Norm = 4.47349e-06
+Iter 876: Residual Norm = 4.39442e-06
+Iter 877: Residual Norm = 4.31676e-06
+Iter 878: Residual Norm = 4.24048e-06
+Iter 879: Residual Norm = 4.16553e-06
+Iter 880: Residual Norm = 4.09192e-06
+Iter 881: Residual Norm = 4.01960e-06
+Iter 882: Residual Norm = 3.94857e-06
+Iter 883: Residual Norm = 3.87880e-06
+Iter 884: Residual Norm = 3.81025e-06
+Iter 885: Residual Norm = 3.74293e-06
+Iter 886: Residual Norm = 3.67679e-06
+Iter 887: Residual Norm = 3.61182e-06
+Iter 888: Residual Norm = 3.54800e-06
+Iter 889: Residual Norm = 3.48531e-06
+Iter 890: Residual Norm = 3.42372e-06
+Iter 891: Residual Norm = 3.36324e-06
+Iter 892: Residual Norm = 3.30382e-06
+Iter 893: Residual Norm = 3.24545e-06
+Iter 894: Residual Norm = 3.18811e-06
+Iter 895: Residual Norm = 3.13178e-06
+Iter 896: Residual Norm = 3.07646e-06
+Iter 897: Residual Norm = 3.02211e-06
+Iter 898: Residual Norm = 2.96872e-06
+Iter 899: Residual Norm = 2.91628e-06
+Iter 900: Residual Norm = 2.86475e-06
+Iter 901: Residual Norm = 2.81415e-06
+Iter 902: Residual Norm = 2.76444e-06
+Iter 903: Residual Norm = 2.71560e-06
+Iter 904: Residual Norm = 2.66764e-06
+Iter 905: Residual Norm = 2.62052e-06
+Iter 906: Residual Norm = 2.57423e-06
+Iter 907: Residual Norm = 2.52876e-06
+Iter 908: Residual Norm = 2.48410e-06
+Iter 909: Residual Norm = 2.44022e-06
+Iter 910: Residual Norm = 2.39712e-06
+Iter 911: Residual Norm = 2.35479e-06
+Iter 912: Residual Norm = 2.31319e-06
+Iter 913: Residual Norm = 2.27234e-06
+Iter 914: Residual Norm = 2.23221e-06
+Iter 915: Residual Norm = 2.19279e-06
+Iter 916: Residual Norm = 2.15406e-06
+Iter 917: Residual Norm = 2.11602e-06
+Iter 918: Residual Norm = 2.07866e-06
+Iter 919: Residual Norm = 2.04195e-06
+Iter 920: Residual Norm = 2.00589e-06
+Iter 921: Residual Norm = 1.97047e-06
+Iter 922: Residual Norm = 1.93567e-06
+Iter 923: Residual Norm = 1.90149e-06
+Iter 924: Residual Norm = 1.86791e-06
+Iter 925: Residual Norm = 1.83493e-06
+Iter 926: Residual Norm = 1.80253e-06
+Iter 927: Residual Norm = 1.77070e-06
+Iter 928: Residual Norm = 1.73945e-06
+Iter 929: Residual Norm = 1.70873e-06
+Iter 930: Residual Norm = 1.67855e-06
+Iter 931: Residual Norm = 1.64892e-06
+Iter 932: Residual Norm = 1.61981e-06
+Iter 933: Residual Norm = 1.59122e-06
+Iter 934: Residual Norm = 1.56311e-06
+Iter 935: Residual Norm = 1.53552e-06
+Iter 936: Residual Norm = 1.50842e-06
+Iter 937: Residual Norm = 1.48179e-06
+Iter 938: Residual Norm = 1.45562e-06
+Iter 939: Residual Norm = 1.42993e-06
+Iter 940: Residual Norm = 1.40468e-06
+Iter 941: Residual Norm = 1.37989e-06
+Iter 942: Residual Norm = 1.35552e-06
+Iter 943: Residual Norm = 1.33159e-06
+Iter 944: Residual Norm = 1.30810e-06
+Iter 945: Residual Norm = 1.28500e-06
+Iter 946: Residual Norm = 1.26232e-06
+Iter 947: Residual Norm = 1.24004e-06
+Iter 948: Residual Norm = 1.21815e-06
+Iter 949: Residual Norm = 1.19664e-06
+Iter 950: Residual Norm = 1.17553e-06
+Iter 951: Residual Norm = 1.15478e-06
+Iter 952: Residual Norm = 1.13439e-06
+Iter 953: Residual Norm = 1.11438e-06
+Iter 954: Residual Norm = 1.09471e-06
+Iter 955: Residual Norm = 1.07538e-06
+Iter 956: Residual Norm = 1.05641e-06
+Iter 957: Residual Norm = 1.03776e-06
+Iter 958: Residual Norm = 1.01944e-06
+Iter 959: Residual Norm = 1.00146e-06
+Iter 960: Residual Norm = 9.83790e-07
+LOAD STEP 2 CONVERGED.
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT      X-ROTATION        Y-ROTATION        Z-ROTATION
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2              -2.17648e-02      -2.80178e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    3              -4.35297e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    4              -4.43038e-17      -7.00570e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    5              -2.17648e-02      -4.20392e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    6              -4.35297e-02      -7.00570e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    7               1.88519e-02      -9.25189e-03       9.30203e-02       0.00000e+00       0.00000e+00       0.00000e+00
+    8              -2.17648e-02      -3.71784e-02       3.59872e-02       0.00000e+00       0.00000e+00       0.00000e+00
+    9              -6.23816e-02      -9.25189e-03       9.30203e-02       0.00000e+00       0.00000e+00       0.00000e+00
+   10               1.88519e-02      -6.08051e-02       9.30203e-02       0.00000e+00       0.00000e+00       0.00000e+00
+   11              -2.17648e-02      -3.28786e-02       3.59872e-02       0.00000e+00       0.00000e+00       0.00000e+00
+   12              -6.23816e-02      -6.08051e-02       9.30203e-02       0.00000e+00       0.00000e+00       0.00000e+00
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+node      X              Y              Z              XY              YZ              XZ
+NUMBER
+1   -8.02537e+03    -2.65993e+04     3.61228e+04    -5.38804e+03    -1.77921e+03     3.62537e+03
+    -8.31312e+03    -5.33487e+03     1.38992e+04    -5.38804e+03    -1.76165e+03     6.93490e-12
+    -8.31312e+03    -5.33487e+03     1.38992e+04     5.38804e+03     1.76165e+03     7.50333e-12
+    -8.02537e+03    -2.65993e+04     3.61228e+04     5.38804e+03     1.77921e+03     3.62537e+03
+    -1.53765e+04    -1.95829e+04     3.60223e+04    -5.37048e+03    -1.77921e+03    -7.34255e+03
+    -1.57170e+04     1.55864e+03     1.37461e+04    -5.37048e+03    -1.76165e+03    -1.09679e+04
+    -1.57170e+04     1.55864e+03     1.37461e+04     5.37048e+03     1.76165e+03    -1.09679e+04
+    -1.53765e+04    -1.95829e+04     3.60223e+04     5.37048e+03     1.77921e+03    -7.34255e+03
+2   -8.31312e+03    -5.33487e+03     1.38992e+04     5.38804e+03    -1.76165e+03     6.25278e-13
+    -8.02537e+03    -2.65993e+04     3.61228e+04     5.38804e+03    -1.77921e+03    -3.62537e+03
+    -8.02537e+03    -2.65993e+04     3.61228e+04    -5.38804e+03     1.77921e+03    -3.62537e+03
+    -8.31312e+03    -5.33487e+03     1.38992e+04    -5.38804e+03     1.76165e+03     7.73070e-12
+    -1.57170e+04     1.55864e+03     1.37461e+04     5.37048e+03    -1.76165e+03     1.09679e+04
+    -1.53765e+04    -1.95829e+04     3.60223e+04     5.37048e+03    -1.77921e+03     7.34255e+03
+    -1.53765e+04    -1.95829e+04     3.60223e+04    -5.37048e+03     1.77921e+03     7.34255e+03
+    -1.57170e+04     1.55864e+03     1.37461e+04    -5.37048e+03     1.76165e+03     1.09679e+04
+
+===============================================
+   LOAD STEP 3 STARTING...
+===============================================
+Iter 1: Residual Norm = 4.71295e+01
+Iter 2: Residual Norm = 4.50527e+01
+Iter 3: Residual Norm = 4.35377e+01
+Iter 4: Residual Norm = 4.21712e+01
+Iter 5: Residual Norm = 4.08925e+01
+Iter 6: Residual Norm = 3.96719e+01
+Iter 7: Residual Norm = 3.84952e+01
+Iter 8: Residual Norm = 3.73559e+01
+Iter 9: Residual Norm = 3.62511e+01
+Iter 10: Residual Norm = 3.51792e+01
+Iter 11: Residual Norm = 3.41390e+01
+Iter 12: Residual Norm = 3.31297e+01
+Iter 13: Residual Norm = 3.21503e+01
+Iter 14: Residual Norm = 3.11999e+01
+Iter 15: Residual Norm = 3.02777e+01
+Iter 16: Residual Norm = 2.93829e+01
+Iter 17: Residual Norm = 2.85147e+01
+Iter 18: Residual Norm = 2.76722e+01
+Iter 19: Residual Norm = 2.68548e+01
+Iter 20: Residual Norm = 2.60616e+01
+Iter 21: Residual Norm = 2.52919e+01
+Iter 22: Residual Norm = 2.45451e+01
+Iter 23: Residual Norm = 2.38204e+01
+Iter 24: Residual Norm = 2.31172e+01
+Iter 25: Residual Norm = 2.24349e+01
+Iter 26: Residual Norm = 2.17727e+01
+Iter 27: Residual Norm = 2.11303e+01
+Iter 28: Residual Norm = 2.05068e+01
+Iter 29: Residual Norm = 1.99018e+01
+Iter 30: Residual Norm = 1.93147e+01
+Iter 31: Residual Norm = 1.87451e+01
+Iter 32: Residual Norm = 1.81923e+01
+Iter 33: Residual Norm = 1.76558e+01
+Iter 34: Residual Norm = 1.71352e+01
+Iter 35: Residual Norm = 1.66301e+01
+Iter 36: Residual Norm = 1.61399e+01
+Iter 37: Residual Norm = 1.56642e+01
+Iter 38: Residual Norm = 1.52025e+01
+Iter 39: Residual Norm = 1.47545e+01
+Iter 40: Residual Norm = 1.43198e+01
+Iter 41: Residual Norm = 1.38979e+01
+Iter 42: Residual Norm = 1.34885e+01
+Iter 43: Residual Norm = 1.30912e+01
+Iter 44: Residual Norm = 1.27056e+01
+Iter 45: Residual Norm = 1.23315e+01
+Iter 46: Residual Norm = 1.19683e+01
+Iter 47: Residual Norm = 1.16160e+01
+Iter 48: Residual Norm = 1.12740e+01
+Iter 49: Residual Norm = 1.09421e+01
+Iter 50: Residual Norm = 1.06200e+01
+Iter 51: Residual Norm = 1.03075e+01
+Iter 52: Residual Norm = 1.00041e+01
+Iter 53: Residual Norm = 9.70976e+00
+Iter 54: Residual Norm = 9.42407e+00
+Iter 55: Residual Norm = 9.14682e+00
+Iter 56: Residual Norm = 8.87774e+00
+Iter 57: Residual Norm = 8.61661e+00
+Iter 58: Residual Norm = 8.36318e+00
+Iter 59: Residual Norm = 8.11723e+00
+Iter 60: Residual Norm = 7.87854e+00
+Iter 61: Residual Norm = 7.64689e+00
+Iter 62: Residual Norm = 7.42206e+00
+Iter 63: Residual Norm = 7.20387e+00
+Iter 64: Residual Norm = 6.99212e+00
+Iter 65: Residual Norm = 6.78660e+00
+Iter 66: Residual Norm = 6.58715e+00
+Iter 67: Residual Norm = 6.39358e+00
+Iter 68: Residual Norm = 6.20571e+00
+Iter 69: Residual Norm = 6.02338e+00
+Iter 70: Residual Norm = 5.84642e+00
+Iter 71: Residual Norm = 5.67468e+00
+Iter 72: Residual Norm = 5.50800e+00
+Iter 73: Residual Norm = 5.34623e+00
+Iter 74: Residual Norm = 5.18922e+00
+Iter 75: Residual Norm = 5.03684e+00
+Iter 76: Residual Norm = 4.88895e+00
+Iter 77: Residual Norm = 4.74542e+00
+Iter 78: Residual Norm = 4.60611e+00
+Iter 79: Residual Norm = 4.47090e+00
+Iter 80: Residual Norm = 4.33968e+00
+Iter 81: Residual Norm = 4.21232e+00
+Iter 82: Residual Norm = 4.08871e+00
+Iter 83: Residual Norm = 3.96873e+00
+Iter 84: Residual Norm = 3.85229e+00
+Iter 85: Residual Norm = 3.73928e+00
+Iter 86: Residual Norm = 3.62959e+00
+Iter 87: Residual Norm = 3.52313e+00
+Iter 88: Residual Norm = 3.41980e+00
+Iter 89: Residual Norm = 3.31951e+00
+Iter 90: Residual Norm = 3.22217e+00
+Iter 91: Residual Norm = 3.12770e+00
+Iter 92: Residual Norm = 3.03600e+00
+Iter 93: Residual Norm = 2.94701e+00
+Iter 94: Residual Norm = 2.86063e+00
+Iter 95: Residual Norm = 2.77679e+00
+Iter 96: Residual Norm = 2.69541e+00
+Iter 97: Residual Norm = 2.61643e+00
+Iter 98: Residual Norm = 2.53977e+00
+Iter 99: Residual Norm = 2.46536e+00
+Iter 100: Residual Norm = 2.39314e+00
+Iter 101: Residual Norm = 2.32304e+00
+Iter 102: Residual Norm = 2.25501e+00
+Iter 103: Residual Norm = 2.18897e+00
+Iter 104: Residual Norm = 2.12487e+00
+Iter 105: Residual Norm = 2.06266e+00
+Iter 106: Residual Norm = 2.00227e+00
+Iter 107: Residual Norm = 1.94366e+00
+Iter 108: Residual Norm = 1.88677e+00
+Iter 109: Residual Norm = 1.83155e+00
+Iter 110: Residual Norm = 1.77795e+00
+Iter 111: Residual Norm = 1.72593e+00
+Iter 112: Residual Norm = 1.67543e+00
+Iter 113: Residual Norm = 1.62642e+00
+Iter 114: Residual Norm = 1.57885e+00
+Iter 115: Residual Norm = 1.53267e+00
+Iter 116: Residual Norm = 1.48785e+00
+Iter 117: Residual Norm = 1.44434e+00
+Iter 118: Residual Norm = 1.40211e+00
+Iter 119: Residual Norm = 1.36112e+00
+Iter 120: Residual Norm = 1.32133e+00
+Iter 121: Residual Norm = 1.28271e+00
+Iter 122: Residual Norm = 1.24523e+00
+Iter 123: Residual Norm = 1.20884e+00
+Iter 124: Residual Norm = 1.17352e+00
+Iter 125: Residual Norm = 1.13924e+00
+Iter 126: Residual Norm = 1.10596e+00
+Iter 127: Residual Norm = 1.07366e+00
+Iter 128: Residual Norm = 1.04230e+00
+Iter 129: Residual Norm = 1.01186e+00
+Iter 130: Residual Norm = 9.82321e-01
+Iter 131: Residual Norm = 9.53643e-01
+Iter 132: Residual Norm = 9.25806e-01
+Iter 133: Residual Norm = 8.98785e-01
+Iter 134: Residual Norm = 8.72556e-01
+Iter 135: Residual Norm = 8.47095e-01
+Iter 136: Residual Norm = 8.22381e-01
+Iter 137: Residual Norm = 7.98390e-01
+Iter 138: Residual Norm = 7.75102e-01
+Iter 139: Residual Norm = 7.52497e-01
+Iter 140: Residual Norm = 7.30553e-01
+Iter 141: Residual Norm = 7.09252e-01
+Iter 142: Residual Norm = 6.88575e-01
+Iter 143: Residual Norm = 6.68503e-01
+Iter 144: Residual Norm = 6.49019e-01
+Iter 145: Residual Norm = 6.30105e-01
+Iter 146: Residual Norm = 6.11745e-01
+Iter 147: Residual Norm = 5.93922e-01
+Iter 148: Residual Norm = 5.76621e-01
+Iter 149: Residual Norm = 5.59826e-01
+Iter 150: Residual Norm = 5.43523e-01
+Iter 151: Residual Norm = 5.27696e-01
+Iter 152: Residual Norm = 5.12332e-01
+Iter 153: Residual Norm = 4.97418e-01
+Iter 154: Residual Norm = 4.82940e-01
+Iter 155: Residual Norm = 4.68885e-01
+Iter 156: Residual Norm = 4.55242e-01
+Iter 157: Residual Norm = 4.41997e-01
+Iter 158: Residual Norm = 4.29139e-01
+Iter 159: Residual Norm = 4.16657e-01
+Iter 160: Residual Norm = 4.04540e-01
+Iter 161: Residual Norm = 3.92778e-01
+Iter 162: Residual Norm = 3.81358e-01
+Iter 163: Residual Norm = 3.70273e-01
+Iter 164: Residual Norm = 3.59511e-01
+Iter 165: Residual Norm = 3.49064e-01
+Iter 166: Residual Norm = 3.38921e-01
+Iter 167: Residual Norm = 3.29075e-01
+Iter 168: Residual Norm = 3.19517e-01
+Iter 169: Residual Norm = 3.10237e-01
+Iter 170: Residual Norm = 3.01229e-01
+Iter 171: Residual Norm = 2.92483e-01
+Iter 172: Residual Norm = 2.83993e-01
+Iter 173: Residual Norm = 2.75750e-01
+Iter 174: Residual Norm = 2.67748e-01
+Iter 175: Residual Norm = 2.59979e-01
+Iter 176: Residual Norm = 2.52437e-01
+Iter 177: Residual Norm = 2.45115e-01
+Iter 178: Residual Norm = 2.38006e-01
+Iter 179: Residual Norm = 2.31105e-01
+Iter 180: Residual Norm = 2.24405e-01
+Iter 181: Residual Norm = 2.17900e-01
+Iter 182: Residual Norm = 2.11585e-01
+Iter 183: Residual Norm = 2.05454e-01
+Iter 184: Residual Norm = 1.99501e-01
+Iter 185: Residual Norm = 1.93722e-01
+Iter 186: Residual Norm = 1.88112e-01
+Iter 187: Residual Norm = 1.82665e-01
+Iter 188: Residual Norm = 1.77376e-01
+Iter 189: Residual Norm = 1.72241e-01
+Iter 190: Residual Norm = 1.67256e-01
+Iter 191: Residual Norm = 1.62416e-01
+Iter 192: Residual Norm = 1.57717e-01
+Iter 193: Residual Norm = 1.53155e-01
+Iter 194: Residual Norm = 1.48726e-01
+Iter 195: Residual Norm = 1.44425e-01
+Iter 196: Residual Norm = 1.40249e-01
+Iter 197: Residual Norm = 1.36195e-01
+Iter 198: Residual Norm = 1.32259e-01
+Iter 199: Residual Norm = 1.28437e-01
+Iter 200: Residual Norm = 1.24727e-01
+Iter 201: Residual Norm = 1.21124e-01
+Iter 202: Residual Norm = 1.17626e-01
+Iter 203: Residual Norm = 1.14230e-01
+Iter 204: Residual Norm = 1.10932e-01
+Iter 205: Residual Norm = 1.07730e-01
+Iter 206: Residual Norm = 1.04621e-01
+Iter 207: Residual Norm = 1.01603e-01
+Iter 208: Residual Norm = 9.86719e-02
+Iter 209: Residual Norm = 9.58261e-02
+Iter 210: Residual Norm = 9.30629e-02
+Iter 211: Residual Norm = 9.03799e-02
+Iter 212: Residual Norm = 8.77748e-02
+Iter 213: Residual Norm = 8.52452e-02
+Iter 214: Residual Norm = 8.27891e-02
+Iter 215: Residual Norm = 8.04042e-02
+Iter 216: Residual Norm = 7.80884e-02
+Iter 217: Residual Norm = 7.58399e-02
+Iter 218: Residual Norm = 7.36565e-02
+Iter 219: Residual Norm = 7.15364e-02
+Iter 220: Residual Norm = 6.94777e-02
+Iter 221: Residual Norm = 6.74787e-02
+Iter 222: Residual Norm = 6.55376e-02
+Iter 223: Residual Norm = 6.36528e-02
+Iter 224: Residual Norm = 6.18225e-02
+Iter 225: Residual Norm = 6.00452e-02
+Iter 226: Residual Norm = 5.83194e-02
+Iter 227: Residual Norm = 5.66436e-02
+Iter 228: Residual Norm = 5.50163e-02
+Iter 229: Residual Norm = 5.34360e-02
+Iter 230: Residual Norm = 5.19015e-02
+Iter 231: Residual Norm = 5.04113e-02
+Iter 232: Residual Norm = 4.89643e-02
+Iter 233: Residual Norm = 4.75591e-02
+Iter 234: Residual Norm = 4.61945e-02
+Iter 235: Residual Norm = 4.48694e-02
+Iter 236: Residual Norm = 4.35826e-02
+Iter 237: Residual Norm = 4.23329e-02
+Iter 238: Residual Norm = 4.11194e-02
+Iter 239: Residual Norm = 3.99409e-02
+Iter 240: Residual Norm = 3.87965e-02
+Iter 241: Residual Norm = 3.76850e-02
+Iter 242: Residual Norm = 3.66057e-02
+Iter 243: Residual Norm = 3.55575e-02
+Iter 244: Residual Norm = 3.45396e-02
+Iter 245: Residual Norm = 3.35511e-02
+Iter 246: Residual Norm = 3.25910e-02
+Iter 247: Residual Norm = 3.16587e-02
+Iter 248: Residual Norm = 3.07532e-02
+Iter 249: Residual Norm = 2.98738e-02
+Iter 250: Residual Norm = 2.90198e-02
+Iter 251: Residual Norm = 2.81904e-02
+Iter 252: Residual Norm = 2.73849e-02
+Iter 253: Residual Norm = 2.66026e-02
+Iter 254: Residual Norm = 2.58428e-02
+Iter 255: Residual Norm = 2.51049e-02
+Iter 256: Residual Norm = 2.43882e-02
+Iter 257: Residual Norm = 2.36922e-02
+Iter 258: Residual Norm = 2.30162e-02
+Iter 259: Residual Norm = 2.23597e-02
+Iter 260: Residual Norm = 2.17220e-02
+Iter 261: Residual Norm = 2.11027e-02
+Iter 262: Residual Norm = 2.05011e-02
+Iter 263: Residual Norm = 1.99169e-02
+Iter 264: Residual Norm = 1.93495e-02
+Iter 265: Residual Norm = 1.87983e-02
+Iter 266: Residual Norm = 1.82630e-02
+Iter 267: Residual Norm = 1.77431e-02
+Iter 268: Residual Norm = 1.72381e-02
+Iter 269: Residual Norm = 1.67476e-02
+Iter 270: Residual Norm = 1.62712e-02
+Iter 271: Residual Norm = 1.58084e-02
+Iter 272: Residual Norm = 1.53589e-02
+Iter 273: Residual Norm = 1.49223e-02
+Iter 274: Residual Norm = 1.44983e-02
+Iter 275: Residual Norm = 1.40864e-02
+Iter 276: Residual Norm = 1.36863e-02
+Iter 277: Residual Norm = 1.32976e-02
+Iter 278: Residual Norm = 1.29201e-02
+Iter 279: Residual Norm = 1.25534e-02
+Iter 280: Residual Norm = 1.21973e-02
+Iter 281: Residual Norm = 1.18513e-02
+Iter 282: Residual Norm = 1.15152e-02
+Iter 283: Residual Norm = 1.11887e-02
+Iter 284: Residual Norm = 1.08716e-02
+Iter 285: Residual Norm = 1.05635e-02
+Iter 286: Residual Norm = 1.02643e-02
+Iter 287: Residual Norm = 9.97358e-03
+Iter 288: Residual Norm = 9.69120e-03
+Iter 289: Residual Norm = 9.41689e-03
+Iter 290: Residual Norm = 9.15041e-03
+Iter 291: Residual Norm = 8.89154e-03
+Iter 292: Residual Norm = 8.64007e-03
+Iter 293: Residual Norm = 8.39577e-03
+Iter 294: Residual Norm = 8.15845e-03
+Iter 295: Residual Norm = 7.92790e-03
+Iter 296: Residual Norm = 7.70393e-03
+Iter 297: Residual Norm = 7.48634e-03
+Iter 298: Residual Norm = 7.27496e-03
+Iter 299: Residual Norm = 7.06960e-03
+Iter 300: Residual Norm = 6.87010e-03
+Iter 301: Residual Norm = 6.67628e-03
+Iter 302: Residual Norm = 6.48798e-03
+Iter 303: Residual Norm = 6.30504e-03
+Iter 304: Residual Norm = 6.12731e-03
+Iter 305: Residual Norm = 5.95464e-03
+Iter 306: Residual Norm = 5.78688e-03
+Iter 307: Residual Norm = 5.62390e-03
+Iter 308: Residual Norm = 5.46555e-03
+Iter 309: Residual Norm = 5.31170e-03
+Iter 310: Residual Norm = 5.16223e-03
+Iter 311: Residual Norm = 5.01700e-03
+Iter 312: Residual Norm = 4.87590e-03
+Iter 313: Residual Norm = 4.73881e-03
+Iter 314: Residual Norm = 4.60561e-03
+Iter 315: Residual Norm = 4.47619e-03
+Iter 316: Residual Norm = 4.35045e-03
+Iter 317: Residual Norm = 4.22827e-03
+Iter 318: Residual Norm = 4.10956e-03
+Iter 319: Residual Norm = 3.99421e-03
+Iter 320: Residual Norm = 3.88214e-03
+Iter 321: Residual Norm = 3.77324e-03
+Iter 322: Residual Norm = 3.66742e-03
+Iter 323: Residual Norm = 3.56461e-03
+Iter 324: Residual Norm = 3.46470e-03
+Iter 325: Residual Norm = 3.36763e-03
+Iter 326: Residual Norm = 3.27330e-03
+Iter 327: Residual Norm = 3.18164e-03
+Iter 328: Residual Norm = 3.09257e-03
+Iter 329: Residual Norm = 3.00603e-03
+Iter 330: Residual Norm = 2.92192e-03
+Iter 331: Residual Norm = 2.84020e-03
+Iter 332: Residual Norm = 2.76079e-03
+Iter 333: Residual Norm = 2.68362e-03
+Iter 334: Residual Norm = 2.60862e-03
+Iter 335: Residual Norm = 2.53575e-03
+Iter 336: Residual Norm = 2.46493e-03
+Iter 337: Residual Norm = 2.39611e-03
+Iter 338: Residual Norm = 2.32924e-03
+Iter 339: Residual Norm = 2.26424e-03
+Iter 340: Residual Norm = 2.20108e-03
+Iter 341: Residual Norm = 2.13970e-03
+Iter 342: Residual Norm = 2.08005e-03
+Iter 343: Residual Norm = 2.02208e-03
+Iter 344: Residual Norm = 1.96575e-03
+Iter 345: Residual Norm = 1.91100e-03
+Iter 346: Residual Norm = 1.85779e-03
+Iter 347: Residual Norm = 1.80607e-03
+Iter 348: Residual Norm = 1.75581e-03
+Iter 349: Residual Norm = 1.70697e-03
+Iter 350: Residual Norm = 1.65950e-03
+Iter 351: Residual Norm = 1.61336e-03
+Iter 352: Residual Norm = 1.56852e-03
+Iter 353: Residual Norm = 1.52494e-03
+Iter 354: Residual Norm = 1.48258e-03
+Iter 355: Residual Norm = 1.44141e-03
+Iter 356: Residual Norm = 1.40139e-03
+Iter 357: Residual Norm = 1.36250e-03
+Iter 358: Residual Norm = 1.32470e-03
+Iter 359: Residual Norm = 1.28796e-03
+Iter 360: Residual Norm = 1.25225e-03
+Iter 361: Residual Norm = 1.21754e-03
+Iter 362: Residual Norm = 1.18380e-03
+Iter 363: Residual Norm = 1.15101e-03
+Iter 364: Residual Norm = 1.11913e-03
+Iter 365: Residual Norm = 1.08815e-03
+Iter 366: Residual Norm = 1.05803e-03
+Iter 367: Residual Norm = 1.02876e-03
+Iter 368: Residual Norm = 1.00030e-03
+Iter 369: Residual Norm = 9.72642e-04
+Iter 370: Residual Norm = 9.45755e-04
+Iter 371: Residual Norm = 9.19619e-04
+Iter 372: Residual Norm = 8.94214e-04
+Iter 373: Residual Norm = 8.69517e-04
+Iter 374: Residual Norm = 8.45510e-04
+Iter 375: Residual Norm = 8.22172e-04
+Iter 376: Residual Norm = 7.99486e-04
+Iter 377: Residual Norm = 7.77432e-04
+Iter 378: Residual Norm = 7.55994e-04
+Iter 379: Residual Norm = 7.35152e-04
+Iter 380: Residual Norm = 7.14891e-04
+Iter 381: Residual Norm = 6.95195e-04
+Iter 382: Residual Norm = 6.76047e-04
+Iter 383: Residual Norm = 6.57432e-04
+Iter 384: Residual Norm = 6.39335e-04
+Iter 385: Residual Norm = 6.21742e-04
+Iter 386: Residual Norm = 6.04637e-04
+Iter 387: Residual Norm = 5.88009e-04
+Iter 388: Residual Norm = 5.71842e-04
+Iter 389: Residual Norm = 5.56125e-04
+Iter 390: Residual Norm = 5.40844e-04
+Iter 391: Residual Norm = 5.25987e-04
+Iter 392: Residual Norm = 5.11543e-04
+Iter 393: Residual Norm = 4.97500e-04
+Iter 394: Residual Norm = 4.83846e-04
+Iter 395: Residual Norm = 4.70571e-04
+Iter 396: Residual Norm = 4.57665e-04
+Iter 397: Residual Norm = 4.45115e-04
+Iter 398: Residual Norm = 4.32914e-04
+Iter 399: Residual Norm = 4.21050e-04
+Iter 400: Residual Norm = 4.09515e-04
+Iter 401: Residual Norm = 3.98300e-04
+Iter 402: Residual Norm = 3.87395e-04
+Iter 403: Residual Norm = 3.76791e-04
+Iter 404: Residual Norm = 3.66481e-04
+Iter 405: Residual Norm = 3.56455e-04
+Iter 406: Residual Norm = 3.46707e-04
+Iter 407: Residual Norm = 3.37229e-04
+Iter 408: Residual Norm = 3.28012e-04
+Iter 409: Residual Norm = 3.19049e-04
+Iter 410: Residual Norm = 3.10334e-04
+Iter 411: Residual Norm = 3.01860e-04
+Iter 412: Residual Norm = 2.93619e-04
+Iter 413: Residual Norm = 2.85606e-04
+Iter 414: Residual Norm = 2.77813e-04
+Iter 415: Residual Norm = 2.70236e-04
+Iter 416: Residual Norm = 2.62867e-04
+Iter 417: Residual Norm = 2.55701e-04
+Iter 418: Residual Norm = 2.48733e-04
+Iter 419: Residual Norm = 2.41956e-04
+Iter 420: Residual Norm = 2.35366e-04
+Iter 421: Residual Norm = 2.28957e-04
+Iter 422: Residual Norm = 2.22725e-04
+Iter 423: Residual Norm = 2.16664e-04
+Iter 424: Residual Norm = 2.10769e-04
+Iter 425: Residual Norm = 2.05037e-04
+Iter 426: Residual Norm = 1.99462e-04
+Iter 427: Residual Norm = 1.94040e-04
+Iter 428: Residual Norm = 1.88767e-04
+Iter 429: Residual Norm = 1.83638e-04
+Iter 430: Residual Norm = 1.78651e-04
+Iter 431: Residual Norm = 1.73800e-04
+Iter 432: Residual Norm = 1.69082e-04
+Iter 433: Residual Norm = 1.64494e-04
+Iter 434: Residual Norm = 1.60031e-04
+Iter 435: Residual Norm = 1.55691e-04
+Iter 436: Residual Norm = 1.51469e-04
+Iter 437: Residual Norm = 1.47363e-04
+Iter 438: Residual Norm = 1.43370e-04
+Iter 439: Residual Norm = 1.39486e-04
+Iter 440: Residual Norm = 1.35708e-04
+Iter 441: Residual Norm = 1.32033e-04
+Iter 442: Residual Norm = 1.28459e-04
+Iter 443: Residual Norm = 1.24982e-04
+Iter 444: Residual Norm = 1.21601e-04
+Iter 445: Residual Norm = 1.18312e-04
+Iter 446: Residual Norm = 1.15112e-04
+Iter 447: Residual Norm = 1.12000e-04
+Iter 448: Residual Norm = 1.08973e-04
+Iter 449: Residual Norm = 1.06029e-04
+Iter 450: Residual Norm = 1.03165e-04
+Iter 451: Residual Norm = 1.00379e-04
+Iter 452: Residual Norm = 9.76688e-05
+Iter 453: Residual Norm = 9.50326e-05
+Iter 454: Residual Norm = 9.24682e-05
+Iter 455: Residual Norm = 8.99737e-05
+Iter 456: Residual Norm = 8.75471e-05
+Iter 457: Residual Norm = 8.51865e-05
+Iter 458: Residual Norm = 8.28903e-05
+Iter 459: Residual Norm = 8.06564e-05
+Iter 460: Residual Norm = 7.84833e-05
+Iter 461: Residual Norm = 7.63694e-05
+Iter 462: Residual Norm = 7.43128e-05
+Iter 463: Residual Norm = 7.23122e-05
+Iter 464: Residual Norm = 7.03659e-05
+Iter 465: Residual Norm = 6.84725e-05
+Iter 466: Residual Norm = 6.66305e-05
+Iter 467: Residual Norm = 6.48385e-05
+Iter 468: Residual Norm = 6.30951e-05
+Iter 469: Residual Norm = 6.13990e-05
+Iter 470: Residual Norm = 5.97489e-05
+Iter 471: Residual Norm = 5.81436e-05
+Iter 472: Residual Norm = 5.65817e-05
+Iter 473: Residual Norm = 5.50622e-05
+Iter 474: Residual Norm = 5.35839e-05
+Iter 475: Residual Norm = 5.21456e-05
+Iter 476: Residual Norm = 5.07462e-05
+Iter 477: Residual Norm = 4.93848e-05
+Iter 478: Residual Norm = 4.80601e-05
+Iter 479: Residual Norm = 4.67713e-05
+Iter 480: Residual Norm = 4.55174e-05
+Iter 481: Residual Norm = 4.42974e-05
+Iter 482: Residual Norm = 4.31103e-05
+Iter 483: Residual Norm = 4.19554e-05
+Iter 484: Residual Norm = 4.08316e-05
+Iter 485: Residual Norm = 3.97382e-05
+Iter 486: Residual Norm = 3.86743e-05
+Iter 487: Residual Norm = 3.76392e-05
+Iter 488: Residual Norm = 3.66319e-05
+Iter 489: Residual Norm = 3.56519e-05
+Iter 490: Residual Norm = 3.46983e-05
+Iter 491: Residual Norm = 3.37704e-05
+Iter 492: Residual Norm = 3.28675e-05
+Iter 493: Residual Norm = 3.19890e-05
+Iter 494: Residual Norm = 3.11341e-05
+Iter 495: Residual Norm = 3.03023e-05
+Iter 496: Residual Norm = 2.94929e-05
+Iter 497: Residual Norm = 2.87052e-05
+Iter 498: Residual Norm = 2.79388e-05
+Iter 499: Residual Norm = 2.71930e-05
+Iter 500: Residual Norm = 2.64673e-05
+Iter 501: Residual Norm = 2.57611e-05
+Iter 502: Residual Norm = 2.50738e-05
+Iter 503: Residual Norm = 2.44051e-05
+Iter 504: Residual Norm = 2.37543e-05
+Iter 505: Residual Norm = 2.31210e-05
+Iter 506: Residual Norm = 2.25048e-05
+Iter 507: Residual Norm = 2.19050e-05
+Iter 508: Residual Norm = 2.13214e-05
+Iter 509: Residual Norm = 2.07535e-05
+Iter 510: Residual Norm = 2.02008e-05
+Iter 511: Residual Norm = 1.96629e-05
+Iter 512: Residual Norm = 1.91395e-05
+Iter 513: Residual Norm = 1.86301e-05
+Iter 514: Residual Norm = 1.81343e-05
+Iter 515: Residual Norm = 1.76518e-05
+Iter 516: Residual Norm = 1.71823e-05
+Iter 517: Residual Norm = 1.67254e-05
+Iter 518: Residual Norm = 1.62807e-05
+Iter 519: Residual Norm = 1.58479e-05
+Iter 520: Residual Norm = 1.54267e-05
+Iter 521: Residual Norm = 1.50167e-05
+Iter 522: Residual Norm = 1.46178e-05
+Iter 523: Residual Norm = 1.42295e-05
+Iter 524: Residual Norm = 1.38516e-05
+Iter 525: Residual Norm = 1.34838e-05
+Iter 526: Residual Norm = 1.31258e-05
+Iter 527: Residual Norm = 1.27774e-05
+Iter 528: Residual Norm = 1.24383e-05
+Iter 529: Residual Norm = 1.21083e-05
+Iter 530: Residual Norm = 1.17871e-05
+Iter 531: Residual Norm = 1.14745e-05
+Iter 532: Residual Norm = 1.11702e-05
+Iter 533: Residual Norm = 1.08741e-05
+Iter 534: Residual Norm = 1.05858e-05
+Iter 535: Residual Norm = 1.03053e-05
+Iter 536: Residual Norm = 1.00322e-05
+Iter 537: Residual Norm = 9.76640e-06
+Iter 538: Residual Norm = 9.50771e-06
+Iter 539: Residual Norm = 9.25590e-06
+Iter 540: Residual Norm = 9.01080e-06
+Iter 541: Residual Norm = 8.77224e-06
+Iter 542: Residual Norm = 8.54005e-06
+Iter 543: Residual Norm = 8.31401e-06
+Iter 544: Residual Norm = 8.09403e-06
+Iter 545: Residual Norm = 7.87989e-06
+Iter 546: Residual Norm = 7.67144e-06
+Iter 547: Residual Norm = 7.46855e-06
+Iter 548: Residual Norm = 7.27107e-06
+Iter 549: Residual Norm = 7.07882e-06
+Iter 550: Residual Norm = 6.89171e-06
+Iter 551: Residual Norm = 6.70955e-06
+Iter 552: Residual Norm = 6.53226e-06
+Iter 553: Residual Norm = 6.35966e-06
+Iter 554: Residual Norm = 6.19167e-06
+Iter 555: Residual Norm = 6.02812e-06
+Iter 556: Residual Norm = 5.86893e-06
+Iter 557: Residual Norm = 5.71396e-06
+Iter 558: Residual Norm = 5.56312e-06
+Iter 559: Residual Norm = 5.41628e-06
+Iter 560: Residual Norm = 5.27331e-06
+Iter 561: Residual Norm = 5.13418e-06
+Iter 562: Residual Norm = 4.99872e-06
+Iter 563: Residual Norm = 4.86685e-06
+Iter 564: Residual Norm = 4.73848e-06
+Iter 565: Residual Norm = 4.61353e-06
+Iter 566: Residual Norm = 4.49189e-06
+Iter 567: Residual Norm = 4.37346e-06
+Iter 568: Residual Norm = 4.25818e-06
+Iter 569: Residual Norm = 4.14594e-06
+Iter 570: Residual Norm = 4.03670e-06
+Iter 571: Residual Norm = 3.93032e-06
+Iter 572: Residual Norm = 3.82679e-06
+Iter 573: Residual Norm = 3.72599e-06
+Iter 574: Residual Norm = 3.62786e-06
+Iter 575: Residual Norm = 3.53233e-06
+Iter 576: Residual Norm = 3.43932e-06
+Iter 577: Residual Norm = 3.34878e-06
+Iter 578: Residual Norm = 3.26065e-06
+Iter 579: Residual Norm = 3.17483e-06
+Iter 580: Residual Norm = 3.09128e-06
+Iter 581: Residual Norm = 3.00994e-06
+Iter 582: Residual Norm = 2.93077e-06
+Iter 583: Residual Norm = 2.85368e-06
+Iter 584: Residual Norm = 2.77861e-06
+Iter 585: Residual Norm = 2.70556e-06
+Iter 586: Residual Norm = 2.63442e-06
+Iter 587: Residual Norm = 2.56516e-06
+Iter 588: Residual Norm = 2.49772e-06
+Iter 589: Residual Norm = 2.43209e-06
+Iter 590: Residual Norm = 2.36815e-06
+Iter 591: Residual Norm = 2.30595e-06
+Iter 592: Residual Norm = 2.24536e-06
+Iter 593: Residual Norm = 2.18636e-06
+Iter 594: Residual Norm = 2.12894e-06
+Iter 595: Residual Norm = 2.07304e-06
+Iter 596: Residual Norm = 2.01858e-06
+Iter 597: Residual Norm = 1.96559e-06
+Iter 598: Residual Norm = 1.91400e-06
+Iter 599: Residual Norm = 1.86373e-06
+Iter 600: Residual Norm = 1.81482e-06
+Iter 601: Residual Norm = 1.76720e-06
+Iter 602: Residual Norm = 1.72082e-06
+Iter 603: Residual Norm = 1.67568e-06
+Iter 604: Residual Norm = 1.63170e-06
+Iter 605: Residual Norm = 1.58892e-06
+Iter 606: Residual Norm = 1.54723e-06
+Iter 607: Residual Norm = 1.50665e-06
+Iter 608: Residual Norm = 1.46715e-06
+Iter 609: Residual Norm = 1.42869e-06
+Iter 610: Residual Norm = 1.39122e-06
+Iter 611: Residual Norm = 1.35476e-06
+Iter 612: Residual Norm = 1.31924e-06
+Iter 613: Residual Norm = 1.28466e-06
+Iter 614: Residual Norm = 1.25101e-06
+Iter 615: Residual Norm = 1.21823e-06
+Iter 616: Residual Norm = 1.18631e-06
+Iter 617: Residual Norm = 1.15523e-06
+Iter 618: Residual Norm = 1.12497e-06
+Iter 619: Residual Norm = 1.09552e-06
+Iter 620: Residual Norm = 1.06681e-06
+Iter 621: Residual Norm = 1.03888e-06
+Iter 622: Residual Norm = 1.01168e-06
+Iter 623: Residual Norm = 9.85185e-07
+LOAD STEP 3 CONVERGED.
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT      X-ROTATION        Y-ROTATION        Z-ROTATION
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2              -4.30130e-02      -5.24116e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    3              -8.60259e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    4               3.65759e-17      -1.32773e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    5              -4.30130e-02      -8.03614e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    6              -8.60259e-02      -1.32773e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    7               3.52053e-02      -1.73372e-02       1.77585e-01       0.00000e+00       0.00000e+00       0.00000e+00
+    8              -4.30130e-02      -6.96699e-02       7.12139e-02       0.00000e+00       0.00000e+00       0.00000e+00
+    9              -1.21231e-01      -1.73372e-02       1.77585e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   10               3.52053e-02      -1.15436e-01       1.77585e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   11              -4.30130e-02      -6.31030e-02       7.12139e-02       0.00000e+00       0.00000e+00       0.00000e+00
+   12              -1.21231e-01      -1.15436e-01       1.77585e-01       0.00000e+00       0.00000e+00       0.00000e+00
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+node      X              Y              Z              XY              YZ              XZ
+NUMBER
+1   -1.60246e+04    -5.05477e+04     6.88206e+04    -1.00792e+04    -3.33407e+03     6.77025e+03
+    -1.64710e+04    -1.06775e+04     2.74624e+04    -1.00792e+04    -3.31891e+03     1.25056e-12
+    -1.64710e+04    -1.06775e+04     2.74624e+04     1.00792e+04     3.31891e+03     5.68434e-12
+    -1.60246e+04    -5.05477e+04     6.88206e+04     1.00792e+04     3.33407e+03     6.77025e+03
+    -2.97183e+04    -3.73645e+04     6.86674e+04    -1.00640e+04    -3.33407e+03    -1.36856e+04
+    -3.02101e+04     2.39955e+03     2.72638e+04    -1.00640e+04    -3.31891e+03    -2.04559e+04
+    -3.02101e+04     2.39955e+03     2.72638e+04     1.00640e+04     3.31891e+03    -2.04559e+04
+    -2.97183e+04    -3.73645e+04     6.86674e+04     1.00640e+04     3.33407e+03    -1.36856e+04
+2   -1.64710e+04    -1.06775e+04     2.74624e+04     1.00792e+04    -3.31891e+03    -1.25056e-11
+    -1.60246e+04    -5.05477e+04     6.88206e+04     1.00792e+04    -3.33407e+03    -6.77025e+03
+    -1.60246e+04    -5.05477e+04     6.88206e+04    -1.00792e+04     3.33407e+03    -6.77025e+03
+    -1.64710e+04    -1.06775e+04     2.74624e+04    -1.00792e+04     3.31891e+03     3.18323e-12
+    -3.02101e+04     2.39955e+03     2.72638e+04     1.00640e+04    -3.31891e+03     2.04559e+04
+    -2.97183e+04    -3.73645e+04     6.86674e+04     1.00640e+04    -3.33407e+03     1.36856e+04
+    -2.97183e+04    -3.73645e+04     6.86674e+04    -1.00640e+04     3.33407e+03     1.36856e+04
+    -3.02101e+04     2.39955e+03     2.72638e+04    -1.00640e+04     3.31891e+03     2.04559e+04
+
+===============================================
+   LOAD STEP 4 STARTING...
+===============================================
+Iter 1: Residual Norm = 2.78329e+01
+Iter 2: Residual Norm = 2.68132e+01
+Iter 3: Residual Norm = 2.57926e+01
+Iter 4: Residual Norm = 2.48114e+01
+Iter 5: Residual Norm = 2.38717e+01
+Iter 6: Residual Norm = 2.29701e+01
+Iter 7: Residual Norm = 2.21041e+01
+Iter 8: Residual Norm = 2.12715e+01
+Iter 9: Residual Norm = 2.04706e+01
+Iter 10: Residual Norm = 1.97001e+01
+Iter 11: Residual Norm = 1.89589e+01
+Iter 12: Residual Norm = 1.82456e+01
+Iter 13: Residual Norm = 1.75592e+01
+Iter 14: Residual Norm = 1.68988e+01
+Iter 15: Residual Norm = 1.62633e+01
+Iter 16: Residual Norm = 1.56517e+01
+Iter 17: Residual Norm = 1.50632e+01
+Iter 18: Residual Norm = 1.44968e+01
+Iter 19: Residual Norm = 1.39518e+01
+Iter 20: Residual Norm = 1.34274e+01
+Iter 21: Residual Norm = 1.29227e+01
+Iter 22: Residual Norm = 1.24370e+01
+Iter 23: Residual Norm = 1.19696e+01
+Iter 24: Residual Norm = 1.15198e+01
+Iter 25: Residual Norm = 1.10870e+01
+Iter 26: Residual Norm = 1.06704e+01
+Iter 27: Residual Norm = 1.02695e+01
+Iter 28: Residual Norm = 9.88372e+00
+Iter 29: Residual Norm = 9.51245e+00
+Iter 30: Residual Norm = 9.15515e+00
+Iter 31: Residual Norm = 8.81130e+00
+Iter 32: Residual Norm = 8.48038e+00
+Iter 33: Residual Norm = 8.16191e+00
+Iter 34: Residual Norm = 7.85543e+00
+Iter 35: Residual Norm = 7.56047e+00
+Iter 36: Residual Norm = 7.27660e+00
+Iter 37: Residual Norm = 7.00341e+00
+Iter 38: Residual Norm = 6.74050e+00
+Iter 39: Residual Norm = 6.48747e+00
+Iter 40: Residual Norm = 6.24395e+00
+Iter 41: Residual Norm = 6.00959e+00
+Iter 42: Residual Norm = 5.78404e+00
+Iter 43: Residual Norm = 5.56696e+00
+Iter 44: Residual Norm = 5.35805e+00
+Iter 45: Residual Norm = 5.15699e+00
+Iter 46: Residual Norm = 4.96348e+00
+Iter 47: Residual Norm = 4.77725e+00
+Iter 48: Residual Norm = 4.59801e+00
+Iter 49: Residual Norm = 4.42551e+00
+Iter 50: Residual Norm = 4.25949e+00
+Iter 51: Residual Norm = 4.09970e+00
+Iter 52: Residual Norm = 3.94592e+00
+Iter 53: Residual Norm = 3.79792e+00
+Iter 54: Residual Norm = 3.65547e+00
+Iter 55: Residual Norm = 3.51838e+00
+Iter 56: Residual Norm = 3.38643e+00
+Iter 57: Residual Norm = 3.25944e+00
+Iter 58: Residual Norm = 3.13722e+00
+Iter 59: Residual Norm = 3.01959e+00
+Iter 60: Residual Norm = 2.90637e+00
+Iter 61: Residual Norm = 2.79741e+00
+Iter 62: Residual Norm = 2.69253e+00
+Iter 63: Residual Norm = 2.59159e+00
+Iter 64: Residual Norm = 2.49445e+00
+Iter 65: Residual Norm = 2.40095e+00
+Iter 66: Residual Norm = 2.31095e+00
+Iter 67: Residual Norm = 2.22434e+00
+Iter 68: Residual Norm = 2.14098e+00
+Iter 69: Residual Norm = 2.06074e+00
+Iter 70: Residual Norm = 1.98352e+00
+Iter 71: Residual Norm = 1.90920e+00
+Iter 72: Residual Norm = 1.83766e+00
+Iter 73: Residual Norm = 1.76881e+00
+Iter 74: Residual Norm = 1.70254e+00
+Iter 75: Residual Norm = 1.63876e+00
+Iter 76: Residual Norm = 1.57737e+00
+Iter 77: Residual Norm = 1.51828e+00
+Iter 78: Residual Norm = 1.46141e+00
+Iter 79: Residual Norm = 1.40667e+00
+Iter 80: Residual Norm = 1.35399e+00
+Iter 81: Residual Norm = 1.30328e+00
+Iter 82: Residual Norm = 1.25447e+00
+Iter 83: Residual Norm = 1.20750e+00
+Iter 84: Residual Norm = 1.16229e+00
+Iter 85: Residual Norm = 1.11877e+00
+Iter 86: Residual Norm = 1.07688e+00
+Iter 87: Residual Norm = 1.03656e+00
+Iter 88: Residual Norm = 9.97760e-01
+Iter 89: Residual Norm = 9.60410e-01
+Iter 90: Residual Norm = 9.24461e-01
+Iter 91: Residual Norm = 8.89859e-01
+Iter 92: Residual Norm = 8.56554e-01
+Iter 93: Residual Norm = 8.24498e-01
+Iter 94: Residual Norm = 7.93644e-01
+Iter 95: Residual Norm = 7.63945e-01
+Iter 96: Residual Norm = 7.35360e-01
+Iter 97: Residual Norm = 7.07846e-01
+Iter 98: Residual Norm = 6.81364e-01
+Iter 99: Residual Norm = 6.55873e-01
+Iter 100: Residual Norm = 6.31338e-01
+Iter 101: Residual Norm = 6.07722e-01
+Iter 102: Residual Norm = 5.84991e-01
+Iter 103: Residual Norm = 5.63111e-01
+Iter 104: Residual Norm = 5.42052e-01
+Iter 105: Residual Norm = 5.21781e-01
+Iter 106: Residual Norm = 5.02269e-01
+Iter 107: Residual Norm = 4.83488e-01
+Iter 108: Residual Norm = 4.65411e-01
+Iter 109: Residual Norm = 4.48011e-01
+Iter 110: Residual Norm = 4.31262e-01
+Iter 111: Residual Norm = 4.15141e-01
+Iter 112: Residual Norm = 3.99623e-01
+Iter 113: Residual Norm = 3.84687e-01
+Iter 114: Residual Norm = 3.70310e-01
+Iter 115: Residual Norm = 3.56470e-01
+Iter 116: Residual Norm = 3.43150e-01
+Iter 117: Residual Norm = 3.30327e-01
+Iter 118: Residual Norm = 3.17985e-01
+Iter 119: Residual Norm = 3.06105e-01
+Iter 120: Residual Norm = 2.94669e-01
+Iter 121: Residual Norm = 2.83662e-01
+Iter 122: Residual Norm = 2.73066e-01
+Iter 123: Residual Norm = 2.62867e-01
+Iter 124: Residual Norm = 2.53050e-01
+Iter 125: Residual Norm = 2.43600e-01
+Iter 126: Residual Norm = 2.34503e-01
+Iter 127: Residual Norm = 2.25747e-01
+Iter 128: Residual Norm = 2.17319e-01
+Iter 129: Residual Norm = 2.09205e-01
+Iter 130: Residual Norm = 2.01396e-01
+Iter 131: Residual Norm = 1.93878e-01
+Iter 132: Residual Norm = 1.86642e-01
+Iter 133: Residual Norm = 1.79676e-01
+Iter 134: Residual Norm = 1.72971e-01
+Iter 135: Residual Norm = 1.66516e-01
+Iter 136: Residual Norm = 1.60303e-01
+Iter 137: Residual Norm = 1.54322e-01
+Iter 138: Residual Norm = 1.48565e-01
+Iter 139: Residual Norm = 1.43023e-01
+Iter 140: Residual Norm = 1.37688e-01
+Iter 141: Residual Norm = 1.32553e-01
+Iter 142: Residual Norm = 1.27609e-01
+Iter 143: Residual Norm = 1.22851e-01
+Iter 144: Residual Norm = 1.18270e-01
+Iter 145: Residual Norm = 1.13860e-01
+Iter 146: Residual Norm = 1.09615e-01
+Iter 147: Residual Norm = 1.05529e-01
+Iter 148: Residual Norm = 1.01595e-01
+Iter 149: Residual Norm = 9.78087e-02
+Iter 150: Residual Norm = 9.41636e-02
+Iter 151: Residual Norm = 9.06546e-02
+Iter 152: Residual Norm = 8.72767e-02
+Iter 153: Residual Norm = 8.40249e-02
+Iter 154: Residual Norm = 8.08946e-02
+Iter 155: Residual Norm = 7.78812e-02
+Iter 156: Residual Norm = 7.49803e-02
+Iter 157: Residual Norm = 7.21877e-02
+Iter 158: Residual Norm = 6.94994e-02
+Iter 159: Residual Norm = 6.69114e-02
+Iter 160: Residual Norm = 6.44200e-02
+Iter 161: Residual Norm = 6.20217e-02
+Iter 162: Residual Norm = 5.97128e-02
+Iter 163: Residual Norm = 5.74901e-02
+Iter 164: Residual Norm = 5.53504e-02
+Iter 165: Residual Norm = 5.32905e-02
+Iter 166: Residual Norm = 5.13075e-02
+Iter 167: Residual Norm = 4.93984e-02
+Iter 168: Residual Norm = 4.75606e-02
+Iter 169: Residual Norm = 4.57913e-02
+Iter 170: Residual Norm = 4.40881e-02
+Iter 171: Residual Norm = 4.24483e-02
+Iter 172: Residual Norm = 4.08697e-02
+Iter 173: Residual Norm = 3.93500e-02
+Iter 174: Residual Norm = 3.78869e-02
+Iter 175: Residual Norm = 3.64784e-02
+Iter 176: Residual Norm = 3.51223e-02
+Iter 177: Residual Norm = 3.38169e-02
+Iter 178: Residual Norm = 3.25601e-02
+Iter 179: Residual Norm = 3.13501e-02
+Iter 180: Residual Norm = 3.01852e-02
+Iter 181: Residual Norm = 2.90638e-02
+Iter 182: Residual Norm = 2.79841e-02
+Iter 183: Residual Norm = 2.69446e-02
+Iter 184: Residual Norm = 2.59439e-02
+Iter 185: Residual Norm = 2.49804e-02
+Iter 186: Residual Norm = 2.40529e-02
+Iter 187: Residual Norm = 2.31598e-02
+Iter 188: Residual Norm = 2.23001e-02
+Iter 189: Residual Norm = 2.14723e-02
+Iter 190: Residual Norm = 2.06754e-02
+Iter 191: Residual Norm = 1.99081e-02
+Iter 192: Residual Norm = 1.91694e-02
+Iter 193: Residual Norm = 1.84582e-02
+Iter 194: Residual Norm = 1.77734e-02
+Iter 195: Residual Norm = 1.71142e-02
+Iter 196: Residual Norm = 1.64794e-02
+Iter 197: Residual Norm = 1.58683e-02
+Iter 198: Residual Norm = 1.52799e-02
+Iter 199: Residual Norm = 1.47135e-02
+Iter 200: Residual Norm = 1.41680e-02
+Iter 201: Residual Norm = 1.36429e-02
+Iter 202: Residual Norm = 1.31373e-02
+Iter 203: Residual Norm = 1.26505e-02
+Iter 204: Residual Norm = 1.21818e-02
+Iter 205: Residual Norm = 1.17305e-02
+Iter 206: Residual Norm = 1.12960e-02
+Iter 207: Residual Norm = 1.08776e-02
+Iter 208: Residual Norm = 1.04748e-02
+Iter 209: Residual Norm = 1.00869e-02
+Iter 210: Residual Norm = 9.71350e-03
+Iter 211: Residual Norm = 9.35394e-03
+Iter 212: Residual Norm = 9.00773e-03
+Iter 213: Residual Norm = 8.67438e-03
+Iter 214: Residual Norm = 8.35341e-03
+Iter 215: Residual Norm = 8.04436e-03
+Iter 216: Residual Norm = 7.74679e-03
+Iter 217: Residual Norm = 7.46026e-03
+Iter 218: Residual Norm = 7.18437e-03
+Iter 219: Residual Norm = 6.91871e-03
+Iter 220: Residual Norm = 6.66292e-03
+Iter 221: Residual Norm = 6.41662e-03
+Iter 222: Residual Norm = 6.17946e-03
+Iter 223: Residual Norm = 5.95109e-03
+Iter 224: Residual Norm = 5.73120e-03
+Iter 225: Residual Norm = 5.51946e-03
+Iter 226: Residual Norm = 5.31558e-03
+Iter 227: Residual Norm = 5.11925e-03
+Iter 228: Residual Norm = 4.93020e-03
+Iter 229: Residual Norm = 4.74816e-03
+Iter 230: Residual Norm = 4.57287e-03
+Iter 231: Residual Norm = 4.40408e-03
+Iter 232: Residual Norm = 4.24154e-03
+Iter 233: Residual Norm = 4.08502e-03
+Iter 234: Residual Norm = 3.93430e-03
+Iter 235: Residual Norm = 3.78917e-03
+Iter 236: Residual Norm = 3.64941e-03
+Iter 237: Residual Norm = 3.51482e-03
+Iter 238: Residual Norm = 3.38522e-03
+Iter 239: Residual Norm = 3.26042e-03
+Iter 240: Residual Norm = 3.14023e-03
+Iter 241: Residual Norm = 3.02450e-03
+Iter 242: Residual Norm = 2.91305e-03
+Iter 243: Residual Norm = 2.80572e-03
+Iter 244: Residual Norm = 2.70236e-03
+Iter 245: Residual Norm = 2.60283e-03
+Iter 246: Residual Norm = 2.50698e-03
+Iter 247: Residual Norm = 2.41467e-03
+Iter 248: Residual Norm = 2.32577e-03
+Iter 249: Residual Norm = 2.24017e-03
+Iter 250: Residual Norm = 2.15772e-03
+Iter 251: Residual Norm = 2.07833e-03
+Iter 252: Residual Norm = 2.00187e-03
+Iter 253: Residual Norm = 1.92823e-03
+Iter 254: Residual Norm = 1.85732e-03
+Iter 255: Residual Norm = 1.78902e-03
+Iter 256: Residual Norm = 1.72325e-03
+Iter 257: Residual Norm = 1.65990e-03
+Iter 258: Residual Norm = 1.59889e-03
+Iter 259: Residual Norm = 1.54014e-03
+Iter 260: Residual Norm = 1.48356e-03
+Iter 261: Residual Norm = 1.42906e-03
+Iter 262: Residual Norm = 1.37657e-03
+Iter 263: Residual Norm = 1.32602e-03
+Iter 264: Residual Norm = 1.27734e-03
+Iter 265: Residual Norm = 1.23045e-03
+Iter 266: Residual Norm = 1.18529e-03
+Iter 267: Residual Norm = 1.14180e-03
+Iter 268: Residual Norm = 1.09991e-03
+Iter 269: Residual Norm = 1.05956e-03
+Iter 270: Residual Norm = 1.02070e-03
+Iter 271: Residual Norm = 9.83272e-04
+Iter 272: Residual Norm = 9.47224e-04
+Iter 273: Residual Norm = 9.12503e-04
+Iter 274: Residual Norm = 8.79061e-04
+Iter 275: Residual Norm = 8.46850e-04
+Iter 276: Residual Norm = 8.15825e-04
+Iter 277: Residual Norm = 7.85943e-04
+Iter 278: Residual Norm = 7.57160e-04
+Iter 279: Residual Norm = 7.29437e-04
+Iter 280: Residual Norm = 7.02734e-04
+Iter 281: Residual Norm = 6.77013e-04
+Iter 282: Residual Norm = 6.52238e-04
+Iter 283: Residual Norm = 6.28374e-04
+Iter 284: Residual Norm = 6.05388e-04
+Iter 285: Residual Norm = 5.83247e-04
+Iter 286: Residual Norm = 5.61920e-04
+Iter 287: Residual Norm = 5.41377e-04
+Iter 288: Residual Norm = 5.21588e-04
+Iter 289: Residual Norm = 5.02526e-04
+Iter 290: Residual Norm = 4.84165e-04
+Iter 291: Residual Norm = 4.66478e-04
+Iter 292: Residual Norm = 4.49440e-04
+Iter 293: Residual Norm = 4.33028e-04
+Iter 294: Residual Norm = 4.17219e-04
+Iter 295: Residual Norm = 4.01989e-04
+Iter 296: Residual Norm = 3.87318e-04
+Iter 297: Residual Norm = 3.73186e-04
+Iter 298: Residual Norm = 3.59572e-04
+Iter 299: Residual Norm = 3.46457e-04
+Iter 300: Residual Norm = 3.33823e-04
+Iter 301: Residual Norm = 3.21653e-04
+Iter 302: Residual Norm = 3.09928e-04
+Iter 303: Residual Norm = 2.98633e-04
+Iter 304: Residual Norm = 2.87752e-04
+Iter 305: Residual Norm = 2.77269e-04
+Iter 306: Residual Norm = 2.67171e-04
+Iter 307: Residual Norm = 2.57442e-04
+Iter 308: Residual Norm = 2.48069e-04
+Iter 309: Residual Norm = 2.39040e-04
+Iter 310: Residual Norm = 2.30341e-04
+Iter 311: Residual Norm = 2.21960e-04
+Iter 312: Residual Norm = 2.13886e-04
+Iter 313: Residual Norm = 2.06107e-04
+Iter 314: Residual Norm = 1.98613e-04
+Iter 315: Residual Norm = 1.91393e-04
+Iter 316: Residual Norm = 1.84436e-04
+Iter 317: Residual Norm = 1.77734e-04
+Iter 318: Residual Norm = 1.71277e-04
+Iter 319: Residual Norm = 1.65056e-04
+Iter 320: Residual Norm = 1.59062e-04
+Iter 321: Residual Norm = 1.53286e-04
+Iter 322: Residual Norm = 1.47722e-04
+Iter 323: Residual Norm = 1.42361e-04
+Iter 324: Residual Norm = 1.37196e-04
+Iter 325: Residual Norm = 1.32219e-04
+Iter 326: Residual Norm = 1.27423e-04
+Iter 327: Residual Norm = 1.22803e-04
+Iter 328: Residual Norm = 1.18351e-04
+Iter 329: Residual Norm = 1.14061e-04
+Iter 330: Residual Norm = 1.09928e-04
+Iter 331: Residual Norm = 1.05945e-04
+Iter 332: Residual Norm = 1.02108e-04
+Iter 333: Residual Norm = 9.84101e-05
+Iter 334: Residual Norm = 9.48471e-05
+Iter 335: Residual Norm = 9.14139e-05
+Iter 336: Residual Norm = 8.81057e-05
+Iter 337: Residual Norm = 8.49178e-05
+Iter 338: Residual Norm = 8.18461e-05
+Iter 339: Residual Norm = 7.88860e-05
+Iter 340: Residual Norm = 7.60337e-05
+Iter 341: Residual Norm = 7.32851e-05
+Iter 342: Residual Norm = 7.06365e-05
+Iter 343: Residual Norm = 6.80841e-05
+Iter 344: Residual Norm = 6.56245e-05
+Iter 345: Residual Norm = 6.32544e-05
+Iter 346: Residual Norm = 6.09703e-05
+Iter 347: Residual Norm = 5.87692e-05
+Iter 348: Residual Norm = 5.66480e-05
+Iter 349: Residual Norm = 5.46039e-05
+Iter 350: Residual Norm = 5.26339e-05
+Iter 351: Residual Norm = 5.07355e-05
+Iter 352: Residual Norm = 4.89059e-05
+Iter 353: Residual Norm = 4.71428e-05
+Iter 354: Residual Norm = 4.54435e-05
+Iter 355: Residual Norm = 4.38059e-05
+Iter 356: Residual Norm = 4.22277e-05
+Iter 357: Residual Norm = 4.07066e-05
+Iter 358: Residual Norm = 3.92407e-05
+Iter 359: Residual Norm = 3.78279e-05
+Iter 360: Residual Norm = 3.64663e-05
+Iter 361: Residual Norm = 3.51540e-05
+Iter 362: Residual Norm = 3.38892e-05
+Iter 363: Residual Norm = 3.26702e-05
+Iter 364: Residual Norm = 3.14953e-05
+Iter 365: Residual Norm = 3.03629e-05
+Iter 366: Residual Norm = 2.92715e-05
+Iter 367: Residual Norm = 2.82195e-05
+Iter 368: Residual Norm = 2.72056e-05
+Iter 369: Residual Norm = 2.62283e-05
+Iter 370: Residual Norm = 2.52864e-05
+Iter 371: Residual Norm = 2.43785e-05
+Iter 372: Residual Norm = 2.35034e-05
+Iter 373: Residual Norm = 2.26599e-05
+Iter 374: Residual Norm = 2.18469e-05
+Iter 375: Residual Norm = 2.10632e-05
+Iter 376: Residual Norm = 2.03078e-05
+Iter 377: Residual Norm = 1.95796e-05
+Iter 378: Residual Norm = 1.88778e-05
+Iter 379: Residual Norm = 1.82012e-05
+Iter 380: Residual Norm = 1.75490e-05
+Iter 381: Residual Norm = 1.69204e-05
+Iter 382: Residual Norm = 1.63144e-05
+Iter 383: Residual Norm = 1.57303e-05
+Iter 384: Residual Norm = 1.51672e-05
+Iter 385: Residual Norm = 1.46243e-05
+Iter 386: Residual Norm = 1.41011e-05
+Iter 387: Residual Norm = 1.35966e-05
+Iter 388: Residual Norm = 1.31104e-05
+Iter 389: Residual Norm = 1.26416e-05
+Iter 390: Residual Norm = 1.21897e-05
+Iter 391: Residual Norm = 1.17540e-05
+Iter 392: Residual Norm = 1.13340e-05
+Iter 393: Residual Norm = 1.09291e-05
+Iter 394: Residual Norm = 1.05388e-05
+Iter 395: Residual Norm = 1.01625e-05
+Iter 396: Residual Norm = 9.79971e-06
+Iter 397: Residual Norm = 9.44996e-06
+Iter 398: Residual Norm = 9.11275e-06
+Iter 399: Residual Norm = 8.78767e-06
+Iter 400: Residual Norm = 8.47424e-06
+Iter 401: Residual Norm = 8.17207e-06
+Iter 402: Residual Norm = 7.88075e-06
+Iter 403: Residual Norm = 7.59986e-06
+Iter 404: Residual Norm = 7.32906e-06
+Iter 405: Residual Norm = 7.06796e-06
+Iter 406: Residual Norm = 6.81621e-06
+Iter 407: Residual Norm = 6.57352e-06
+Iter 408: Residual Norm = 6.33949e-06
+Iter 409: Residual Norm = 6.11384e-06
+Iter 410: Residual Norm = 5.89630e-06
+Iter 411: Residual Norm = 5.68653e-06
+Iter 412: Residual Norm = 5.48426e-06
+Iter 413: Residual Norm = 5.28925e-06
+Iter 414: Residual Norm = 5.10120e-06
+Iter 415: Residual Norm = 4.91989e-06
+Iter 416: Residual Norm = 4.74506e-06
+Iter 417: Residual Norm = 4.57648e-06
+Iter 418: Residual Norm = 4.41393e-06
+Iter 419: Residual Norm = 4.25716e-06
+Iter 420: Residual Norm = 4.10603e-06
+Iter 421: Residual Norm = 3.96029e-06
+Iter 422: Residual Norm = 3.81973e-06
+Iter 423: Residual Norm = 3.68421e-06
+Iter 424: Residual Norm = 3.55353e-06
+Iter 425: Residual Norm = 3.42752e-06
+Iter 426: Residual Norm = 3.30598e-06
+Iter 427: Residual Norm = 3.18880e-06
+Iter 428: Residual Norm = 3.07577e-06
+Iter 429: Residual Norm = 2.96681e-06
+Iter 430: Residual Norm = 2.86169e-06
+Iter 431: Residual Norm = 2.76036e-06
+Iter 432: Residual Norm = 2.66262e-06
+Iter 433: Residual Norm = 2.56833e-06
+Iter 434: Residual Norm = 2.47745e-06
+Iter 435: Residual Norm = 2.38979e-06
+Iter 436: Residual Norm = 2.30524e-06
+Iter 437: Residual Norm = 2.22368e-06
+Iter 438: Residual Norm = 2.14509e-06
+Iter 439: Residual Norm = 2.06923e-06
+Iter 440: Residual Norm = 1.99610e-06
+Iter 441: Residual Norm = 1.92555e-06
+Iter 442: Residual Norm = 1.85754e-06
+Iter 443: Residual Norm = 1.79189e-06
+Iter 444: Residual Norm = 1.72863e-06
+Iter 445: Residual Norm = 1.66758e-06
+Iter 446: Residual Norm = 1.60873e-06
+Iter 447: Residual Norm = 1.55193e-06
+Iter 448: Residual Norm = 1.49719e-06
+Iter 449: Residual Norm = 1.44435e-06
+Iter 450: Residual Norm = 1.39341e-06
+Iter 451: Residual Norm = 1.34430e-06
+Iter 452: Residual Norm = 1.29687e-06
+Iter 453: Residual Norm = 1.25120e-06
+Iter 454: Residual Norm = 1.20708e-06
+Iter 455: Residual Norm = 1.16456e-06
+Iter 456: Residual Norm = 1.12351e-06
+Iter 457: Residual Norm = 1.08397e-06
+Iter 458: Residual Norm = 1.04581e-06
+Iter 459: Residual Norm = 1.00899e-06
+Iter 460: Residual Norm = 9.73462e-07
+LOAD STEP 4 CONVERGED.
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT      X-ROTATION        Y-ROTATION        Z-ROTATION
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2              -6.46674e-02      -7.62481e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    3              -1.29335e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    4              -3.62070e-17      -1.94757e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    5              -6.46674e-02      -1.18509e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    6              -1.29335e-01      -1.94757e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    7               5.12317e-02      -2.52596e-02       2.61822e-01       0.00000e+00       0.00000e+00       0.00000e+00
+    8              -6.46674e-02      -1.01437e-01       1.07233e-01       0.00000e+00       0.00000e+00       0.00000e+00
+    9              -1.80567e-01      -2.52596e-02       2.61822e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   10               5.12317e-02      -1.69497e-01       2.61822e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   11              -6.46674e-02      -9.33196e-02       1.07233e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   12              -1.80567e-01      -1.69497e-01       2.61822e-01       0.00000e+00       0.00000e+00       0.00000e+00
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+node      X              Y              Z              XY              YZ              XZ
+NUMBER
+1   -2.41804e+04    -7.42148e+04     1.01393e+05    -1.46631e+04    -4.85761e+03     9.85224e+03
+    -2.47841e+04    -1.61661e+04     4.13316e+04    -1.46631e+04    -4.84408e+03     6.82121e-12
+    -2.47841e+04    -1.61661e+04     4.13316e+04     1.46631e+04     4.84408e+03     2.68301e-11
+    -2.41804e+04    -7.42148e+04     1.01393e+05     1.46631e+04     4.85761e+03     9.85224e+03
+    -4.40905e+04    -5.49900e+04     1.01187e+05    -1.46496e+04    -4.85761e+03    -1.98764e+04
+    -4.47347e+04     2.96409e+03     4.10854e+04    -1.46496e+04    -4.84408e+03    -2.97286e+04
+    -4.47347e+04     2.96409e+03     4.10854e+04     1.46496e+04     4.84408e+03    -2.97286e+04
+    -4.40905e+04    -5.49900e+04     1.01187e+05     1.46496e+04     4.85761e+03    -1.98764e+04
+2   -2.47841e+04    -1.61661e+04     4.13316e+04     1.46631e+04    -4.84408e+03     1.25056e-12
+    -2.41804e+04    -7.42148e+04     1.01393e+05     1.46631e+04    -4.85761e+03    -9.85224e+03
+    -2.41804e+04    -7.42148e+04     1.01393e+05    -1.46631e+04     4.85761e+03    -9.85224e+03
+    -2.47841e+04    -1.61661e+04     4.13316e+04    -1.46631e+04     4.84408e+03     1.64846e-11
+    -4.47347e+04     2.96409e+03     4.10854e+04     1.46496e+04    -4.84408e+03     2.97286e+04
+    -4.40905e+04    -5.49900e+04     1.01187e+05     1.46496e+04    -4.85761e+03     1.98764e+04
+    -4.40905e+04    -5.49900e+04     1.01187e+05    -1.46496e+04     4.85761e+03     1.98764e+04
+    -4.47347e+04     2.96409e+03     4.10854e+04    -1.46496e+04     4.84408e+03     2.97286e+04
+
+===============================================
+   LOAD STEP 5 STARTING...
+===============================================
+Iter 1: Residual Norm = 1.91573e+01
+Iter 2: Residual Norm = 1.82967e+01
+Iter 3: Residual Norm = 1.74584e+01
+Iter 4: Residual Norm = 1.66586e+01
+Iter 5: Residual Norm = 1.58969e+01
+Iter 6: Residual Norm = 1.51711e+01
+Iter 7: Residual Norm = 1.44790e+01
+Iter 8: Residual Norm = 1.38189e+01
+Iter 9: Residual Norm = 1.31891e+01
+Iter 10: Residual Norm = 1.25881e+01
+Iter 11: Residual Norm = 1.20146e+01
+Iter 12: Residual Norm = 1.14673e+01
+Iter 13: Residual Norm = 1.09449e+01
+Iter 14: Residual Norm = 1.04464e+01
+Iter 15: Residual Norm = 9.97065e+00
+Iter 16: Residual Norm = 9.51658e+00
+Iter 17: Residual Norm = 9.08322e+00
+Iter 18: Residual Norm = 8.66962e+00
+Iter 19: Residual Norm = 8.27488e+00
+Iter 20: Residual Norm = 7.89813e+00
+Iter 21: Residual Norm = 7.53856e+00
+Iter 22: Residual Norm = 7.19538e+00
+Iter 23: Residual Norm = 6.86783e+00
+Iter 24: Residual Norm = 6.55521e+00
+Iter 25: Residual Norm = 6.25684e+00
+Iter 26: Residual Norm = 5.97207e+00
+Iter 27: Residual Norm = 5.70026e+00
+Iter 28: Residual Norm = 5.44084e+00
+Iter 29: Residual Norm = 5.19324e+00
+Iter 30: Residual Norm = 4.95692e+00
+Iter 31: Residual Norm = 4.73136e+00
+Iter 32: Residual Norm = 4.51607e+00
+Iter 33: Residual Norm = 4.31059e+00
+Iter 34: Residual Norm = 4.11447e+00
+Iter 35: Residual Norm = 3.92728e+00
+Iter 36: Residual Norm = 3.74861e+00
+Iter 37: Residual Norm = 3.57808e+00
+Iter 38: Residual Norm = 3.41531e+00
+Iter 39: Residual Norm = 3.25995e+00
+Iter 40: Residual Norm = 3.11167e+00
+Iter 41: Residual Norm = 2.97013e+00
+Iter 42: Residual Norm = 2.83504e+00
+Iter 43: Residual Norm = 2.70610e+00
+Iter 44: Residual Norm = 2.58303e+00
+Iter 45: Residual Norm = 2.46555e+00
+Iter 46: Residual Norm = 2.35343e+00
+Iter 47: Residual Norm = 2.24641e+00
+Iter 48: Residual Norm = 2.14426e+00
+Iter 49: Residual Norm = 2.04675e+00
+Iter 50: Residual Norm = 1.95369e+00
+Iter 51: Residual Norm = 1.86486e+00
+Iter 52: Residual Norm = 1.78007e+00
+Iter 53: Residual Norm = 1.69914e+00
+Iter 54: Residual Norm = 1.62189e+00
+Iter 55: Residual Norm = 1.54816e+00
+Iter 56: Residual Norm = 1.47778e+00
+Iter 57: Residual Norm = 1.41060e+00
+Iter 58: Residual Norm = 1.34648e+00
+Iter 59: Residual Norm = 1.28527e+00
+Iter 60: Residual Norm = 1.22685e+00
+Iter 61: Residual Norm = 1.17109e+00
+Iter 62: Residual Norm = 1.11786e+00
+Iter 63: Residual Norm = 1.06706e+00
+Iter 64: Residual Norm = 1.01856e+00
+Iter 65: Residual Norm = 9.72274e-01
+Iter 66: Residual Norm = 9.28090e-01
+Iter 67: Residual Norm = 8.85916e-01
+Iter 68: Residual Norm = 8.45659e-01
+Iter 69: Residual Norm = 8.07233e-01
+Iter 70: Residual Norm = 7.70555e-01
+Iter 71: Residual Norm = 7.35544e-01
+Iter 72: Residual Norm = 7.02126e-01
+Iter 73: Residual Norm = 6.70226e-01
+Iter 74: Residual Norm = 6.39777e-01
+Iter 75: Residual Norm = 6.10713e-01
+Iter 76: Residual Norm = 5.82970e-01
+Iter 77: Residual Norm = 5.56488e-01
+Iter 78: Residual Norm = 5.31210e-01
+Iter 79: Residual Norm = 5.07082e-01
+Iter 80: Residual Norm = 4.84050e-01
+Iter 81: Residual Norm = 4.62065e-01
+Iter 82: Residual Norm = 4.41079e-01
+Iter 83: Residual Norm = 4.21048e-01
+Iter 84: Residual Norm = 4.01927e-01
+Iter 85: Residual Norm = 3.83674e-01
+Iter 86: Residual Norm = 3.66252e-01
+Iter 87: Residual Norm = 3.49621e-01
+Iter 88: Residual Norm = 3.33746e-01
+Iter 89: Residual Norm = 3.18593e-01
+Iter 90: Residual Norm = 3.04128e-01
+Iter 91: Residual Norm = 2.90320e-01
+Iter 92: Residual Norm = 2.77140e-01
+Iter 93: Residual Norm = 2.64559e-01
+Iter 94: Residual Norm = 2.52549e-01
+Iter 95: Residual Norm = 2.41085e-01
+Iter 96: Residual Norm = 2.30142e-01
+Iter 97: Residual Norm = 2.19696e-01
+Iter 98: Residual Norm = 2.09725e-01
+Iter 99: Residual Norm = 2.00206e-01
+Iter 100: Residual Norm = 1.91120e-01
+Iter 101: Residual Norm = 1.82447e-01
+Iter 102: Residual Norm = 1.74168e-01
+Iter 103: Residual Norm = 1.66265e-01
+Iter 104: Residual Norm = 1.58720e-01
+Iter 105: Residual Norm = 1.51519e-01
+Iter 106: Residual Norm = 1.44644e-01
+Iter 107: Residual Norm = 1.38082e-01
+Iter 108: Residual Norm = 1.31817e-01
+Iter 109: Residual Norm = 1.25838e-01
+Iter 110: Residual Norm = 1.20129e-01
+Iter 111: Residual Norm = 1.14680e-01
+Iter 112: Residual Norm = 1.09478e-01
+Iter 113: Residual Norm = 1.04513e-01
+Iter 114: Residual Norm = 9.97729e-02
+Iter 115: Residual Norm = 9.52481e-02
+Iter 116: Residual Norm = 9.09287e-02
+Iter 117: Residual Norm = 8.68053e-02
+Iter 118: Residual Norm = 8.28692e-02
+Iter 119: Residual Norm = 7.91117e-02
+Iter 120: Residual Norm = 7.55247e-02
+Iter 121: Residual Norm = 7.21006e-02
+Iter 122: Residual Norm = 6.88319e-02
+Iter 123: Residual Norm = 6.57116e-02
+Iter 124: Residual Norm = 6.27328e-02
+Iter 125: Residual Norm = 5.98893e-02
+Iter 126: Residual Norm = 5.71747e-02
+Iter 127: Residual Norm = 5.45834e-02
+Iter 128: Residual Norm = 5.21096e-02
+Iter 129: Residual Norm = 4.97481e-02
+Iter 130: Residual Norm = 4.74937e-02
+Iter 131: Residual Norm = 4.53416e-02
+Iter 132: Residual Norm = 4.32872e-02
+Iter 133: Residual Norm = 4.13259e-02
+Iter 134: Residual Norm = 3.94536e-02
+Iter 135: Residual Norm = 3.76662e-02
+Iter 136: Residual Norm = 3.59599e-02
+Iter 137: Residual Norm = 3.43310e-02
+Iter 138: Residual Norm = 3.27760e-02
+Iter 139: Residual Norm = 3.12915e-02
+Iter 140: Residual Norm = 2.98743e-02
+Iter 141: Residual Norm = 2.85214e-02
+Iter 142: Residual Norm = 2.72299e-02
+Iter 143: Residual Norm = 2.59969e-02
+Iter 144: Residual Norm = 2.48198e-02
+Iter 145: Residual Norm = 2.36960e-02
+Iter 146: Residual Norm = 2.26232e-02
+Iter 147: Residual Norm = 2.15991e-02
+Iter 148: Residual Norm = 2.06214e-02
+Iter 149: Residual Norm = 1.96879e-02
+Iter 150: Residual Norm = 1.87968e-02
+Iter 151: Residual Norm = 1.79461e-02
+Iter 152: Residual Norm = 1.71340e-02
+Iter 153: Residual Norm = 1.63586e-02
+Iter 154: Residual Norm = 1.56184e-02
+Iter 155: Residual Norm = 1.49117e-02
+Iter 156: Residual Norm = 1.42371e-02
+Iter 157: Residual Norm = 1.35930e-02
+Iter 158: Residual Norm = 1.29781e-02
+Iter 159: Residual Norm = 1.23910e-02
+Iter 160: Residual Norm = 1.18306e-02
+Iter 161: Residual Norm = 1.12955e-02
+Iter 162: Residual Norm = 1.07847e-02
+Iter 163: Residual Norm = 1.02970e-02
+Iter 164: Residual Norm = 9.83136e-03
+Iter 165: Residual Norm = 9.38684e-03
+Iter 166: Residual Norm = 8.96245e-03
+Iter 167: Residual Norm = 8.55728e-03
+Iter 168: Residual Norm = 8.17045e-03
+Iter 169: Residual Norm = 7.80113e-03
+Iter 170: Residual Norm = 7.44854e-03
+Iter 171: Residual Norm = 7.11190e-03
+Iter 172: Residual Norm = 6.79051e-03
+Iter 173: Residual Norm = 6.48366e-03
+Iter 174: Residual Norm = 6.19070e-03
+Iter 175: Residual Norm = 5.91100e-03
+Iter 176: Residual Norm = 5.64396e-03
+Iter 177: Residual Norm = 5.38900e-03
+Iter 178: Residual Norm = 5.14558e-03
+Iter 179: Residual Norm = 4.91317e-03
+Iter 180: Residual Norm = 4.69128e-03
+Iter 181: Residual Norm = 4.47943e-03
+Iter 182: Residual Norm = 4.27716e-03
+Iter 183: Residual Norm = 4.08403e-03
+Iter 184: Residual Norm = 3.89965e-03
+Iter 185: Residual Norm = 3.72360e-03
+Iter 186: Residual Norm = 3.55552e-03
+Iter 187: Residual Norm = 3.39503e-03
+Iter 188: Residual Norm = 3.24181e-03
+Iter 189: Residual Norm = 3.09551e-03
+Iter 190: Residual Norm = 2.95582e-03
+Iter 191: Residual Norm = 2.82245e-03
+Iter 192: Residual Norm = 2.69511e-03
+Iter 193: Residual Norm = 2.57352e-03
+Iter 194: Residual Norm = 2.45744e-03
+Iter 195: Residual Norm = 2.34659e-03
+Iter 196: Residual Norm = 2.24076e-03
+Iter 197: Residual Norm = 2.13971e-03
+Iter 198: Residual Norm = 2.04322e-03
+Iter 199: Residual Norm = 1.95109e-03
+Iter 200: Residual Norm = 1.86313e-03
+Iter 201: Residual Norm = 1.77914e-03
+Iter 202: Residual Norm = 1.69894e-03
+Iter 203: Residual Norm = 1.62237e-03
+Iter 204: Residual Norm = 1.54925e-03
+Iter 205: Residual Norm = 1.47943e-03
+Iter 206: Residual Norm = 1.41277e-03
+Iter 207: Residual Norm = 1.34912e-03
+Iter 208: Residual Norm = 1.28834e-03
+Iter 209: Residual Norm = 1.23031e-03
+Iter 210: Residual Norm = 1.17489e-03
+Iter 211: Residual Norm = 1.12198e-03
+Iter 212: Residual Norm = 1.07145e-03
+Iter 213: Residual Norm = 1.02321e-03
+Iter 214: Residual Norm = 9.77137e-04
+Iter 215: Residual Norm = 9.33147e-04
+Iter 216: Residual Norm = 8.91142e-04
+Iter 217: Residual Norm = 8.51031e-04
+Iter 218: Residual Norm = 8.12730e-04
+Iter 219: Residual Norm = 7.76157e-04
+Iter 220: Residual Norm = 7.41233e-04
+Iter 221: Residual Norm = 7.07883e-04
+Iter 222: Residual Norm = 6.76038e-04
+Iter 223: Residual Norm = 6.45629e-04
+Iter 224: Residual Norm = 6.16590e-04
+Iter 225: Residual Norm = 5.88861e-04
+Iter 226: Residual Norm = 5.62381e-04
+Iter 227: Residual Norm = 5.37095e-04
+Iter 228: Residual Norm = 5.12949e-04
+Iter 229: Residual Norm = 4.89890e-04
+Iter 230: Residual Norm = 4.67871e-04
+Iter 231: Residual Norm = 4.46843e-04
+Iter 232: Residual Norm = 4.26763e-04
+Iter 233: Residual Norm = 4.07588e-04
+Iter 234: Residual Norm = 3.89276e-04
+Iter 235: Residual Norm = 3.71788e-04
+Iter 236: Residual Norm = 3.55089e-04
+Iter 237: Residual Norm = 3.39141e-04
+Iter 238: Residual Norm = 3.23911e-04
+Iter 239: Residual Norm = 3.09367e-04
+Iter 240: Residual Norm = 2.95477e-04
+Iter 241: Residual Norm = 2.82213e-04
+Iter 242: Residual Norm = 2.69546e-04
+Iter 243: Residual Norm = 2.57448e-04
+Iter 244: Residual Norm = 2.45895e-04
+Iter 245: Residual Norm = 2.34862e-04
+Iter 246: Residual Norm = 2.24325e-04
+Iter 247: Residual Norm = 2.14262e-04
+Iter 248: Residual Norm = 2.04652e-04
+Iter 249: Residual Norm = 1.95473e-04
+Iter 250: Residual Norm = 1.86708e-04
+Iter 251: Residual Norm = 1.78337e-04
+Iter 252: Residual Norm = 1.70342e-04
+Iter 253: Residual Norm = 1.62706e-04
+Iter 254: Residual Norm = 1.55413e-04
+Iter 255: Residual Norm = 1.48449e-04
+Iter 256: Residual Norm = 1.41797e-04
+Iter 257: Residual Norm = 1.35444e-04
+Iter 258: Residual Norm = 1.29376e-04
+Iter 259: Residual Norm = 1.23581e-04
+Iter 260: Residual Norm = 1.18047e-04
+Iter 261: Residual Norm = 1.12761e-04
+Iter 262: Residual Norm = 1.07712e-04
+Iter 263: Residual Norm = 1.02890e-04
+Iter 264: Residual Norm = 9.82842e-05
+Iter 265: Residual Norm = 9.38854e-05
+Iter 266: Residual Norm = 8.96840e-05
+Iter 267: Residual Norm = 8.56712e-05
+Iter 268: Residual Norm = 8.18384e-05
+Iter 269: Residual Norm = 7.81776e-05
+Iter 270: Residual Norm = 7.46810e-05
+Iter 271: Residual Norm = 7.13413e-05
+Iter 272: Residual Norm = 6.81513e-05
+Iter 273: Residual Norm = 6.51044e-05
+Iter 274: Residual Norm = 6.21942e-05
+Iter 275: Residual Norm = 5.94144e-05
+Iter 276: Residual Norm = 5.67592e-05
+Iter 277: Residual Norm = 5.42230e-05
+Iter 278: Residual Norm = 5.18006e-05
+Iter 279: Residual Norm = 4.94866e-05
+Iter 280: Residual Norm = 4.72763e-05
+Iter 281: Residual Norm = 4.51651e-05
+Iter 282: Residual Norm = 4.31484e-05
+Iter 283: Residual Norm = 4.12221e-05
+Iter 284: Residual Norm = 3.93820e-05
+Iter 285: Residual Norm = 3.76243e-05
+Iter 286: Residual Norm = 3.59453e-05
+Iter 287: Residual Norm = 3.43415e-05
+Iter 288: Residual Norm = 3.28094e-05
+Iter 289: Residual Norm = 3.13460e-05
+Iter 290: Residual Norm = 2.99480e-05
+Iter 291: Residual Norm = 2.86125e-05
+Iter 292: Residual Norm = 2.73368e-05
+Iter 293: Residual Norm = 2.61182e-05
+Iter 294: Residual Norm = 2.49540e-05
+Iter 295: Residual Norm = 2.38419e-05
+Iter 296: Residual Norm = 2.27795e-05
+Iter 297: Residual Norm = 2.17647e-05
+Iter 298: Residual Norm = 2.07952e-05
+Iter 299: Residual Norm = 1.98690e-05
+Iter 300: Residual Norm = 1.89842e-05
+Iter 301: Residual Norm = 1.81389e-05
+Iter 302: Residual Norm = 1.73314e-05
+Iter 303: Residual Norm = 1.65600e-05
+Iter 304: Residual Norm = 1.58230e-05
+Iter 305: Residual Norm = 1.51189e-05
+Iter 306: Residual Norm = 1.44463e-05
+Iter 307: Residual Norm = 1.38037e-05
+Iter 308: Residual Norm = 1.31897e-05
+Iter 309: Residual Norm = 1.26032e-05
+Iter 310: Residual Norm = 1.20428e-05
+Iter 311: Residual Norm = 1.15075e-05
+Iter 312: Residual Norm = 1.09960e-05
+Iter 313: Residual Norm = 1.05073e-05
+Iter 314: Residual Norm = 1.00405e-05
+Iter 315: Residual Norm = 9.59439e-06
+Iter 316: Residual Norm = 9.16823e-06
+Iter 317: Residual Norm = 8.76106e-06
+Iter 318: Residual Norm = 8.37202e-06
+Iter 319: Residual Norm = 8.00034e-06
+Iter 320: Residual Norm = 7.64519e-06
+Iter 321: Residual Norm = 7.30589e-06
+Iter 322: Residual Norm = 6.98169e-06
+Iter 323: Residual Norm = 6.67191e-06
+Iter 324: Residual Norm = 6.37596e-06
+Iter 325: Residual Norm = 6.09317e-06
+Iter 326: Residual Norm = 5.82295e-06
+Iter 327: Residual Norm = 5.56479e-06
+Iter 328: Residual Norm = 5.31808e-06
+Iter 329: Residual Norm = 5.08237e-06
+Iter 330: Residual Norm = 4.85714e-06
+Iter 331: Residual Norm = 4.64193e-06
+Iter 332: Residual Norm = 4.43628e-06
+Iter 333: Residual Norm = 4.23980e-06
+Iter 334: Residual Norm = 4.05202e-06
+Iter 335: Residual Norm = 3.87262e-06
+Iter 336: Residual Norm = 3.70115e-06
+Iter 337: Residual Norm = 3.53735e-06
+Iter 338: Residual Norm = 3.38080e-06
+Iter 339: Residual Norm = 3.23122e-06
+Iter 340: Residual Norm = 3.08827e-06
+Iter 341: Residual Norm = 2.95164e-06
+Iter 342: Residual Norm = 2.82113e-06
+Iter 343: Residual Norm = 2.69638e-06
+Iter 344: Residual Norm = 2.57718e-06
+Iter 345: Residual Norm = 2.46325e-06
+Iter 346: Residual Norm = 2.35441e-06
+Iter 347: Residual Norm = 2.25037e-06
+Iter 348: Residual Norm = 2.15094e-06
+Iter 349: Residual Norm = 2.05594e-06
+Iter 350: Residual Norm = 1.96513e-06
+Iter 351: Residual Norm = 1.87838e-06
+Iter 352: Residual Norm = 1.79546e-06
+Iter 353: Residual Norm = 1.71621e-06
+Iter 354: Residual Norm = 1.64046e-06
+Iter 355: Residual Norm = 1.56808e-06
+Iter 356: Residual Norm = 1.49891e-06
+Iter 357: Residual Norm = 1.43279e-06
+Iter 358: Residual Norm = 1.36959e-06
+Iter 359: Residual Norm = 1.30922e-06
+Iter 360: Residual Norm = 1.25150e-06
+Iter 361: Residual Norm = 1.19634e-06
+Iter 362: Residual Norm = 1.14363e-06
+Iter 363: Residual Norm = 1.09323e-06
+Iter 364: Residual Norm = 1.04508e-06
+Iter 365: Residual Norm = 9.99048e-07
+LOAD STEP 5 CONVERGED.
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT      X-ROTATION        Y-ROTATION        Z-ROTATION
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2              -8.65492e-02      -9.97630e-02       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    3              -1.73098e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    4              -1.47793e-17      -2.56316e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    5              -8.65492e-02      -1.56553e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    6              -1.73098e-01      -2.56316e-01       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    7               6.70684e-02      -3.30874e-02       3.45862e-01       0.00000e+00       0.00000e+00       0.00000e+00
+    8              -8.65492e-02      -1.32786e-01       1.43700e-01       0.00000e+00       0.00000e+00       0.00000e+00
+    9              -2.40167e-01      -3.30874e-02       3.45862e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   10               6.70684e-02      -2.23229e-01       3.45862e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   11              -8.65492e-02      -1.23530e-01       1.43700e-01       0.00000e+00       0.00000e+00       0.00000e+00
+   12              -2.40167e-01      -2.23229e-01       3.45862e-01       0.00000e+00       0.00000e+00       0.00000e+00
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+node      X              Y              Z              XY              YZ              XZ
+NUMBER
+1   -3.24237e+04    -9.77187e+04     1.33888e+05    -1.91852e+04    -6.36297e+03     1.28978e+04
+    -3.31840e+04    -2.17382e+04     5.53735e+04    -1.91852e+04    -6.35063e+03     8.07177e-12
+    -3.31840e+04    -2.17382e+04     5.53735e+04     1.91852e+04     6.35063e+03     1.72804e-11
+    -3.24237e+04    -9.77187e+04     1.33888e+05     1.91852e+04     6.36297e+03     1.28978e+04
+    -5.84770e+04    -7.25245e+04     1.33631e+05    -1.91728e+04    -6.36297e+03    -2.59795e+04
+    -5.92743e+04     3.36953e+03     5.50787e+04    -1.91728e+04    -6.35063e+03    -3.88772e+04
+    -5.92743e+04     3.36953e+03     5.50787e+04     1.91728e+04     6.35063e+03    -3.88772e+04
+    -5.84770e+04    -7.25245e+04     1.33631e+05     1.91728e+04     6.36297e+03    -2.59795e+04
+2   -3.31840e+04    -2.17382e+04     5.53735e+04     1.91852e+04    -6.35063e+03    -1.40972e-11
+    -3.24237e+04    -9.77187e+04     1.33888e+05     1.91852e+04    -6.36297e+03    -1.28978e+04
+    -3.24237e+04    -9.77187e+04     1.33888e+05    -1.91852e+04     6.36297e+03    -1.28978e+04
+    -3.31840e+04    -2.17382e+04     5.53735e+04    -1.91852e+04     6.35063e+03     1.12550e-11
+    -5.92743e+04     3.36953e+03     5.50787e+04     1.91728e+04    -6.35063e+03     3.88772e+04
+    -5.84770e+04    -7.25245e+04     1.33631e+05     1.91728e+04    -6.36297e+03     2.59795e+04
+    -5.84770e+04    -7.25245e+04     1.33631e+05    -1.91728e+04     6.36297e+03     2.59795e+04
+    -5.92743e+04     3.36953e+03     5.50787e+04    -1.91728e+04     6.35063e+03     3.88772e+04
+
+
+ S O L U T I O N   T I M E   L O G   I N   S E C 
+
+     TIME FOR INPUT PHASE = 4.00000e-03
+     TIME FOR CALCULATION OF STIFFNESS MATRIX = 0.00000e+00
+     TIME FOR FACTORIZATION AND LOAD CASE SOLUTIONS = 7.58000e-01
+
+     T O T A L   S O L U T I O N   T I M E = 7.62000e-01
+

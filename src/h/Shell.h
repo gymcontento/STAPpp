@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-29 14:08:32
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-31 00:42:38
+ * LastEditTime: 2026-06-08 10:57:14
  * FilePath: \STAPpp\src\h\Shell.h
  * Description: 
  * 
@@ -17,6 +17,8 @@ using namespace std;
 //! Shell element class
 class CShell : public CElement
 {
+private:
+	MaterialState m_States[20];  // 每个高斯积分点对应一个状态（对于壳元素，状态通常定义在单一的轴向积分点上）
 public:
 
 	//!	Constructor
@@ -50,6 +52,15 @@ public:
 	                           double* GaussPosition,
 	                           double* GaussDisplacements, double* weights);
 
+	//! Calculate the tangent stiffness matrix (for nonlinear analysis, default to elastic stiffness)
+    virtual void ElementTangentStiffness(double* Matrix);
+	
+	//! Calculate the internal force vector of the element based on the current total nodal displacements (for nonlinear analysis, default to elastic internal force)
+    virtual void ElementInternalForce(double* InternalForce, double* Displacement);
+
 	//!	Calculate the values required in the POSTPROCESS 
-	virtual void ElementPostInfo(double* stress, double* Displacement, double* PrePositions, double* PostPositions);							   
+	virtual void ElementPostInfo(double* stress, double* Displacement, double* PrePositions, double* PostPositions);	
+	
+	//! Commit the current step's solution as the converged solution for the next step
+    virtual void ElementCommitState();
 };

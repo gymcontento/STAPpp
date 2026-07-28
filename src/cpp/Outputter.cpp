@@ -86,11 +86,13 @@ void COutputter::OutputNodeInfo()
 	unsigned int NUMEG = FEMData->GetNUMEG();
 	unsigned int NLCASE = FEMData->GetNLCASE();
 	unsigned int MODEX = FEMData->GetMODEX();
+	unsigned int NSTEP = FEMData->GetNSTEP();
 
 	*this << "      NUMBER OF NODAL POINTS . . . . . . . . . . (NUMNP)  =" << setw(6) << NUMNP << endl;
 	*this << "      NUMBER OF ELEMENT GROUPS . . . . . . . . . (NUMEG)  =" << setw(6) << NUMEG << endl;
 	*this << "      NUMBER OF LOAD CASES . . . . . . . . . . . (NLCASE) =" << setw(6) << NLCASE << endl;
 	*this << "      SOLUTION MODE  . . . . . . . . . . . . . . (MODEX)  =" << setw(6) << MODEX << endl;
+	*this << "      NUMBER OF LOAD STEPS . . . . . . . . . . . (NSTEP)  =" << setw(6) << NSTEP << endl;
 	*this << "         EQ.0, DATA CHECK" << endl
 		  << "         EQ.1, EXECUTION" << endl
 		  << endl;
@@ -330,9 +332,9 @@ void COutputter::OutputH8Elements(unsigned int EleGrp)
 		  << endl
 		  << endl;
 
-	*this << "  SET       YOUNG'S     POISSON'S" << endl
-		  << " NUMBER     MODULUS      RATIO" << endl
-		  << "               E          nu" << endl;
+	*this << "  SET       YOUNG'S     POISSON'S     YIELD     HARDENING" << endl
+		  << " NUMBER     MODULUS      RATIO       STRESS     MODULUS" << endl
+		  << "               E          nu          sig_y0     H_hard" << endl;
 
 	*this << setiosflags(ios::scientific) << setprecision(5);
 
@@ -796,9 +798,9 @@ void COutputter::PrintStiffnessMatrix()
 
 	*this << "*** _Debug_ *** Full stiffness matrix" << endl;
 
-	for (int I = 1; I <= NEQ; I++)
+	for (unsigned int I = 1; I <= NEQ; I++)
 	{
-		for (int J = 1; J <= NEQ; J++)
+		for (unsigned int J = 1; J <= NEQ; J++)
 		{
 			int J_new = (J > I) ? J : I;
 			int I_new = (J > I) ? I : J;

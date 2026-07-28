@@ -24,6 +24,9 @@ private:
 //!	File stream for output
 	ofstream OutputFile;
 
+//! Base filename for step-based VTK output
+    string m_baseFilename;
+
 protected:
 
 //!	Constructor
@@ -41,8 +44,11 @@ public:
 	static OutputToVTK* Instance(string FileName = " ");
 
 
-//!	Output element stresses 
+//!	Output element stresses
 	void OutputElementStress();
+
+//! Output VTK file for a specific load step (nonlinear/plasticity analysis)
+    void OutputStepVTK(unsigned int step);
 
 //! Overload the operator <<
 	template <typename T>

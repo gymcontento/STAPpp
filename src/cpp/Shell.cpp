@@ -9,6 +9,15 @@ CShell::CShell()
     LocationMatrix_ = new unsigned int[ND_];
 
 	ElementMaterial_ = nullptr;
+
+	for (int p = 0; p < 20; p++) {
+		for (int i = 0; i < 6; i++) {
+			m_States[p].stress_converged[i] = 0.0;
+			m_States[p].stress_trial[i] = 0.0;
+		}
+		m_States[p].alpha_converged = 0.0;
+		m_States[p].alpha_trial = 0.0;
+	}
 }
 
 CShell::~CShell()
@@ -863,6 +872,18 @@ void CShell::ElementStress(double *stress, double *Displacement, double *GaussPo
 {
 }
 
+void CShell::ElementTangentStiffness(double *Matrix)
+{
+}
+
+void CShell::ElementInternalForce(double *InternalForce, double *Displacement)
+{
+}
+
 void CShell::ElementPostInfo(double *stress, double *Displacement, double *PrePositions, double *PostPositions)
+{
+}
+
+void CShell::ElementCommitState()
 {
 }

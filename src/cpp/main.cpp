@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
 		cerr << "*** Error *** Data input failed!" << endl;
 		exit(1);
 	}
-   
+
     double time_input = timer.ElapsedTime();
 
     COutputter* Output = COutputter::GetInstance();
@@ -74,29 +74,108 @@ int main(int argc, char *argv[])
 //  and address of diagonal elements
 	FEMData->AllocateMatrices();
 
+// =====================================================================
+//                    Solver Selection
+// =====================================================================
+#ifdef USE_NONLINEAR_SOLVER
 
-//  Assemble the banded gloabl stiffness matrix
-	FEMData->AssembleStiffnessMatrix();
+    // =====================================================================
+    //                   非线性弹塑性求解器 (Newton-Raphson)
+    // =====================================================================
 
     double time_assemble = timer.ElapsedTime();
 
-//  Solve the linear equilibrium equations for displacements
-	CLDLTSolver* Solver = new CLDLTSolver(FEMData->GetStiffnessMatrix());
-    
-//  Perform L*D*L(T) factorization of stiffness matrix
-    Solver->LDLT();
+    unsigned int num_load_steps = FEMData->GetNSTEP();
+    unsigned int max_iterations = 10000;
+    double tolerance = 1e-6;
 
-#ifdef _DEBUG_
-    Output->PrintStiffnessMatrix();
-#endif
-        
-//  Loop over for all load cases
     for (unsigned int lcase = 0; lcase < FEMData->GetNLCASE(); lcase++)
     {
-//      Assemble righ-hand-side vector (force vector)
+        for (unsigned int step = 1; step <= num_load_steps; step++)
+        {
+            FEMData->ClearIncrementalDisplacement();
+
+            *Output << "===============================================" << endl;
+            *Output << "   LOAD STEP " << step << " STARTING..." << endl;
+            *Output << "===============================================" << endl;
+
+            FEMData->ApplyIncrementalLoad(step, lcase + 1);
+
+#ifdef _DEBUG_
+            *Output << "--- Checkpoint: External and Residual Forces ---" << endl;
+            for (unsigned int i = 0; i < FEMData->GetNEQ(); i++) {
+                if (abs(FEMData->GetForceExt()[i]) > 1e-12) {
+                    *Output << "  Eq No: " << setw(5) << i + 1
+                            << " | ForceExt = " << setw(12) << FEMData->GetForceExt()[i]
+                            << " | Residual = " << setw(12) << FEMData->GetResidualForce()[i] << endl;
+                }
+            }
+            *Output << "===============================================\n" << endl;
+#endif
+
+            bool converged = false;
+
+            for (unsigned int iter = 1; iter <= max_iterations; iter++)
+            {
+                FEMData->AssembleTangentStiffness();
+
+                CLDLTSolver* Solver = new CLDLTSolver(FEMData->GetStiffnessMatrix());
+                Solver->LDLT();
+                Solver->BackSubstitution(FEMData->GetResidualForce());
+
+                FEMData->UpdateDisplacements(FEMData->GetResidualForce());
+                FEMData->CalculateInternalForce();
+
+                double residual_norm = FEMData->CalculateResidualAndCheckNorm();
+
+                *Output << "Iter " << iter << ": Residual Norm = " << residual_norm << endl;
+
+                if (residual_norm < tolerance)
+                {
+                    converged = true;
+                    delete Solver;
+                    break;
+                }
+
+                delete Solver;
+            }
+
+            if (!converged) {
+                cerr << "*** Error *** 非线性迭代在第 " << step << " 步不收敛！" << endl;
+                exit(1);
+            }
+
+            FEMData->CommitState();
+
+            *Output << "LOAD STEP " << step << " CONVERGED." << endl << endl;
+            Output->OutputNodalDisplacement();
+            Output->OutputElementStress();
+
+#ifdef _POST_
+            PostOutput->OutputStepVTK(step);
+#endif
+        }
+    }
+
+#else   // USE_NONLINEAR_SOLVER
+
+    // =====================================================================
+    //                   线性弹性求解器 (Linear Elastic)
+    // =====================================================================
+
+    // 1. 组装弹性刚度矩阵 (仅一次)
+    FEMData->AssembleStiffnessMatrix();
+
+    double time_assemble = timer.ElapsedTime();
+
+    // 2. LDL^T 分解
+    CLDLTSolver* Solver = new CLDLTSolver(FEMData->GetStiffnessMatrix());
+    Solver->LDLT();
+
+    // 3. 逐个载荷工况求解
+    for (unsigned int lcase = 0; lcase < FEMData->GetNLCASE(); lcase++)
+    {
         FEMData->AssembleForce(lcase + 1);
-            
-//      Reduce right-hand-side force vector and back substitute
         Solver->BackSubstitution(FEMData->GetForce());
 
         *Output << " LOAD CASE" << setw(5) << lcase + 1 << endl << endl << endl;
@@ -104,28 +183,23 @@ int main(int argc, char *argv[])
 #ifdef _DEBUG_
         Output->PrintDisplacement();
 #endif
-            
+
         Output->OutputNodalDisplacement();
-
-
-//      Calculate and output stresses of all elements
         Output->OutputElementStress();
-
-
 
 #ifdef _POST_
         PostOutput->OutputElementStress();
 #endif
-
     }
 
+    delete Solver;
+
+#endif  // USE_NONLINEAR_SOLVER
 
     double time_solution = timer.ElapsedTime();
 
-
-    
     timer.Stop();
-    
+
     *Output << "\n S O L U T I O N   T I M E   L O G   I N   S E C \n\n"
             << "     TIME FOR INPUT PHASE = " << time_input << endl
             << "     TIME FOR CALCULATION OF STIFFNESS MATRIX = " << time_assemble - time_input << endl

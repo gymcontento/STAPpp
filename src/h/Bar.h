@@ -17,6 +17,8 @@ using namespace std;
 //! Bar element class
 class CBar : public CElement
 {
+private:
+	MaterialState m_State;  
 public:
 
 //!	Constructor
@@ -40,4 +42,13 @@ public:
 
 //!	Calculate element stress
 	virtual void ElementStress(double* stress, double* Displacement);
+
+//! Calculate the tangent stiffness matrix (for nonlinear analysis, default to elastic stiffness)
+    virtual void ElementTangentStiffness(double* Matrix);
+
+//! Calculate the internal force vector of the element based on the current total nodal displacements (for nonlinear analysis, default to elastic internal force)
+    virtual void ElementInternalForce(double* InternalForce, double* Displacement);
+
+//! Commit the current step's solution as the converged solution for the next step
+    virtual void ElementCommitState();
 };

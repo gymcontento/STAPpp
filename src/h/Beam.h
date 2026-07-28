@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-24 16:31:26
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-25 11:29:40
+ * LastEditTime: 2026-06-08 10:40:40
  * FilePath: \STAPpp\src\h\Beam.h
  * Description: 
  * 
@@ -17,6 +17,8 @@ using namespace std;
 //! Beam element class
 class CBeam : public CElement
 {
+private:
+	MaterialState m_State;  // 每个高斯积分点对应一个状态（对于梁元素，状态通常定义在单一的轴向积分点上）
 public:
 
 	//!	Constructor
@@ -48,6 +50,15 @@ public:
 	                           double* GaussPosition,
 	                           double* GaussDisplacements, double* weights);
 
+	//! Calculate the tangent stiffness matrix (for nonlinear analysis, default to elastic stiffness)
+    virtual void ElementTangentStiffness(double* Matrix);	
+	
+	//! Calculate the internal force vector of the element based on the current total nodal displacements (for nonlinear analysis, default to elastic internal force)
+    virtual void ElementInternalForce(double* InternalForce, double* Displacement);
+
 	//!	Calculate the values required in the POSTPROCESS 
-	virtual void ElementPostInfo(double* stress, double* Displacement, double* PrePositions, double* PostPositions);							   
+	virtual void ElementPostInfo(double* stress, double* Displacement, double* PrePositions, double* PostPositions);
+	
+	//! Commit the current step's solution as the converged solution for the next step
+    virtual void ElementCommitState();
 };

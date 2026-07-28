@@ -2,7 +2,7 @@
  * Author: gymcontento herry996341591@gmail.com
  * Date: 2026-05-27 12:48:33
  * LastEditors: gymcontento herry996341591@gmail.com
- * LastEditTime: 2026-05-28 18:47:30
+ * LastEditTime: 2026-06-18 00:50:15
  * FilePath: \STAPpp\src\cpp\H8.cpp
  * Description: 
  * 
@@ -15,10 +15,19 @@ CH8::CH8()
 	NEN_ = 8;	// Each element has 8 nodes
 	nodes_ = new CNode*[NEN_];
     
-    ND_ = 24;
+    ND_ = 24;   // Each node has 3 DOFs (x, y, z displacement), so 8 * 3 = 24
     LocationMatrix_ = new unsigned int[ND_];
 
 	ElementMaterial_ = nullptr;
+
+	for (int p = 0; p < 8; p++) {
+		for (int i = 0; i < 6; i++) {
+			m_States[p].stress_converged[i] = 0.0;
+			m_States[p].stress_trial[i] = 0.0;
+		}
+		m_States[p].alpha_converged = 0.0;
+		m_States[p].alpha_trial = 0.0;
+	}
 }
 
 CH8::~CH8()
@@ -41,7 +50,97 @@ bool CH8::Read(ifstream &Input, CMaterial *MaterialSets, CNode *NodeList)
 	nodes_[6] = &NodeList[N7 - 1];
 	nodes_[7] = &NodeList[N8 - 1];
 
+    // 节点坐标已就位，一次性预计算所有 Gauss 点的几何量
+    PrecomputeGeometry();
+
 	return true;
+}
+
+void CH8::PrecomputeGeometry()
+{
+    double x[8], y[8], z[8];
+    for (unsigned int i = 0; i < 8; i++)
+    {
+        x[i] = nodes_[i]->XYZ[0];
+        y[i] = nodes_[i]->XYZ[1];
+        z[i] = nodes_[i]->XYZ[2];
+    }
+
+    // 等参单元积分点位置 (2×2×2 Gauss-Legendre)
+    const double xi8[8]   = { 0.577350269189626 , 0.577350269189626 ,-0.577350269189626 ,-0.577350269189626 , 0.577350269189626 ,0.577350269189626 ,-0.577350269189626 ,-0.577350269189626 };
+    const double eta8[8]  = {-0.577350269189626 , 0.577350269189626 , 0.577350269189626 ,-0.577350269189626 ,-0.577350269189626 ,0.577350269189626 , 0.577350269189626 ,-0.577350269189626 };
+    const double zeta8[8] = {-0.577350269189626 ,-0.577350269189626 ,-0.577350269189626 ,-0.577350269189626 , 0.577350269189626 ,0.577350269189626 , 0.577350269189626 , 0.577350269189626 };
+
+    for (unsigned p = 0; p < 8; p++)
+    {
+        double xi = xi8[p];
+        double eta = eta8[p];
+        double zeta = zeta8[p];
+
+        double gn[12];
+        gn[0] = (1-eta)*(1-zeta) * 0.125;
+        gn[1] = (1+eta)*(1-zeta) * 0.125;
+        gn[2] = (1-eta)*(1+zeta) * 0.125;
+        gn[3] = (1+eta)*(1+zeta) * 0.125;
+        gn[4] = (1-xi)*(1-zeta) * 0.125;
+        gn[5] = (1+xi)*(1-zeta) * 0.125;
+        gn[6] = (1-xi)*(1+zeta) * 0.125;
+        gn[7] = (1+xi)*(1+zeta) * 0.125;
+        gn[8] = (1-eta)*(1-xi) * 0.125;
+        gn[9] = (1+eta)*(1-xi) * 0.125;
+        gn[10] = (1-eta)*(1+xi) * 0.125;
+        gn[11] = (1+eta)*(1+xi) * 0.125;
+
+        double J[9];
+        J[0] = gn[0]*x[1] - gn[0]*x[0] + gn[1]*x[2] - gn[1]*x[3] - gn[2]*x[4] + gn[2]*x[5] + gn[3]*x[6] - gn[3]*x[7];
+        J[1] = gn[0]*y[1] - gn[0]*y[0] + gn[1]*y[2] - gn[1]*y[3] - gn[2]*y[4] + gn[2]*y[5] + gn[3]*y[6] - gn[3]*y[7];
+        J[2] = gn[0]*z[1] - gn[0]*z[0] + gn[1]*z[2] - gn[1]*z[3] - gn[2]*z[4] + gn[2]*z[5] + gn[3]*z[6] - gn[3]*z[7];
+        J[3] = gn[4]*x[3] - gn[5]*x[1] - gn[4]*x[0] + gn[5]*x[2] - gn[6]*x[4] - gn[7]*x[5] + gn[6]*x[7] + gn[7]*x[6];
+        J[4] = gn[4]*y[3] - gn[5]*y[1] - gn[4]*y[0] + gn[5]*y[2] - gn[6]*y[4] - gn[7]*y[5] + gn[6]*y[7] + gn[7]*y[6];
+        J[5] = gn[4]*z[3] - gn[5]*z[1] - gn[4]*z[0] + gn[5]*z[2] - gn[6]*z[4] - gn[7]*z[5] + gn[6]*z[7] + gn[7]*z[6];
+        J[6] = gn[8]*x[4] - gn[10]*x[1] - gn[8]*x[0] - gn[9]*x[3] - gn[11]*x[2] + gn[10]*x[5] + gn[9]*x[7] + gn[11]*x[6];
+        J[7] = gn[8]*y[4] - gn[10]*y[1] - gn[8]*y[0] - gn[9]*y[3] - gn[11]*y[2] + gn[10]*y[5] + gn[9]*y[7] + gn[11]*y[6];
+        J[8] = gn[8]*z[4] - gn[10]*z[1] - gn[8]*z[0] - gn[9]*z[3] - gn[11]*z[2] + gn[10]*z[5] + gn[9]*z[7] + gn[11]*z[6];
+
+        m_detJ[p] = J[0]*J[4]*J[8] - J[0]*J[5]*J[7] - J[1]*J[3]*J[8] + J[1]*J[5]*J[6] + J[2]*J[3]*J[7] - J[2]*J[4]*J[6];
+
+        double invJ[9];
+        invJ[0] = (J[4]*J[8]-J[5]*J[7])/m_detJ[p];
+        invJ[1] = -(J[1]*J[8]-J[2]*J[7])/m_detJ[p];
+        invJ[2] = (J[1]*J[5]-J[2]*J[4])/m_detJ[p];
+        invJ[3] = -(J[3]*J[8]-J[5]*J[6])/m_detJ[p];
+        invJ[4] = (J[0]*J[8]-J[2]*J[6])/m_detJ[p];
+        invJ[5] = -(J[0]*J[5]-J[2]*J[3])/m_detJ[p];
+        invJ[6] = (J[3]*J[7]-J[4]*J[6])/m_detJ[p];
+        invJ[7] = -(J[0]*J[7]-J[1]*J[6])/m_detJ[p];
+        invJ[8] = (J[0]*J[4]-J[1]*J[3])/m_detJ[p];
+
+        // kernel_be[0..7]  = dN/dx,  [8..15] = dN/dy,  [16..23] = dN/dz
+        m_kernel_be[p][0]  = - gn[0]*invJ[0] - gn[4]*invJ[1] - gn[8]*invJ[2];
+        m_kernel_be[p][1]  =   gn[0]*invJ[0] - gn[5]*invJ[1] - gn[10]*invJ[2];
+        m_kernel_be[p][2]  =   gn[1]*invJ[0] + gn[5]*invJ[1] - gn[11]*invJ[2];
+        m_kernel_be[p][3]  =   gn[4]*invJ[1] - gn[1]*invJ[0] - gn[9]*invJ[2];
+        m_kernel_be[p][4]  =   gn[8]*invJ[2] - gn[6]*invJ[1] - gn[2]*invJ[0];
+        m_kernel_be[p][5]  =   gn[2]*invJ[0] - gn[7]*invJ[1] + gn[10]*invJ[2];
+        m_kernel_be[p][6]  =   gn[3]*invJ[0] + gn[7]*invJ[1] + gn[11]*invJ[2];
+        m_kernel_be[p][7]  =   gn[6]*invJ[1] - gn[3]*invJ[0] + gn[9]*invJ[2];
+        m_kernel_be[p][8]  = - gn[0]*invJ[3] - gn[4]*invJ[4] - gn[8]*invJ[5];
+        m_kernel_be[p][9]  =   gn[0]*invJ[3] - gn[5]*invJ[4] - gn[10]*invJ[5];
+        m_kernel_be[p][10] =   gn[1]*invJ[3] + gn[5]*invJ[4] - gn[11]*invJ[5];
+        m_kernel_be[p][11] =   gn[4]*invJ[4] - gn[1]*invJ[3] - gn[9]*invJ[5];
+        m_kernel_be[p][12] =   gn[8]*invJ[5] - gn[6]*invJ[4] - gn[2]*invJ[3];
+        m_kernel_be[p][13] =   gn[2]*invJ[3] - gn[7]*invJ[4] + gn[10]*invJ[5];
+        m_kernel_be[p][14] =   gn[3]*invJ[3] + gn[7]*invJ[4] + gn[11]*invJ[5];
+        m_kernel_be[p][15] =   gn[6]*invJ[4] - gn[3]*invJ[3] + gn[9]*invJ[5];
+        m_kernel_be[p][16] = - gn[0]*invJ[6] - gn[4]*invJ[7] - gn[8]*invJ[8];
+        m_kernel_be[p][17] =   gn[0]*invJ[6] - gn[5]*invJ[7] - gn[10]*invJ[8];
+        m_kernel_be[p][18] =   gn[1]*invJ[6] + gn[5]*invJ[7] - gn[11]*invJ[8];
+        m_kernel_be[p][19] =   gn[4]*invJ[7] - gn[1]*invJ[6] - gn[9]*invJ[8];
+        m_kernel_be[p][20] =   gn[8]*invJ[8] - gn[6]*invJ[7] - gn[2]*invJ[6];
+        m_kernel_be[p][21] =   gn[2]*invJ[6] - gn[7]*invJ[7] + gn[10]*invJ[8];
+        m_kernel_be[p][22] =   gn[3]*invJ[6] + gn[7]*invJ[7] + gn[11]*invJ[8];
+        m_kernel_be[p][23] =   gn[6]*invJ[7] - gn[3]*invJ[6] + gn[9]*invJ[8];
+    }
 }
 
 void CH8::Write(COutputter &output)
@@ -159,6 +258,48 @@ void CH8::ElementStiffness(double *Matrix)
 		kernel_be[21] = gn[2]*invJ[6] - gn[7]*invJ[7] + gn[10]*invJ[8];
 		kernel_be[22] = gn[3]*invJ[6] + gn[7]*invJ[7] + gn[11]*invJ[8];
 		kernel_be[23] = gn[6]*invJ[7] - gn[3]*invJ[6] + gn[9]*invJ[8];
+
+		// --- 模块 D: 组装应变-位移矩阵 B (6 x 24) ---
+        double B[6][24] = {0.0};
+        for (int i = 0; i < 8; i++) 
+        {
+            // 获取当前节点 i 的 3 个自由度 (u, v, w) 在 B 矩阵中对应的列索引
+            int col_u = i * 3;
+            int col_v = i * 3 + 1;
+            int col_w = i * 3 + 2;
+
+            // 🌟 【终极修正】：采用 H8.cpp 独有的按方向分块的存储方言！
+            double dN_dx = kernel_be[i];         // 前8个是对 x 的导数
+            double dN_dy = kernel_be[i + 8];     // 中间8个是对 y 的导数
+            double dN_dz = kernel_be[i + 16];    // 最后8个是对 z 的导数
+
+            // 1. 填充正应变 (主对角阶梯)
+            B[0][col_u] = dN_dx; // eps_xx = du/dx
+            B[1][col_v] = dN_dy; // eps_yy = dv/dy
+            B[2][col_w] = dN_dz; // eps_zz = dw/dz
+
+            // 2. 填充工程剪切应变 (交叉导数，注意 Voigt 顺序 xy, yz, zx)
+            B[3][col_u] = dN_dy; B[3][col_v] = dN_dx; // gamma_xy
+            B[4][col_v] = dN_dz; B[4][col_w] = dN_dy; // gamma_yz
+            B[5][col_u] = dN_dz; B[5][col_w] = dN_dx; // gamma_zx
+        }
+
+#ifdef _DEBUG_
+		// --- 调试输出：检查 B 矩阵的正确性 ---
+		if (p == 0) // 只输出第一个积分点的 B 矩阵，避免过多信息
+		{
+			COutputter* Output = COutputter::GetInstance();
+        	*Output << "\n=== Strain-Displacement Matrix (B Matrix) at Gauss Point 1 ===" << endl;
+			std::cout << "B matrix at Gauss point " << p << ":\n";
+			for (int m = 0; m < 6; m++) {
+				for (int n = 0; n < 24; n++) {
+					std::cout << B[m][n] << " ";
+				}
+				std::cout << "\n";
+			}
+			*Output << "==============================================================\n" << endl;
+		}
+#endif
 
 		// construct element stiffness matrix
 		Matrix[0] += detJ * (D[0]*kernel_be[0]*kernel_be[0] + D[2]*kernel_be[8]*kernel_be[8] + D[2]*kernel_be[16]*kernel_be[16]);
@@ -464,6 +605,65 @@ void CH8::ElementStiffness(double *Matrix)
 	}
 }
 
+void CH8::ElementTangentStiffness(double *Matrix)
+{
+    // 1. 初始化单元切线刚度矩阵为 0
+    // 对于 8节点 x 3自由度 = 24，其 1D 压缩矩阵大小为 24*25/2 = 300
+    clear(Matrix, SizeOfStiffnessMatrix());
+
+    // 2. 循环 8 个 Gauss 积分点，使用预计算的几何量
+    for (unsigned p = 0; p < 8; p++)
+    {
+        // 从缓存读取预计算的 kernel_be 和 detJ
+        double kernel_be[24];
+        memcpy(kernel_be, m_kernel_be[p], 24 * sizeof(double));
+        double detJ = m_detJ[p];
+
+        // --- 从 kernel_be 组装 B 矩阵 (6 x 24) ---
+        double B[6][24] = {0.0};
+        for (int i = 0; i < 8; i++)
+        {
+            int col_u = i * 3;
+            int col_v = i * 3 + 1;
+            int col_w = i * 3 + 2;
+
+            double dN_dx = kernel_be[i];
+            double dN_dy = kernel_be[i + 8];
+            double dN_dz = kernel_be[i + 16];
+
+            // 正应变
+            B[0][col_u] = dN_dx;
+            B[1][col_v] = dN_dy;
+            B[2][col_w] = dN_dz;
+
+            // 工程剪切应变 (Voigt 顺序 xy, yz, zx)
+            B[3][col_u] = dN_dy; B[3][col_v] = dN_dx;
+            B[4][col_v] = dN_dz; B[4][col_w] = dN_dy;
+            B[5][col_u] = dN_dz; B[5][col_w] = dN_dx;
+        }
+
+        // --- 获取当前积分点的弹塑性切线刚度矩阵 Dep ---
+        double Dep[36] = {0.0};
+        ElementMaterial_->GetTangentStiffness(m_States[p], Dep);
+
+        // --- K_e += B^T * Dep * B * detJ ---
+        for (int j = 0; j < 24; j++)
+        {
+            for (int i = 0; i <= j; i++)
+            {
+                double K_ij = 0.0;
+                for (int m = 0; m < 6; m++) {
+                    for (int n = 0; n < 6; n++) {
+                        K_ij += B[m][i] * Dep[m * 6 + n] * B[n][j];
+                    }
+                }
+                int index = j * (j + 1) / 2 + (j - i);
+                Matrix[index] += K_ij * detJ;
+            }
+        }
+    }
+}
+
 void CH8::ElementStress(double *stress, double *Displacement)
 {
 		// Get nodal displacements [LM can be used here]
@@ -603,6 +803,117 @@ void CH8::ElementStress(double *stress, double *Displacement, double *GaussPosit
 {
 }
 
+void CH8::ElementInternalForce(double *f_int, double *Displacement)
+{
+    // 1. 初始化单元内力向量为 0
+    clear(f_int, 24);
+
+    // 2. 提取当前单元 24 个局部自由度对应的最新总位移
+    double Disp[24];
+    for (unsigned int i = 0; i < 24; i++)
+    {
+        if (LocationMatrix_[i])
+            Disp[i] = Displacement[LocationMatrix_[i] - 1];
+        else
+            Disp[i] = 0.0;
+    }
+
+    // 3. 循环 8 个 Gauss 积分点，使用预计算的几何量
+    for (unsigned p = 0; p < 8; p++)
+    {
+        // 从缓存读取预计算的 kernel_be 和 detJ
+        double kernel_be[24];
+        memcpy(kernel_be, m_kernel_be[p], 24 * sizeof(double));
+        double detJ = m_detJ[p];
+
+        // --- 从 kernel_be 组装 B 矩阵 (6 x 24) ---
+        double B[6][24] = {0.0};
+        for (int i = 0; i < 8; i++)
+        {
+            int col_u = i * 3;
+            int col_v = i * 3 + 1;
+            int col_w = i * 3 + 2;
+
+            double dN_dx = kernel_be[i];
+            double dN_dy = kernel_be[i + 8];
+            double dN_dz = kernel_be[i + 16];
+
+            // 正应变
+            B[0][col_u] = dN_dx;
+            B[1][col_v] = dN_dy;
+            B[2][col_w] = dN_dz;
+
+            // 工程剪切应变 (Voigt 顺序 xy, yz, zx)
+            B[3][col_u] = dN_dy; B[3][col_v] = dN_dx;
+            B[4][col_v] = dN_dz; B[4][col_w] = dN_dy;
+            B[5][col_u] = dN_dz; B[5][col_w] = dN_dx;
+        }
+
+        // --- 计算当前积分点的总物理应变 (eps = B * Disp) ---
+        double strain[6] = {0.0};
+        for (int m = 0; m < 6; m++) {
+            for (int n = 0; n < 24; n++) {
+                strain[m] += B[m][n] * Disp[n];
+            }
+        }
+
+        // 保存当前应变到 trial 状态
+        for (int i = 0; i < 6; i++)
+            m_States[p].strain_trial[i] = strain[i];
+
+        // --- 核心本构调用 (从 Material 获取更新后的真实应力 sigma) ---
+        double sigma[6] = {0.0};
+        ElementMaterial_->ReturnMapping(strain, m_States[p], sigma, m_States[p]);
+
+        // --- f_int += B^T * sigma * detJ ---
+        for (int i = 0; i < 24; i++)
+        {
+            double f_i_gauss = 0.0;
+            for (int m = 0; m < 6; m++)
+            {
+                f_i_gauss += B[m][i] * sigma[m];
+            }
+            f_int[i] += f_i_gauss * detJ;
+        }
+    }
+}
+
 void CH8::ElementPostInfo(double *stress, double *Displacement, double *PrePositions, double *PostPositions)
 {
+
+}
+
+void CH8::ElementCommitState()
+{
+	// 遍历单元内部的 8 个高斯积分点
+    for (unsigned int p = 0; p < 8; p++)
+    {
+        // 将当前载荷步收敛后的 trial 状态提交为 converged 状态
+        for (int i = 0; i < 6; i++) {
+            m_States[p].stress_converged[i] = m_States[p].stress_trial[i];
+            m_States[p].strain_converged[i] = m_States[p].strain_trial[i];
+        }
+        m_States[p].alpha_converged = m_States[p].alpha_trial;
+    }
+}
+
+void CH8::GetAveragedConvergedStress(double* stress_avg)
+{
+    // 平均 8 个 Gauss 积分点的 converged 应力
+    for (int i = 0; i < 6; i++) {
+        stress_avg[i] = 0.0;
+        for (int p = 0; p < 8; p++) {
+            stress_avg[i] += m_States[p].stress_converged[i];
+        }
+        stress_avg[i] /= 8.0;
+    }
+}
+
+double CH8::GetAveragedEquivalentPlasticStrain()
+{
+    double alpha_avg = 0.0;
+    for (int p = 0; p < 8; p++) {
+        alpha_avg += m_States[p].alpha_converged;
+    }
+    return alpha_avg / 8.0;
 }
